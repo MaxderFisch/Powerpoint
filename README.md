@@ -13,8 +13,9 @@ English in a city with three languages: 155 years of British rule, who speaks
 what today, the Hong Kong accent, Kongish, and Hong Kong words in the Oxford
 English Dictionary.
 
-13 slides, about 10 minutes, 4 speakers (slides 1–3, 4–6, 7–9, 10–13).
-On slide 2 you click the sentence, on slides 7 and 10 the quiz cards.
+14 slides, about 10 minutes, 4 speakers (slides 1–4, 5–7, 8–10, 11–14).
+Slide 2 explains the basics. On slide 3 you click the sentence, on slides 8
+and 11 the quiz cards.
 
 - the deck: [index.html](index.html)
 - what to say: [hong-kong-script.md](hong-kong-script.md) · as PDF, one page per speaker: [Hong-Kong-Speaking-Script.pdf](Hong-Kong-Speaking-Script.pdf)

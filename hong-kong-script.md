@@ -1,6 +1,6 @@
 # Speaking script — English in Hong Kong
 
-13 slides, about 10 minutes, 4 speakers.
+14 slides, about 10 minutes, 4 speakers.
 Cantonese words have a pronunciation hint in brackets — they are not spoken.
 
 ## 1 — Title · Speaker 1
@@ -8,9 +8,27 @@ Cantonese words have a pronunciation hint in brackets — they are not spoken.
 Hello everyone. Our topic is English in Hong Kong.
 
 Hong Kong is a city with three languages — Cantonese, English and Mandarin — and
-it has developed its own kind of English. Let's see what that sounds like.
+it has developed its own kind of English. But first, the basics.
 
-## 2 — A normal sentence in Hong Kong · Speaker 1
+## 2 — Hong Kong in one minute · Speaker 1
+
+Hong Kong is a city on the south coast of China. From Seoul, it is about four
+hours by plane.
+
+About 7.5 million people live there.
+
+Since 1997, Hong Kong has been part of China — but it has its own laws, its own
+money and its own passport.
+
+And the language most people speak is Cantonese. Cantonese is a Chinese
+language, but it is not Mandarin. Both are written with Chinese characters —
+but spoken, they sound so different that a Cantonese speaker and a Mandarin
+speaker often can't understand each other.
+
+So Cantonese is the language of Hong Kong. And where does English come in?
+Let's look at a normal sentence.
+
+## 3 — A normal sentence in Hong Kong · Speaker 1
 
 Here is a completely normal sentence, the way people talk in Hong Kong. You
 can't read Cantonese — but let's see how much you understand.
@@ -24,7 +42,7 @@ In Hong Kong, people switch between Cantonese and English in the middle of a
 sentence all the time. How did English get there? For that, we have to go back
 in time.
 
-## 3 — 155 years of British rule · Speaker 1
+## 4 — 155 years of British rule · Speaker 1
 
 In 1842, Hong Kong became a British colony. English was the only official
 language.
@@ -42,7 +60,7 @@ where almost everyone spoke Cantonese.
 
 *(hand over to Speaker 2)*
 
-## 4 — Who speaks what · Speaker 2
+## 5 — Who speaks what · Speaker 2
 
 So who speaks what today? This is from the 2021 census.
 
@@ -58,7 +76,7 @@ every day.
 So for most people, English is a language for school, work and the outside
 world — not for home.
 
-## 5 — Biliterate and trilingual · Speaker 2
+## 6 — Biliterate and trilingual · Speaker 2
 
 Hong Kong even has an official goal for this: "biliterate and trilingual".
 
@@ -68,7 +86,7 @@ Trilingual means you can speak three: Cantonese, English and Mandarin.
 
 You can hear it on the metro — every announcement comes in all three languages.
 
-## 6 — Only 114 schools kept English · Speaker 2
+## 7 — Only 114 schools kept English · Speaker 2
 
 But after 1997, things changed at school.
 
@@ -81,7 +99,7 @@ parents — because many believed English meant better chances.
 
 *(hand over to Speaker 3)*
 
-## 7 — Quiz: English inside Cantonese · Speaker 3
+## 8 — Quiz: English inside Cantonese · Speaker 3
 
 After 155 years, English also left its mark inside Cantonese. Cantonese
 borrowed a lot of English words — by sound. Let's see if you can hear the
@@ -100,7 +118,7 @@ And my favourite: si-do-be-lei — strawberry.
 saam-man-ji [SAHM-mun-jee] · jyu-gu-lik [JOO-goo-lik] ·
 si-do-be-lei [SEE-doh-beh-lay])*
 
-## 8 — The Hong Kong accent · Speaker 3
+## 9 — The Hong Kong accent · Speaker 3
 
 You can also hear Cantonese in the way people in Hong Kong speak English.
 
@@ -115,7 +133,7 @@ sound like "miuk", and "next" like "nex".
 These are not random mistakes. They are regular patterns, and they come from
 Cantonese.
 
-## 9 — Kongish · Speaker 3
+## 10 — Kongish · Speaker 3
 
 And then there is Kongish — Hong Kong English, written online.
 
@@ -135,7 +153,7 @@ mix had a name.
 
 *(hand over to Speaker 4)*
 
-## 10 — Quiz: Hong Kong words in English · Speaker 4
+## 11 — Quiz: Hong Kong words in English · Speaker 4
 
 And English took words back from Hong Kong. All of these are in the Oxford
 English Dictionary now. What do you think they mean?
@@ -158,7 +176,7 @@ Lucky money — the money in red envelopes at Chinese New Year.
 
 *(dai pai dong [DIE-pie-dong] · kaifong [KAI-fong])*
 
-## 11 — Bad English or Hong Kong English? · Speaker 4
+## 12 — Bad English or Hong Kong English? · Speaker 4
 
 So — is Hong Kong English bad English?
 
@@ -172,7 +190,7 @@ this: British, American, Singapore English.
 Hong Kong English isn't broken English. It is English with a Hong Kong accent —
 and every English has an accent.
 
-## 12 — Your turn · Speaker 4
+## 13 — Your turn · Speaker 4
 
 And now you. In Hong Kong, people say "add oil". In Korea, you say 화이팅 —
 fighting!
@@ -189,6 +207,6 @@ Thank you.
 
 *(add oil = Cantonese 加油 [GAH-yow], literally "add fuel")*
 
-## 13 — Sources
+## 14 — Sources
 
 Nothing to say. Leave it on screen during the questions.
