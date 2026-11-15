@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Denglisch</title>
+<title>English in Hong Kong</title>
 <style>
   :root{
     --ink:#23211e; --soft:#7b736b; --paper:#faf8f4; --line:#ddd6cc;
@@ -324,6 +324,33 @@
   .cards.fake .card{min-height:112px;padding:.85em .8em}
   .cards.fake .card .q{font-size:clamp(17px,2.15vw,29px)}
 
+
+  /* Chinese text: Latin stays Helvetica, characters fall through to a Chinese face */
+  .zh{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+
+  svg.hist{width:100%;max-width:1180px;min-width:860px;height:auto;display:block;margin:1em 0 .7em}
+  svg.cen{width:100%;max-width:980px;height:auto;display:block;margin:.6em 0 .2em}
+  .legend{display:flex;gap:1.8em;flex-wrap:wrap;font-size:clamp(13px,1.35vw,18px);margin:.2em 0 .6em}
+  .legend span{display:inline-flex;align-items:center;gap:.45em}
+  .legend i{display:inline-block;width:1.4em;height:.85em;border:1.4px solid var(--ink)}
+
+  /* two scripts, three languages */
+  .tri{display:grid;grid-template-columns:auto 1fr;gap:.9em 1.6em;align-items:center;margin:1.1em 0 1em;max-width:980px}
+  .tri .lbl{font-size:clamp(11px,1.05vw,14px);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right}
+  .tri .lbl b{display:block;font-size:2.6em;letter-spacing:0;color:var(--ink);line-height:1}
+  .tri .row{display:flex;flex-wrap:wrap;gap:.6em}
+  .tri .row span{border:2px solid var(--ink);background:#fff;border-radius:4px;padding:.35em 1em;
+    font-size:clamp(17px,2.1vw,28px);font-weight:700}
+  .tri .row span.en{background:var(--mark)}
+
+  /* 114 schools */
+  .mois{display:flex;width:100%;max-width:1000px;height:64px;border:1.5px solid var(--ink);margin:1em 0 .5em}
+  .mois div{display:flex;align-items:center;padding:0 .9em;font-weight:700;font-size:clamp(15px,1.8vw,24px)}
+  .mois .emi{background:var(--mark);border-right:1.5px solid var(--ink);flex:114}
+  .mois .cmi{background:#fff;flex:307;color:var(--soft);justify-content:flex-end}
+  .mois-key{display:flex;justify-content:space-between;max-width:1000px;font-size:clamp(13px,1.35vw,18px);color:var(--soft)}
+  .mois-key b{color:var(--ink)}
+
   .bar-nav .right{display:flex;align-items:center;gap:16px}
   .fsbtn{
     display:inline-flex;align-items:center;gap:6px;
@@ -364,484 +391,259 @@
 <div class="prog" id="prog"></div>
 
 <!-- 1 -->
-<section class="slide haspic title">
-  <div class="inner"><div>
-    <h1>Denglisch</h1>
-    <p class="sub">The influence of English on German &mdash; better or worse?</p>
-    <p class="by">Global English &middot; English as Europe&rsquo;s lingua franca<br>
-       Max Aulinger &middot; Yeon Song &middot; Kyung-chan &middot; Ji Hyun</p>
+<section class="slide title">
+  <div class="inner">
+    <h1>English in<br>Hong Kong</h1>
+    <p class="sub">One city, three languages &mdash; and its own kind of English</p>
+    <p class="by">Global English &middot; English in Asia<br>
+       Max Aulinger &middot; [name] &middot; [name] &middot; [name]</p>
     <p class="hint">press &rarr; to start &middot; F = fullscreen</p>
-  </div>
-    <div class="picwrap"><img class="pic" style="width:420px" src="img/01-title.webp" alt="a pretzel and a hamburger sharing earphones on a bench"></div>
   </div>
 </section>
 
 <!-- 2 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">a normal German sentence</p>
-    <h2>You don&rsquo;t speak German.<br>How many words do you understand?</h2>
+    <p class="kicker">a normal sentence in Hong Kong</p>
+    <h2>You can&rsquo;t read Cantonese.<br>How much do you understand?</h2>
     <div class="dz">
-      <p class="dz-de">Heute habe ich ein <span class="en">Meeting</span> mit meinem <span class="en">Team</span>.
-        Danach <span class="en">checke</span> ich meine <span class="en">E-Mails</span>,
-        <span class="en">downloade</span> die <span class="en">Files</span> und gehe
-        <span class="en">shoppen</span>. Mein <span class="en">Handy</span> ist fast leer.</p>
-      <p class="dz-tr">&ldquo;Today I have a meeting with my team. Then I check my emails, download the files and go shopping. My phone is almost dead.&rdquo;</p>
-      <p class="dz-out"><b>8 English words</b> in three short sentences &mdash;
-        and one of them <span class="mark">isn&rsquo;t even real English.</span></p>
+      <p class="dz-de zh" lang="zh-HK">我今日好 <span class="en">busy</span>，有兩個 <span class="en">meeting</span>，又要 <span class="en">check</span> <span class="en">email</span>，<span class="en">send</span> 個 <span class="en">file</span> 俾 <span class="en">boss</span>。</p>
+      <p class="dz-tr">&ldquo;I&rsquo;m really busy today. I have two meetings, I have to check my email and send a file to my boss.&rdquo;</p>
+      <p class="dz-out"><b>7 English words</b> in one Cantonese sentence &mdash;
+        <span class="mark">this is how many people in Hong Kong really talk.</span></p>
     </div>
     <p class="tap">click the sentence</p>
   </div>
 </section>
 
 <!-- 3 -->
-<section class="slide haspic">
-  <div class="inner"><div>
-    <p class="kicker">Denglisch in real life</p>
-    <h2>How young Germans actually talk</h2>
-    <div class="talk">
-      <div class="row"><span class="de">Das ist so <span class="en">cringe</span>.</span><span class="gl">That&rsquo;s so cringe.</span></div>
-      <div class="row"><span class="de">Ich bin komplett <span class="en">lost</span>.</span><span class="gl">I&rsquo;m totally lost.</span></div>
-      <div class="row"><span class="de"><span class="en">Actually</span> hab ich keine Zeit.</span><span class="gl">Actually, I don&rsquo;t have time.</span></div>
-      <div class="row"><span class="de">Das war so <span class="en">random</span>.</span><span class="gl">That was so random.</span></div>
-      <div class="row"><span class="de"><span class="en">Literally</span> jeder war da.</span><span class="gl">Literally everyone was there.</span></div>
-      <div class="row"><span class="de">Ich hab keinen Bock. &mdash; <span class="en">Same</span>.</span><span class="gl">&ldquo;I can&rsquo;t be bothered.&rdquo; &ldquo;Same.&rdquo;</span></div>
-    </div>
-    <p class="lead">No translation, no new meaning &mdash; just <span class="mark">English words dropped into a German sentence.</span></p>
-  </div>
-    <div class="picwrap"><img class="pic" style="width:330px" src="img/03-youth.webp" alt="one teenager tells a story, the other stares at her phone"></div>
+<section class="slide figslide">
+  <div class="inner">
+    <p class="kicker">how English got there</p>
+    <h2>155 years of British rule</h2>
+    <div class="figwrap"><svg viewBox="0 0 1180 222" xmlns="http://www.w3.org/2000/svg" class="hist" role="img" aria-label="1842 British colony, 1898 lease, 1974 Chinese official, 1997 return to China">
+<rect x="1" y="4" width="260" height="212" rx="4" fill="#ffffff" stroke="#23211e" stroke-width="1.2"/>
+<text x="25" y="50" font-size="32" font-weight="700" fill="#23211e">1842</text>
+<line x1="25" y1="68" x2="237" y2="68" stroke="#ddd6cc" stroke-width="1"/>
+<text x="25" y="100" font-size="18" fill="#23211e">Hong Kong becomes</text>
+<text x="25" y="126" font-size="18" fill="#23211e">a British colony.</text>
+<text x="25" y="152" font-size="18" fill="#23211e">English is the only</text>
+<text x="25" y="178" font-size="18" fill="#23211e">official language.</text>
+<path d="M 269 110 L 295 110" stroke="#23211e" stroke-width="2"/>
+<path d="M 295 110 l -8 -6 M 295 110 l -8 6" stroke="#23211e" stroke-width="2" fill="none"/>
+<rect x="307" y="4" width="260" height="212" rx="4" fill="#ffffff" stroke="#23211e" stroke-width="1.2"/>
+<text x="331" y="50" font-size="32" font-weight="700" fill="#23211e">1898</text>
+<line x1="331" y1="68" x2="543" y2="68" stroke="#ddd6cc" stroke-width="1"/>
+<text x="331" y="100" font-size="18" fill="#23211e">Britain leases more</text>
+<text x="331" y="126" font-size="18" fill="#23211e">land around it —</text>
+<text x="331" y="152" font-size="18" fill="#23211e">for 99 years.</text>
+<path d="M 575 110 L 601 110" stroke="#23211e" stroke-width="2"/>
+<path d="M 601 110 l -8 -6 M 601 110 l -8 6" stroke="#23211e" stroke-width="2" fill="none"/>
+<rect x="613" y="4" width="260" height="212" rx="4" fill="#ffffff" stroke="#23211e" stroke-width="1.2"/>
+<text x="637" y="50" font-size="32" font-weight="700" fill="#23211e">1974</text>
+<line x1="637" y1="68" x2="849" y2="68" stroke="#ddd6cc" stroke-width="1"/>
+<text x="637" y="100" font-size="18" fill="#23211e">Chinese becomes an</text>
+<text x="637" y="126" font-size="18" fill="#23211e">official language too,</text>
+<text x="637" y="152" font-size="18" fill="#23211e">after 130+ years.</text>
+<path d="M 881 110 L 907 110" stroke="#23211e" stroke-width="2"/>
+<path d="M 907 110 l -8 -6 M 907 110 l -8 6" stroke="#23211e" stroke-width="2" fill="none"/>
+<rect x="919" y="4" width="260" height="212" rx="4" fill="#23211e" stroke="#23211e" stroke-width="2"/>
+<text x="943" y="50" font-size="32" font-weight="700" fill="#ffffff">1997</text>
+<line x1="943" y1="68" x2="1155" y2="68" stroke="#5a544e" stroke-width="1"/>
+<text x="943" y="100" font-size="18" fill="#ffffff">Hong Kong returns</text>
+<text x="943" y="126" font-size="18" fill="#ffffff">to China. English</text>
+<text x="943" y="152" font-size="18" fill="#ffffff">stays official.</text>
+</svg></div>
+    <p class="lead">For more than 130 years, <span class="mark">English was the only official language</span> &mdash;
+      in a city where almost everyone spoke Cantonese.</p>
   </div>
 </section>
 
 <!-- 4 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">English in Europe</p>
-    <h2>Almost every second European speaks English.</h2>
-    <p class="lead">When a German, a Spaniard and a Pole meet, they speak English.</p>
-    <div class="waffles">
-      <figure><svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" class="waffle2" role="img" aria-label="47 out of 100 Europeans">
-<circle cx="13" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="117" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="117" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="117" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="13" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="39" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="65" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="91" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="117" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="143" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="169" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="195" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="143" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="13" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="39" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="65" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="91" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="117" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="143" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="169" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="195" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="169" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="13" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="39" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="65" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="91" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="117" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="143" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="169" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="195" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="13" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="39" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="65" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="91" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="117" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="143" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="169" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="195" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="13" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="39" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="65" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="91" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="117" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="143" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="169" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="195" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-</svg>
-        <figcaption><b>47 of 100</b>people in the EU can have a conversation in English</figcaption></figure>
-      <figure><svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" class="waffle2" role="img" aria-label="70 out of 100 young Europeans">
-<circle cx="13" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="13" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="39" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="65" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="91" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="117" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="143" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="39" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="65" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="91" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="117" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="143" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="169" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="195" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="221" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="247" cy="169" r="10" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
-<circle cx="13" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="39" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="65" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="91" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="117" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="143" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="169" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="195" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="195" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="13" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="39" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="65" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="91" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="117" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="143" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="169" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="195" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="221" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="13" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="39" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="65" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="91" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="117" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="143" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="169" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="195" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="221" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-<circle cx="247" cy="247" r="10" fill="#faf8f4" stroke="#c9c1b5" stroke-width="1.4"/>
-</svg>
-        <figcaption><b>70 of 100</b>young Europeans &mdash; and that&rsquo;s exactly where Denglisch comes from</figcaption></figure>
+    <p class="kicker">who speaks what &middot; census 2021</p>
+    <h2>Most people can speak English.<br>Almost nobody uses it every day.</h2>
+    <div class="legend">
+      <span><i style="background:#ffe27a"></i>can speak it</span>
+      <span><i style="background:#23211e"></i>use it as their everyday language</span>
     </div>
-    <p class="small">European Commission, Eurobarometer &ldquo;Europeans and their languages&rdquo; (2024).</p>
+    <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" class="cen" role="img" aria-label="Hong Kong 2021: can speak Cantonese 93.7, English 58.7, Mandarin 54.2 percent; everyday language Cantonese 88.2, English 4.6, Mandarin 2.3 percent">
+<text x="152" y="50" text-anchor="end" font-size="20" font-weight="700" fill="#23211e">Cantonese</text>
+<rect x="170" y="14" width="655.9" height="28" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
+<text x="815.9" y="34" text-anchor="end" font-size="16" font-weight="700" fill="#23211e">93.7%</text>
+<rect x="170" y="48" width="617.4" height="28" fill="#23211e" stroke="#23211e" stroke-width="1.4"/>
+<text x="777.4" y="68" text-anchor="end" font-size="16" font-weight="700" fill="#ffffff">88.2%</text>
+<text x="152" y="146" text-anchor="end" font-size="20" font-weight="700" fill="#23211e">English</text>
+<rect x="170" y="110" width="410.9" height="28" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
+<text x="570.9" y="130" text-anchor="end" font-size="16" font-weight="700" fill="#23211e">58.7%</text>
+<rect x="170" y="144" width="32.2" height="28" fill="#23211e" stroke="#23211e" stroke-width="1.4"/>
+<text x="212.2" y="164" text-anchor="start" font-size="16" font-weight="700" fill="#23211e">4.6%</text>
+<text x="152" y="242" text-anchor="end" font-size="20" font-weight="700" fill="#23211e">Mandarin</text>
+<rect x="170" y="206" width="379.4" height="28" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
+<text x="539.4" y="226" text-anchor="end" font-size="16" font-weight="700" fill="#23211e">54.2%</text>
+<rect x="170" y="240" width="16.1" height="28" fill="#23211e" stroke="#23211e" stroke-width="1.4"/>
+<text x="196.1" y="260" text-anchor="start" font-size="16" font-weight="700" fill="#23211e">2.3%</text>
+</svg>
+    <p class="small">People aged 5 and over. Hong Kong Census and Statistics Department, 2021 Population Census.</p>
   </div>
 </section>
 
 <!-- 5 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">what Denglisch is</p>
-    <h2>Three ways English gets into German</h2>
-    <div class="kinds">
-      <div class="kind">
-        <span class="no">1</span>
-        <h3>Taken as it is</h3>
-        <div class="ex">das Meeting<br>das Team<br>der Job<br>das Feedback</div>
-        <p class="note">Same word &mdash; it just gets a German article: <b>der, die, das</b>.</p>
-      </div>
-      <div class="kind">
-        <span class="no">2</span>
-        <h3>English word, German grammar</h3>
-        <div class="ex">downloaden<br>chillen<br>googeln<br>liken</div>
-        <p class="note"><b>ich habe gechillt</b> &mdash; &ldquo;I chilled&rdquo;. English inside, German outside.</p>
-      </div>
-      <div class="kind">
-        <span class="no">3</span>
-        <h3>Fake English</h3>
-        <div class="ex">das Handy<br>der Beamer<br>das Public Viewing</div>
-        <p class="note">Looks English. <b>No English speaker</b> uses it like that.</p>
-      </div>
+    <p class="kicker">the official plan</p>
+    <h2>&ldquo;Biliterate and trilingual&rdquo;</h2>
+    <div class="tri">
+      <div class="lbl"><b>2</b>languages to write</div>
+      <div class="row"><span>Chinese</span><span class="en">English</span></div>
+      <div class="lbl"><b>3</b>languages to speak</div>
+      <div class="row"><span>Cantonese</span><span class="en">English</span><span>Mandarin</span></div>
     </div>
+    <p class="lead">That has been Hong Kong&rsquo;s language goal since the 1990s.
+      You can hear it on the metro: <span class="mark">every announcement comes in all three.</span></p>
   </div>
 </section>
 
 <!-- 6 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">Jugendwort des Jahres</p>
-    <h2>Germany&rsquo;s Youth Word of the Year</h2>
-    <div class="yw">
-      <div>
-        <h3>2008 &ndash; 2018 &middot; chosen by a jury</h3>
-        <div class="chips"><span class="w de">Gammelfleischparty<i>2008</i></span><span class="w de">hartzen<i>2009</i></span><span class="w de">Niveaulimbo<i>2010</i></span><span class="w en">Swag<i>2011</i></span><span class="w en">YOLO<i>2012</i></span><span class="w other">Babo<i>2013</i></span><span class="w de">L&auml;uft bei dir<i>2014</i></span><span class="w en">Smombie<i>2015</i></span><span class="w en">fly sein<i>2016</i></span><span class="w de">I bims<i>2017</i></span><span class="w de">Ehrenmann<i>2018</i></span></div>
-        <p class="count"><b>4 of 11</b> English</p>
-      </div>
-      <div>
-        <h3>since 2020 &middot; young people vote themselves</h3>
-        <div class="chips"><span class="w en">lost<i>2020</i></span><span class="w en">cringe<i>2021</i></span><span class="w en">smash<i>2022</i></span><span class="w en">goofy<i>2023</i></span><span class="w other">Aura<i>2024</i></span><span class="w en">das crazy<i>2025</i></span><span class="w en">ragebait<i>2026</i></span></div>
-        <p class="count"><b>6 of 7</b> English</p>
-      </div>
-    </div>
-    <p class="lead">Since young people choose, almost every winner is English.
-      2025 even won <span class="mark">&ldquo;das crazy&rdquo;</span> &mdash; an English word with a German article.</p>
-    <p class="small">yellow = English &middot; dashed = from another language (Babo, Aura) &middot; 2019: no winner. Source: Langenscheidt.</p>
+    <p class="kicker">English at school</p>
+    <h2>1998: only 114 schools kept English.</h2>
+    <p class="lead">After the handover, Chinese became the normal teaching language in secondary schools. Only a few were allowed to stay with English.</p>
+    <div class="mois"><div class="emi">114</div><div class="cmi">about 300</div></div>
+    <div class="mois-key"><span><b>allowed to keep teaching in English</b></span><span><b>teaching in Chinese</b></span></div>
+    <p class="lead" style="margin-top:1em">A place at one of those 114 schools quickly became <span class="mark">a big prize for parents.</span></p>
   </div>
 </section>
 
 <!-- 7 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">quiz &middot; fake English</p>
-    <h2>These words look English.<br>But what do Germans mean by them?</h2>
-    <p class="tap">guess first &mdash; then click the word</p>
+    <p class="kicker">quiz &middot; English inside Cantonese</p>
+    <h2>Cantonese borrowed English by sound.<br>Can you hear the English word?</h2>
+    <p class="tap">say it out loud &mdash; then click</p>
     <div class="cards fake">
-      <div class="card"><div class="q">Handy</div><div class="a"><span class="in">Germans mean</span>a mobile phone<span class="in">in English it means</span>useful</div></div>
-      <div class="card"><div class="q">Beamer</div><div class="a"><span class="in">Germans mean</span>a projector<span class="in">in English it means</span>slang for a BMW</div></div>
-      <div class="card"><div class="q">Public Viewing</div><div class="a"><span class="in">Germans mean</span>watching football together on a big screen<span class="in">in English it means</span>looking at a dead body before a funeral</div></div>
-      <div class="card"><div class="q">Oldtimer</div><div class="a"><span class="in">Germans mean</span>a vintage car<span class="in">in English it means</span>an old person</div></div>
-      <div class="card"><div class="q">Home Office</div><div class="a"><span class="in">Germans mean</span>working from home<span class="in">in British English it means</span>the ministry for police and borders</div></div>
-      <div class="card"><div class="q">Smoking</div><div class="a"><span class="in">Germans mean</span>a tuxedo<span class="in">in English it means</span>smoking a cigarette</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">巴士</span></div><div class="de">said like &ldquo;baa-si&rdquo;</div><div class="a"><span class="in">the English word</span>bus</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">的士</span></div><div class="de">said like &ldquo;dik-si&rdquo;</div><div class="a"><span class="in">the English word</span>taxi</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">士多</span></div><div class="de">said like &ldquo;si-do&rdquo;</div><div class="a"><span class="in">the English word</span>store &mdash; a small shop</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">三文治</span></div><div class="de">said like &ldquo;saam-man-ji&rdquo;</div><div class="a"><span class="in">the English word</span>sandwich</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">朱古力</span></div><div class="de">said like &ldquo;jyu-gu-lik&rdquo;</div><div class="a"><span class="in">the English word</span>chocolate</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">士多啤梨</span></div><div class="de">said like &ldquo;si-do-be-lei&rdquo;</div><div class="a"><span class="in">the English word</span>strawberry</div></div>
     </div>
   </div>
 </section>
 
 <!-- 8 -->
-<section class="slide haspic">
-  <div class="inner"><div>
-    <p class="kicker">the case against &middot; 1</p>
-    <h2>&ldquo;Come in and find out.&rdquo;</h2>
-    <p class="lead">That was the English slogan of Douglas, a big German perfume shop.</p>
-    <p class="lead">In a 2003 study, many Germans understood it as:<br>
-      <span class="mark">&ldquo;Come in &mdash; and find your way back out.&rdquo;</span></p>
-    <div class="rule"></div>
-    <p class="lead">Not everyone in Germany speaks English.
-      If people don&rsquo;t understand it, Denglisch doesn&rsquo;t bring people together &mdash; <b>it shuts them out.</b></p>
-  </div>
-    <div class="picwrap"><img class="pic" style="width:360px" src="img/08-shop.webp" alt="a woman walks into a perfume shop and straight back out"></div>
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">the Hong Kong accent</p>
+    <h2>Where you can hear Cantonese in English</h2>
+    <table>
+      <tr><th>you write</th><th>it can sound like</th><th>because in Cantonese &hellip;</th></tr>
+      <tr><td>three</td><td class="fr">tree &middot; free</td><td>there is no &ldquo;th&rdquo; sound</td></tr>
+      <tr><td>this</td><td class="fr">dis</td><td>there is no &ldquo;th&rdquo; sound</td></tr>
+      <tr><td>light</td><td class="fr">night</td><td>many speakers mix n and l</td></tr>
+      <tr><td>milk</td><td class="fr">miuk</td><td>no word ends in an l</td></tr>
+      <tr><td>next</td><td class="fr">nex</td><td>no word ends in two consonants</td></tr>
+    </table>
+    <p class="lead">Not random mistakes &mdash; <span class="mark">regular patterns that come from Cantonese.</span></p>
   </div>
 </section>
 
 <!-- 9 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">the case against &middot; 2</p>
-    <h2>Words German already had</h2>
-    <table>
-      <tr><th>Denglisch</th><th>the German word that was already there</th></tr>
-      <tr><td>Meeting</td><td class="fr">Besprechung</td></tr>
-      <tr><td>Feedback</td><td class="fr">R&uuml;ckmeldung</td></tr>
-      <tr><td>Event</td><td class="fr">Veranstaltung</td></tr>
-      <tr><td>Sale</td><td class="fr">Ausverkauf</td></tr>
-      <tr><td>Deadline</td><td class="fr">Abgabetermin</td></tr>
-    </table>
-    <p class="lead">These words don&rsquo;t fill a gap. They replace German words that worked fine &mdash;
-      <span class="mark">often just because English sounds more modern.</span></p>
+    <p class="kicker">Kongish</p>
+    <h2>English letters, Cantonese grammar</h2>
+    <div class="talk">
+      <div class="row"><span class="de">I buy <span class="en">jor</span> a new phone.</span><span class="gl">I bought a new phone. &mdash; <em>jor</em> = &ldquo;done&rdquo;</span></div>
+      <div class="row"><span class="de">Today I just <span class="en">hea</span> at home.</span><span class="gl">Today I&rsquo;m just lazing around at home.</span></div>
+      <div class="row"><span class="de">Add oil <span class="en">la</span>!</span><span class="gl">Keep going, you can do it!</span></div>
+    </div>
+    <p class="lead">In 2015, a group of English teachers started a Facebook page called <b>Kongish Daily</b>
+      and posted the news like this.</p>
+    <p class="lead"><span class="mark">Half joke, half identity</span> &mdash; and suddenly the mix had a name.</p>
   </div>
 </section>
 
 <!-- 10 -->
-<section class="slide haspic">
-  <div class="inner"><div>
-    <p class="kicker">the case against &middot; 3</p>
-    <h2>Even Germans don&rsquo;t know how to say it.</h2>
-    <p class="gap-line">Ich habe die Datei <span class="blank">&nbsp;</span> .</p>
-    <p class="small">&ldquo;I have ____ the file.&rdquo; Which one is correct? Vote!</p>
-    <div class="opts seg" data-step="1">
-      <span>gedownloadet</span><span>downgeloadet</span><span>downloadet</span>
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">quiz &middot; Hong Kong words in English</p>
+    <h2>The Oxford Dictionary took these from Hong Kong.<br>What do they mean?</h2>
+    <p class="tap">guess first &mdash; then click</p>
+    <div class="cards fake">
+      <div class="card"><div class="q">add oil</div><div class="a"><span class="in">in the Oxford English Dictionary since 2018</span>keep going &mdash; you can do it!</div></div>
+      <div class="card"><div class="q">wet market</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>a market for fresh meat, fish and vegetables</div></div>
+      <div class="card"><div class="q">dai pai dong</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>an open-air food stall</div></div>
+      <div class="card"><div class="q">sitting-out area</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>a small public space with benches</div></div>
+      <div class="card"><div class="q">kaifong</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>a neighbourhood association</div></div>
+      <div class="card"><div class="q">lucky money</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>money in a red envelope at Chinese New Year</div></div>
     </div>
-    <div class="rv" data-step="1">
-      <p class="lead">The Duden dictionary says: <span class="mark">downgeloadet</span>.
-        But in real German texts, about one in three people write <b>gedownloadet</b>.</p>
-      <p class="small">Same problem everywhere: liken &rarr; geliked or gelikt? updaten &rarr; geupdatet or upgedatet?</p>
-    </div>
-  </div>
-    <div class="picwrap"><img class="pic" style="width:340px" src="img/10-doors.webp" alt="a person with a laptop in front of three identical doors"></div>
   </div>
 </section>
 
 <!-- 11 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">the case for</p>
-    <h2>Sometimes English is simply the better word.</h2>
-    <div class="kinds">
-      <div class="kind">
-        <span class="no">1</span>
-        <h3>New things need names</h3>
-        <div class="ex">Smartphone<br>Laptop<br>Podcast<br>Streaming</div>
-        <p class="note">German never had <b>its own words</b> for these.</p>
+    <p class="kicker">our answer</p>
+    <h2>Bad English &mdash; or Hong Kong English?</h2>
+    <div class="two">
+      <div>
+        <h3>some say it&rsquo;s bad English &hellip;</h3>
+        <ul>
+          <li>it doesn&rsquo;t sound British or American</li>
+          <li>it mixes in Cantonese words and grammar</li>
+        </ul>
       </div>
-      <div class="kind">
-        <span class="no">2</span>
-        <h3>Short and international</h3>
-        <div class="ex">Team<br>Job<br>online<br>okay</div>
-        <p class="note">The same word works in Berlin, Paris <b>and Seoul.</b></p>
-      </div>
-      <div class="kind">
-        <span class="no">3</span>
-        <h3>German makes it its own</h3>
-        <div class="ex">Handyvertrag<br>Onlineshop<br>Teamleiter<br>gechillt</div>
-        <p class="note">English parts, built into <b>German words and grammar.</b></p>
+      <div>
+        <h3>but it&rsquo;s a real variety &hellip;</h3>
+        <ul>
+          <li>its sounds follow regular patterns <span class="eg">&mdash; three &rarr; tree</span></li>
+          <li>it has its own words <span class="eg">&mdash; the Oxford Dictionary lists them</span></li>
+          <li>every English does this <span class="eg">&mdash; British, American, Singapore</span></li>
+        </ul>
       </div>
     </div>
-    <p class="small">And it&rsquo;s not new: <em>Balkon</em> and <em>Toilette</em> came from French 300 years ago. Today nobody notices.</p>
+    <p class="lead">Hong Kong English isn&rsquo;t broken English. It&rsquo;s English with a Hong Kong accent &mdash;
+      and every English has an accent.</p>
   </div>
 </section>
 
 <!-- 12 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">our answer</p>
-    <h2>Better or worse? Neither. It&rsquo;s change.</h2>
-    <div class="two">
-      <div>
-        <h3>worse when &hellip;</h3>
-        <ul>
-          <li>it replaces a German word for no reason <span class="eg">&mdash; Meeting instead of Besprechung</span></li>
-          <li>people don&rsquo;t understand it <span class="eg">&mdash; &ldquo;come in and find out&rdquo;</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>better when &hellip;</h3>
-        <ul>
-          <li>it names something new <span class="eg">&mdash; Computer, Internet, Smartphone</span></li>
-          <li>it helps Germans talk to the rest of Europe</li>
-          <li>Germans get creative with it <span class="eg">&mdash; Handy, Beamer</span></li>
-        </ul>
-      </div>
-    </div>
-    <p class="lead">German isn&rsquo;t dying. It does what it always did: it takes words and makes them German.</p>
+    <p class="kicker">your turn</p>
+    <h2>Hong Kong says <span class="mark">add oil</span>.<br>Korea says <span class="mark">화이팅</span>.</h2>
+    <p class="small" style="margin-top:-.2em">add oil = Cantonese <span class="zh" lang="zh-HK">加油</span>, literally &ldquo;add fuel&rdquo; &middot; 화이팅 = &ldquo;fighting!&rdquo;</p>
+    <p class="lead">Both mean: <b>you can do it!</b> Both are English words with a meaning you only learn locally.</p>
+    <div class="rule"></div>
+    <p class="lead"><b>So &mdash; is Korean English a mistake?<br>Or a variety of its own, like Hong Kong English?</b></p>
+    <p class="poll">hands up &rarr; <b>mistake</b> &middot; <b>variety</b></p>
   </div>
 </section>
 
 <!-- 13 -->
-<section class="slide haspic">
-  <div class="inner"><div>
-    <p class="kicker">your turn</p>
-    <h2>Germany says <span class="mark">Handy</span>.<br>Korea says <span class="mark">핸드폰</span>.</h2>
-    <p class="small" style="margin-top:-.2em">핸드폰 = <em>haen-deu-pon</em> = &ldquo;hand phone&rdquo;</p>
-    <p class="lead">Two countries, two made-up English words for the same thing.
-      Neither one is used in the UK or the US.</p>
-    <div class="rule"></div>
-    <p class="lead"><b>So &mdash; is English making German better or worse?<br>And what about Korean?</b></p>
-    <p class="poll">hands up &rarr; <b>better</b> &middot; <b>worse</b> &middot; <b>neither</b></p>
-  </div>
-    <div class="picwrap"><img class="pic" style="width:380px" src="img/13-phones.webp" alt="two people show their phones to a puzzled man in a bowler hat"></div>
-  </div>
-</section>
-
-<!-- 14 -->
 <section class="slide">
   <div class="inner">
     <p class="kicker">sources</p>
     <h2>Where we got this from.</h2>
     <ul class="refs">
-      <li><span class="what">English in the EU</span> &mdash; European Commission, Special Eurobarometer 540 &ldquo;Europeans and their languages&rdquo; (2024; survey autumn 2023, 26,523 people)</li>
-      <li><span class="what">Youth Word of the Year</span> &mdash; Jugendwort des Jahres, Langenscheidt, winners 2008&ndash;2026</li>
-      <li><span class="what">&ldquo;downgeloadet&rdquo;</span> &mdash; Duden online, conjugation of <em>downloaden</em>; usage in real texts from the DeReKo corpus, as reported by Neerlandistiek (2021)</li>
-      <li><span class="what">&ldquo;Come in and find out&rdquo;</span> &mdash; study on English advertising slogans by the agency Endmark (2003)</li>
+      <li><span class="what">Who speaks what</span> &mdash; Hong Kong Census and Statistics Department, 2021 Population Census (usual spoken language; ability to speak other languages)</li>
+      <li><span class="what">Official languages</span> &mdash; Official Languages Ordinance (1974); Basic Law, Article 9</li>
+      <li><span class="what">114 schools</span> &mdash; Medium of Instruction policy, Education Department (1997/98)</li>
+      <li><span class="what">The accent</span> &mdash; research on Hong Kong English pronunciation, e.g. Kirkpatrick, Deterding &amp; Wong (2008)</li>
+      <li><span class="what">Hong Kong words in English</span> &mdash; Oxford English Dictionary updates, March 2016 and October 2018 (&ldquo;add oil&rdquo;)</li>
+      <li><span class="what">Kongish</span> &mdash; Kongish Daily (Facebook, since 2015); Cantonese loanwords from English</li>
     </ul>
   </div>
 </section>
 
 <div class="bar-nav">
-  <span>Denglisch</span>
+  <span>English in Hong Kong</span>
   <span class="right">
-    <span><b id="cur">1</b> / <span id="tot">14</span> &nbsp;&nbsp; &larr; &rarr;</span>
+    <span><b id="cur">1</b> / <span id="tot">13</span> &nbsp;&nbsp; &larr; &rarr;</span>
     <button class="fsbtn" id="fs" title="fullscreen (F)">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
         <path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8"/>

@@ -1,13 +1,38 @@
 # Global English — presentations
 
-Three presentations live in here. All of them run in any browser: `→` next,
+Four presentations live in here. All of them run in any browser: `→` next,
 `←` back, `F` fullscreen, or the button in the bottom right corner.
 
 ---
 
-## 1. Denglisch
+## 1. English in Hong Kong
 
 **This is the current one** — https://maxderfisch.github.io/Powerpoint/
+
+English in a city with three languages: 155 years of British rule, who speaks
+what today, the Hong Kong accent, Kongish, and Hong Kong words in the Oxford
+English Dictionary.
+
+13 slides, about 10 minutes, 4 speakers (slides 1–3, 4–6, 7–9, 10–13).
+On slide 2 you click the sentence, on slides 7 and 10 the quiz cards.
+
+- the deck: [index.html](index.html)
+- what to say: [hong-kong-script.md](hong-kong-script.md) · as PDF, one page per speaker: [Hong-Kong-Speaking-Script.pdf](Hong-Kong-Speaking-Script.pdf)
+- backup: [English-in-Hong-Kong.pdf](English-in-Hong-Kong.pdf)
+
+### Sources
+
+- Who speaks what: Hong Kong Census and Statistics Department, 2021 Population
+  Census. 58.7 % can speak English, 4.6 % use it as their usual language.
+- Official languages: Official Languages Ordinance (1974); Basic Law, Article 9.
+- 114 schools: Medium of Instruction policy (1997/98).
+- Hong Kong words: Oxford English Dictionary updates, March 2016 and October 2018.
+
+---
+
+## 2. Denglisch
+
+The Denglisch presentation — https://maxderfisch.github.io/Powerpoint/denglisch.html
 
 The influence of English on German, and whether it is making German better or
 worse. Youth language, the Youth Word of the Year, fake English like *Handy*
@@ -18,7 +43,7 @@ German (1–3 and 9–10), the others take 4–6, 7–8 and 11–14.
 On slide 2 you click the sentence, on slide 7 the quiz cards, on slide 10 the
 three options.
 
-- the deck: [index.html](index.html)
+- the deck: [denglisch.html](denglisch.html)
 - what to say: [denglisch-script.md](denglisch-script.md) · as PDF, one page per speaker: [Denglisch-Speaking-Script.pdf](Denglisch-Speaking-Script.pdf)
 - backup: [Denglisch.pdf](Denglisch.pdf)
 
@@ -34,7 +59,7 @@ three options.
 
 ---
 
-## 2. When the machine doesn't understand you
+## 3. When the machine doesn't understand you
 
 The essay presentation — https://maxderfisch.github.io/Powerpoint/ai-and-standard-english.html
 
@@ -57,7 +82,7 @@ screen at the end.
 
 ---
 
-## 3. English is a Thief
+## 4. English is a Thief
 
 The earlier presentation, from 14 September —
 https://maxderfisch.github.io/Powerpoint/english-is-a-thief.html
