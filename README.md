@@ -14,7 +14,7 @@ what today, the Hong Kong accent, Kongish, and Hong Kong words in the Oxford
 English Dictionary.
 
 14 slides, about 10 minutes, 4 speakers (slides 1–4, 5–7, 8–10, 11–14).
-Slide 2 explains the basics. On slide 3 you click the sentence, on slides 8
+Slide 2 explains the basics, slide 3 shows how Cantonese and English mix. On slides 8
 and 11 the quiz cards.
 
 - the deck: [index.html](index.html)

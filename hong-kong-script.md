@@ -28,19 +28,25 @@ speaker often can't understand each other.
 So Cantonese is the language of Hong Kong. And where does English come in?
 Let's look at a normal sentence.
 
-## 3 — A normal sentence in Hong Kong · Speaker 1
+## 3 — How people in Hong Kong really talk · Speaker 1
 
-Here is a completely normal sentence, the way people talk in Hong Kong. You
-can't read Cantonese — but let's see how much you understand.
+So how do people in Hong Kong actually talk? Here is a completely normal
+sentence.
 
-*(let them look for a moment, then click the sentence)*
+The grammar is Cantonese — the small grey words show it: "I, today, very …
+have two … also must …".
 
-Busy, meeting, check, email, send, file, boss — seven English words in one
-Cantonese sentence.
+But the important words are English: busy, meeting, check email, send, file,
+boss.
 
-In Hong Kong, people switch between Cantonese and English in the middle of a
-sentence all the time. How did English get there? For that, we have to go back
-in time.
+Together it means: "I'm really busy today. I have two meetings, I have to check
+my email and send a file to my boss."
+
+Nobody translates these words. People in Hong Kong switch between Cantonese and
+English in the middle of a sentence all the time. Linguists call this
+code-mixing — it is Hong Kong's version of Denglisch.
+
+But why English at all? For that, we have to go back in time.
 
 ## 4 — 155 years of British rule · Speaker 1
 

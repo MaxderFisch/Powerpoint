@@ -361,6 +361,16 @@
   .fact .k{font-size:clamp(10px,1vw,13px);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
   .fact .v{font-size:clamp(15px,1.75vw,23px);line-height:1.35}
 
+
+  /* a sentence with a word-by-word gloss under the Cantonese parts */
+  .gloss{display:flex;flex-wrap:wrap;gap:.55em .3em;align-items:flex-start;margin:1.1em 0 .5em;max-width:1120px}
+  .gloss .c{display:flex;flex-direction:column}
+  .gloss .t{font-size:clamp(22px,3vw,42px);line-height:1.3}
+  .gloss .c.en .t{background:var(--mark);border-radius:3px;padding:0 .1em}
+  .gloss .c.p{margin-left:-.25em}
+  .gloss .g{font-size:clamp(12px,1.35vw,17px);color:#6b645d;margin-top:.2em;letter-spacing:.02em;white-space:nowrap}
+  .tr{font-style:italic;color:var(--soft);font-size:clamp(14px,1.5vw,20px);max-width:none;margin:.3em 0 .9em}
+
   .bar-nav .right{display:flex;align-items:center;gap:16px}
   .fsbtn{
     display:inline-flex;align-items:center;gap:6px;
@@ -446,15 +456,12 @@
 <!-- 3 -->
 <section class="slide">
   <div class="inner">
-    <p class="kicker">a normal sentence in Hong Kong</p>
-    <h2>You can&rsquo;t read Cantonese.<br>How much do you understand?</h2>
-    <div class="dz">
-      <p class="dz-de zh" lang="zh-HK">我今日好 <span class="en">busy</span>，有兩個 <span class="en">meeting</span>，又要 <span class="en">check</span> <span class="en">email</span>，<span class="en">send</span> 個 <span class="en">file</span> 俾 <span class="en">boss</span>。</p>
-      <p class="dz-tr">&ldquo;I&rsquo;m really busy today. I have two meetings, I have to check my email and send a file to my boss.&rdquo;</p>
-      <p class="dz-out"><b>7 English words</b> in one Cantonese sentence &mdash;
-        <span class="mark">this is how many people in Hong Kong really talk.</span></p>
-    </div>
-    <p class="tap">click the sentence</p>
+    <p class="kicker">how people really talk</p>
+    <h2>In Hong Kong, people mix English into Cantonese.</h2>
+    <div class="gloss"><span class="c zh"><span class="t zh" lang="zh-HK">我今日好</span><span class="g">I · today · very</span></span><span class="c en"><span class="t zh" lang="zh-HK">busy</span><span class="g">&nbsp;</span></span><span class="c p"><span class="t zh" lang="zh-HK">，</span><span class="g">&nbsp;</span></span><span class="c zh"><span class="t zh" lang="zh-HK">有兩個</span><span class="g">have · two</span></span><span class="c en"><span class="t zh" lang="zh-HK">meeting</span><span class="g">&nbsp;</span></span><span class="c p"><span class="t zh" lang="zh-HK">，</span><span class="g">&nbsp;</span></span><span class="c zh"><span class="t zh" lang="zh-HK">又要</span><span class="g">also · must</span></span><span class="c en"><span class="t zh" lang="zh-HK">check email</span><span class="g">&nbsp;</span></span><span class="c p"><span class="t zh" lang="zh-HK">，</span><span class="g">&nbsp;</span></span><span class="c en"><span class="t zh" lang="zh-HK">send</span><span class="g">&nbsp;</span></span><span class="c zh"><span class="t zh" lang="zh-HK">個</span><span class="g">a</span></span><span class="c en"><span class="t zh" lang="zh-HK">file</span><span class="g">&nbsp;</span></span><span class="c zh"><span class="t zh" lang="zh-HK">俾</span><span class="g">to</span></span><span class="c en"><span class="t zh" lang="zh-HK">boss</span><span class="g">&nbsp;</span></span><span class="c p"><span class="t zh" lang="zh-HK">。</span><span class="g">&nbsp;</span></span></div>
+    <p class="tr">&ldquo;I&rsquo;m really busy today. I have two meetings, I have to check my email and send a file to my boss.&rdquo;</p>
+    <p class="lead">The grammar is Cantonese &mdash; but the important words come straight from English.
+      Nobody translates them. <span class="mark">Linguists call this code-mixing</span> &mdash; Hong Kong&rsquo;s version of Denglisch.</p>
   </div>
 </section>
 
