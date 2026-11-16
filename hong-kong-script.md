@@ -25,30 +25,10 @@ language, but it is not Mandarin. Both are written with Chinese characters —
 but spoken, they sound so different that a Cantonese speaker and a Mandarin
 speaker often can't understand each other.
 
-So Cantonese is the language of Hong Kong. And where does English come in?
-Let's look at a normal sentence.
+So Cantonese is the language of Hong Kong. Then why is there English at all?
+For that, we have to go back in time.
 
-## 3 — How people in Hong Kong really talk · Speaker 1
-
-So how do people in Hong Kong actually talk? Here is a completely normal
-sentence.
-
-The grammar is Cantonese — the small grey words show it: "I, today, very …
-have two … also must …".
-
-But the important words are English: busy, meeting, check email, send, file,
-boss.
-
-Together it means: "I'm really busy today. I have two meetings, I have to check
-my email and send a file to my boss."
-
-Nobody translates these words. People in Hong Kong switch between Cantonese and
-English in the middle of a sentence all the time. Linguists call this
-code-mixing — it is Hong Kong's version of Denglisch.
-
-But why English at all? For that, we have to go back in time.
-
-## 4 — 155 years of British rule · Speaker 1
+## 3 — 155 years of British rule · Speaker 1
 
 In 1842, Hong Kong became a British colony. English was the only official
 language.
@@ -63,6 +43,26 @@ language.
 
 So for more than 130 years, English was the only official language, in a city
 where almost everyone spoke Cantonese.
+
+And you can still hear that history today — in the way people talk.
+
+## 4 — How people in Hong Kong really talk · Speaker 1
+
+So how do people in Hong Kong talk today? Here is a completely normal
+sentence.
+
+The grammar is Cantonese — the small grey words show it: "I, today, very …
+have two … also must …".
+
+But the important words are English: busy, meeting, check email, send, file,
+boss.
+
+Together it means: "I'm really busy today. I have two meetings, I have to check
+my email and send a file to my boss."
+
+Nobody translates these words. People in Hong Kong switch between Cantonese and
+English in the middle of a sentence all the time. Linguists call this
+code-mixing — it is Hong Kong's version of Denglisch.
 
 *(hand over to Speaker 2)*
 
