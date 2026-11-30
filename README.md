@@ -1,13 +1,45 @@
 # Global English — presentations
 
-Four presentations live in here. All of them run in any browser: `→` next,
+Five presentations live in here. All of them run in any browser: `→` next,
 `←` back, `F` fullscreen, or the button in the bottom right corner.
 
 ---
 
-## 1. English in Hong Kong
+## 1. School English vs. YouTube English
 
 **This is the current one** — https://maxderfisch.github.io/Powerpoint/
+
+Essay presentation (individual, 5 minutes) on the future of Global Englishes:
+why many people who learned English from films, YouTube and games speak it
+better than people who only had it at school — and what that means for the
+future of English teaching.
+
+5 slides, about 5 minutes. On slides 3, 4 and 5 the parts are hidden: `→`
+shows the next one, then moves on (`A` shows all, `1`–`5` one by one).
+
+- the deck: [index.html](index.html)
+- what to say: [school-english-script.md](school-english-script.md) · as PDF: [School-English-Speaking-Script.pdf](School-English-Speaking-Script.pdf)
+- backup: [School-English-vs-YouTube-English.pdf](School-English-vs-YouTube-English.pdf)
+
+### Sources
+
+- Sundqvist, P. (2009). *Extramural English matters: Out-of-school English and
+  its impact on Swedish ninth graders' oral proficiency and vocabulary*
+  [Doctoral dissertation, Karlstad University].
+- Kuppens, A. H. (2010). Incidental foreign language acquisition from media
+  exposure. *Learning, Media and Technology, 35*(1), 65–85.
+- Lee, J. S., & Dressman, M. (2018). When IDLE hands make an English workshop:
+  Informal digital learning of English and language proficiency.
+  *TESOL Quarterly, 52*(2), 435–445.
+- Lee, J. S., & Lee, K. (2019). Informal digital learning of English and
+  English as an international language: The path less traveled.
+  *British Journal of Educational Technology, 50*(3), 1447–1461.
+
+---
+
+## 2. English in Hong Kong
+
+The Hong Kong presentation — https://maxderfisch.github.io/Powerpoint/english-in-hong-kong.html
 
 English in a city with three languages: 155 years of British rule, who speaks
 what today, the Hong Kong accent, Kongish, and Hong Kong words in the Oxford
@@ -17,7 +49,7 @@ English Dictionary.
 Slide 2 explains the basics, slide 3 shows how Cantonese and English mix. On slides 8
 and 11 the quiz cards.
 
-- the deck: [index.html](index.html)
+- the deck: [english-in-hong-kong.html](english-in-hong-kong.html)
 - what to say: [hong-kong-script.md](hong-kong-script.md) · as PDF, one page per speaker: [Hong-Kong-Speaking-Script.pdf](Hong-Kong-Speaking-Script.pdf)
 - backup: [English-in-Hong-Kong.pdf](English-in-Hong-Kong.pdf)
 
@@ -31,7 +63,7 @@ and 11 the quiz cards.
 
 ---
 
-## 2. Denglisch
+## 3. Denglisch
 
 The Denglisch presentation — https://maxderfisch.github.io/Powerpoint/denglisch.html
 
@@ -60,7 +92,7 @@ three options.
 
 ---
 
-## 3. When the machine doesn't understand you
+## 4. When the machine doesn't understand you
 
 The essay presentation — https://maxderfisch.github.io/Powerpoint/ai-and-standard-english.html
 
@@ -83,7 +115,7 @@ screen at the end.
 
 ---
 
-## 4. English is a Thief
+## 5. English is a Thief
 
 The earlier presentation, from 14 September —
 https://maxderfisch.github.io/Powerpoint/english-is-a-thief.html

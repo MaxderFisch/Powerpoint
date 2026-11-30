@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English in Hong Kong</title>
+<style>
+  :root{
+    --ink:#23211e; --soft:#7b736b; --paper:#faf8f4; --line:#ddd6cc;
+    --mark:#ffe27a; --red:#b03a2e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.45; -webkit-font-smoothing:antialiased;
+  }
+  .slide{
+    display:none; min-height:100vh; padding:3.5vh 6vw 6vh;
+    flex-direction:column; justify-content:center;
+  }
+  .slide.on{display:flex}
+  .inner{width:100%;max-width:1180px;margin:0 auto}
+
+  h1{font-size:clamp(34px,5.2vw,68px);line-height:1.08;letter-spacing:-.02em}
+  h2{font-size:clamp(26px,3.6vw,48px);line-height:1.12;letter-spacing:-.015em;margin-bottom:.5em}
+  p{font-size:clamp(17px,1.9vw,26px);max-width:24em}
+  p + p{margin-top:.7em}
+  .lead{font-size:clamp(19px,2.3vw,32px)}
+  .small{font-size:clamp(13px,1.1vw,16px);color:var(--soft);max-width:34em}
+  .mark{background:var(--mark);padding:0 .12em}
+  em{font-style:italic}
+  b{font-weight:700}
+
+  .kicker{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--soft);margin-bottom:1.4em;
+  }
+  .rule{width:70px;height:3px;background:var(--ink);margin:.85em 0}
+
+  /* title slide */
+  .title h1{font-size:clamp(44px,9vw,120px);line-height:.98}
+  /* the title shares its width with the drawing, so it needs to be smaller */
+  .title.haspic h1{font-size:clamp(40px,7vw,96px)}
+  .title .sub{font-size:clamp(18px,2.4vw,32px);color:var(--soft);margin-top:.6em}
+  .title .by{margin-top:2.4em;font-size:clamp(14px,1.4vw,19px);color:var(--soft)}
+  .hint{margin-top:1.2em;font-size:13px;color:var(--soft)}
+
+  /* big number / statement */
+  .huge{font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:-.03em;font-weight:700}
+
+  /* graphics */
+  .figwrap{overflow-x:auto;margin:1.2em 0 .6em;padding-bottom:6px}
+  svg.tl{width:100%;min-width:820px;height:auto;display:block}
+  svg.bar{width:100%;max-width:1000px;height:auto;display:block;margin:1.4em 0 .4em}
+  .figslide{padding-left:3vw;padding-right:3vw}
+  .figslide .inner{max-width:1520px}
+
+  /* word rows */
+  .words{display:flex;flex-wrap:wrap;gap:.5em .7em;margin:.9em 0}
+  .words span{
+    border:1px solid var(--line);background:#fff;border-radius:3px;
+    padding:.3em .7em;font-size:clamp(16px,1.9vw,26px);font-style:italic;
+  }
+  .words.big span{font-size:clamp(22px,3.2vw,44px);font-style:normal;font-weight:700;
+    background:var(--mark);border-color:var(--ink)}
+
+  /* cow/beef table */
+  table{border-collapse:collapse;margin:1em 0;font-size:clamp(17px,2.2vw,30px)}
+  th,td{padding:.36em 1.1em;text-align:left;border-bottom:1px solid var(--line)}
+  th{font-size:clamp(12px,1.1vw,15px);letter-spacing:.1em;text-transform:uppercase;
+     color:var(--soft);font-weight:400;border-bottom:2px solid var(--ink)}
+  td.fr{font-weight:700}
+  td .arw{color:var(--soft);padding:0 .5em}
+
+  /* origin list */
+  .olist{margin:.9em 0;display:grid;grid-template-columns:1fr 1fr;gap:.35em 2.6em}
+  @media screen and (max-width:760px){.olist{grid-template-columns:1fr}}
+  .olist li{list-style:none;padding:.3em 0;border-bottom:1px solid var(--line)}
+  .olist .w{display:block;font-weight:700;font-size:clamp(17px,2.1vw,28px)}
+  .olist .src{display:block;color:var(--soft);font-size:clamp(12px,1.25vw,17px);line-height:1.35}
+
+  /* quiz cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:1.2em 0}
+  @media screen and (max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .card{
+    border:2px solid var(--ink);background:#fff;border-radius:4px;
+    padding:1.1em .8em;text-align:center;cursor:pointer;user-select:none;
+    min-height:128px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .card .q{font-size:clamp(18px,2.4vw,32px);font-weight:700}
+  .card .a{display:none;margin-top:.45em;font-size:clamp(13px,1.4vw,18px);color:var(--soft);line-height:1.3}
+  .card.open{background:var(--mark)}
+  .card.open .a{display:block;color:#5c554c}
+  .tap{font-size:13px;color:var(--soft)}
+
+  /* footer nav */
+  .bar-nav{
+    position:fixed;left:0;right:0;bottom:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 18px;font-size:12px;color:var(--soft);
+    background:linear-gradient(to top,var(--paper) 60%,transparent);
+  }
+  .bar-nav b{color:var(--ink)}
+  .prog{position:fixed;top:0;left:0;height:3px;background:var(--ink);transition:width .18s}
+  /* slides with a drawing next to the text */
+  .haspic .inner{
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    gap:3.5vw; align-items:center;
+  }
+  .haspic .picwrap{justify-self:end;max-width:100%}
+  .haspic .pic{
+    height:auto; display:block; max-width:100%;
+    mix-blend-mode:multiply; filter:contrast(1.06) brightness(1.03);
+  }
+  @media screen and (max-width:880px){
+    .haspic .inner{grid-template-columns:1fr}
+    .haspic .pic{width:210px !important;margin:.8em auto 0}
+  }
+  /* the closing line must stay on one line next to the picture */
+  .haspic .huge{font-size:clamp(32px,5.2vw,70px)}
+
+
+  /* family tree of English */
+  svg.tree{width:100%;height:50vh;display:block;margin:.2em auto}
+
+  /* the same sentence through the centuries */
+  .eras{margin:.8em 0 1em}
+  .era{padding:.4em 0;border-bottom:1px solid var(--line)}
+  .era .lbl{
+    font-size:clamp(10px,1vw,13px);letter-spacing:.09em;text-transform:uppercase;
+    color:var(--soft);display:flex;gap:1.1em;margin-bottom:.12em;
+  }
+  .era .txt{font-family:"Iowan Old Style",Georgia,serif;
+    font-size:clamp(15px,2vw,27px);line-height:1.28}
+
+  /* latin, the two waves */
+  .waves{display:grid;grid-template-columns:1fr 1fr;gap:1.4em 2.8em;margin:.9em 0 1em}
+  @media screen and (max-width:760px){.waves{grid-template-columns:1fr}}
+  .wave .when{
+    font-size:clamp(10px,1vw,13px);letter-spacing:.09em;text-transform:uppercase;
+    color:var(--soft);border-bottom:2px solid var(--ink);padding-bottom:.28em;margin-bottom:.45em;
+  }
+  .wave p{font-size:clamp(13px,1.45vw,19px);max-width:none;margin:0 0 .45em}
+  .wave .list{font-size:clamp(15px,1.9vw,25px);font-style:italic;line-height:1.55}
+
+  /* why english borrowed */
+  .reasons{margin:.8em 0 .9em;max-width:920px}
+  .rw{display:grid;grid-template-columns:minmax(0,9.5em) 1fr;gap:1.6em;
+    align-items:baseline;padding:.4em 0;border-bottom:1px solid var(--line)}
+  .rw .lang{font-weight:700;font-size:clamp(17px,2.1vw,28px)}
+  .rw .why{color:var(--soft);font-size:clamp(14px,1.75vw,23px)}
+
+  /* sources */
+  .refs{margin:.8em 0;max-width:1040px}
+  .refs li{list-style:none;padding:.32em 0;border-bottom:1px solid var(--line);
+    font-size:clamp(13px,1.4vw,19px);line-height:1.4}
+  .refs .what{font-weight:700}
+
+  /* the pieces of a slide come in one after another, not all at once.
+     the drawing never animates: an animated ancestor makes its own stacking
+     context, which would break the multiply blend and put a white box
+     behind it. */
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(24px)}
+    to{opacity:1;transform:none}
+  }
+  .slide.on:not(.haspic) .inner > *,
+  .slide.on.haspic .inner > div:first-child > *{
+    animation:riseIn .52s cubic-bezier(.21,.68,.32,1) both;
+  }
+  .slide.on:not(.haspic) .inner > *:nth-child(1),
+  .slide.on.haspic .inner > div:first-child > *:nth-child(1){animation-delay:0s}
+  .slide.on:not(.haspic) .inner > *:nth-child(2),
+  .slide.on.haspic .inner > div:first-child > *:nth-child(2){animation-delay:.07s}
+  .slide.on:not(.haspic) .inner > *:nth-child(3),
+  .slide.on.haspic .inner > div:first-child > *:nth-child(3){animation-delay:.14s}
+  .slide.on:not(.haspic) .inner > *:nth-child(4),
+  .slide.on.haspic .inner > div:first-child > *:nth-child(4){animation-delay:.21s}
+  .slide.on:not(.haspic) .inner > *:nth-child(5),
+  .slide.on.haspic .inner > div:first-child > *:nth-child(5){animation-delay:.28s}
+  .slide.on:not(.haspic) .inner > *:nth-child(n+6),
+  .slide.on.haspic .inner > div:first-child > *:nth-child(n+6){animation-delay:.34s}
+
+  /* labels you uncover yourself, in any order */
+  .rv{opacity:0;transition:opacity .35s ease}
+  .rv.shown{opacity:1}
+  .seg{cursor:pointer}
+  .seg:hover{stroke-width:3.5}
+
+  @media (prefers-reduced-motion:reduce){
+    .slide.on .inner *{animation:none !important}
+    .rv{transition:none}
+  }
+
+
+  /* the concrete example: what I say, what the phone makes of it */
+  .demo{border-left:3px solid var(--ink);padding:.2em 0 .2em 1.1em;margin:1em 0 1.1em;max-width:900px}
+  .demo .row{display:grid;grid-template-columns:7.2em 1fr;gap:.9em;align-items:baseline;padding:.3em 0}
+  @media screen and (max-width:700px){.demo .row{grid-template-columns:1fr}}
+  .demo .who{
+    font-size:clamp(10px,1vw,13px);letter-spacing:.09em;text-transform:uppercase;color:var(--soft);
+  }
+  .demo .said{font-size:clamp(18px,2.4vw,32px);font-weight:700;line-height:1.25}
+  .demo .said.wrong{font-weight:400;color:var(--soft);text-decoration:line-through;
+    text-decoration-thickness:1px}
+  .demo .mean{font-size:clamp(13px,1.4vw,18px);color:var(--soft);margin-top:.1em}
+
+  /* the essay outline */
+  .plan{margin:.8em 0 1em;max-width:1000px}
+  .plan li{
+    list-style:none;display:grid;grid-template-columns:2.2em 1fr;gap:.8em;
+    padding:.36em 0;border-bottom:1px solid var(--line);align-items:baseline;
+  }
+  @media screen and (max-width:700px){.plan li{grid-template-columns:1.8em 1fr}}
+  .plan .no{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:clamp(11px,1.1vw,14px);color:var(--soft)}
+  .plan .what{font-size:clamp(15px,1.75vw,23px)}
+  .plan .what b{font-weight:700}
+
+  svg.wer{width:100%;max-width:1000px;height:auto;display:block;margin:1em 0 .4em}
+  svg.chain{width:100%;min-width:900px;height:auto;display:block}
+
+  /* the essay itself, set small like a printed page */
+  .essay{
+    column-count:2; column-gap:2.6em;
+    font-size:clamp(10px,1.08vw,14px); line-height:1.52;
+    max-width:1150px; margin:.7em 0 0;
+  }
+  @media screen and (max-width:820px){.essay{column-count:1}}
+  .essay p{max-width:none; font-size:inherit; margin:0 0 .85em}
+  .essay p:last-child{margin-bottom:0}
+  .essay q{quotes:"\201C" "\201D"}
+
+
+  /* the Denglisch sentence: click it to light up the English */
+  .dz{cursor:pointer;max-width:1060px;margin:.7em 0 .2em}
+  .dz p{max-width:none}
+  .dz-de{font-size:clamp(22px,3vw,42px);line-height:1.38}
+  .dz .en{border-radius:3px;padding:0 .06em;transition:background .35s ease}
+  .dz.lit .en{background:var(--mark)}
+  .dz-tr,.dz-out{opacity:0;transition:opacity .4s ease}
+  .dz.lit .dz-tr,.dz.lit .dz-out{opacity:1}
+  .dz-tr{font-size:clamp(14px,1.5vw,20px);color:var(--soft);font-style:italic;margin-top:.8em}
+  .dz-out{font-size:clamp(17px,2.05vw,28px);margin-top:.5em}
+
+  /* lingua franca: text left, 100 dots right */
+  .lf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;align-items:center}
+  @media screen and (max-width:820px){.lf{grid-template-columns:1fr}}
+  svg.waffle{width:clamp(220px,25vw,320px);height:auto;display:block;margin-bottom:.9em}
+  .key{display:flex;gap:.65em;align-items:baseline;font-size:clamp(14px,1.45vw,19px);max-width:20em;margin:.35em 0}
+  .sw{flex:none;width:.85em;height:.85em;border-radius:50%;border:1.5px solid var(--ink);transform:translateY(.1em)}
+  .sw.dark{background:var(--ink)}
+  .sw.yel{background:#ffe27a}
+
+  /* three kinds of Denglisch */
+  .kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em 2.4em;margin:1em 0 .6em}
+  @media screen and (max-width:820px){.kinds{grid-template-columns:1fr}}
+  .kind{border-top:3px solid var(--ink);padding-top:.7em}
+  .kind .no{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:clamp(11px,1vw,13px);color:var(--soft)}
+  .kind h3{font-size:clamp(16px,1.75vw,23px);line-height:1.2;margin:.25em 0 .55em}
+  .kind .ex{font-size:clamp(16px,1.85vw,25px);font-style:italic;line-height:1.55}
+  .kind .note{font-size:clamp(13px,1.35vw,18px);color:var(--soft);margin-top:.7em;max-width:none}
+  .kind .note b{color:var(--ink)}
+
+  /* fake-English quiz answers */
+  .card .a .in{display:block;font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:#9a9188;margin-top:.55em}
+  .card .a .in:first-child{margin-top:.15em}
+
+  /* the downloaden question */
+  .gap-line{font-size:clamp(22px,3vw,42px);max-width:none;margin:.4em 0 .1em}
+  .blank{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--ink);transform:translateY(-.15em)}
+  .opts{display:flex;flex-wrap:wrap;gap:.6em .8em;margin:1em 0 1em}
+  .opts span{border:2px solid var(--ink);background:#fff;border-radius:4px;padding:.3em .9em;
+    font-size:clamp(17px,2.2vw,30px);font-weight:700}
+  .opts:hover span{border-color:#5a544e}
+
+  /* better / worse */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1.2em 3em;margin:.9em 0 .9em;max-width:1080px}
+  @media screen and (max-width:820px){.two{grid-template-columns:1fr}}
+  .two h3{font-size:clamp(11px,1.05vw,14px);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);
+    font-weight:400;border-bottom:2px solid var(--ink);padding-bottom:.3em;margin-bottom:.35em}
+  .two ul{margin:0;padding:0}
+  .two li{list-style:none;padding:.32em 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.7vw,22px);line-height:1.35}
+  .two li .eg{color:var(--soft);font-size:.86em;font-style:italic}
+
+  svg.tl3{width:100%;max-width:1150px;min-width:820px;height:auto;display:block;margin:.7em 0 .5em}
+  .poll{font-size:clamp(16px,1.9vw,26px);color:var(--soft);margin-top:.8em;max-width:none}
+  .poll b{color:var(--ink)}
+
+
+  /* two groups of 100 */
+  .waffles{display:flex;flex-wrap:wrap;gap:1.4em 3.2em;align-items:flex-start;margin:1.1em 0 .6em}
+  .waffles figure{margin:0}
+  svg.waffle2{width:clamp(180px,19vw,250px);height:auto;display:block}
+  .waffles figcaption{margin-top:.6em;font-size:clamp(14px,1.5vw,20px);max-width:13em}
+  .waffles figcaption b{font-size:1.6em;display:block;line-height:1.05}
+
+  /* how young Germans talk */
+  .talk{max-width:1040px;margin:.8em 0 .8em}
+  .talk .row{display:grid;grid-template-columns:1.2fr 1fr;gap:1.6em;padding:.36em 0;
+    border-bottom:1px solid var(--line);align-items:baseline}
+  @media screen and (max-width:760px){.talk .row{grid-template-columns:1fr;gap:.1em}}
+  .talk .de{font-size:clamp(18px,2.2vw,30px)}
+  .talk .gl{font-size:clamp(14px,1.5vw,20px);color:var(--soft);font-style:italic}
+  .talk .en{background:var(--mark);border-radius:3px;padding:0 .08em}
+
+  /* youth word of the year */
+  .yw{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2em 3em;margin:.9em 0 .7em;max-width:1120px}
+  @media screen and (max-width:820px){.yw{grid-template-columns:1fr}}
+  .yw h3{font-size:clamp(11px,1.05vw,14px);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);
+    font-weight:400;border-bottom:2px solid var(--ink);padding-bottom:.3em;margin-bottom:.6em}
+  .yw .chips{display:flex;flex-wrap:wrap;gap:.45em .5em}
+  .yw .w{border:1px solid var(--line);background:#fff;border-radius:3px;padding:.22em .6em;
+    font-size:clamp(14px,1.6vw,21px)}
+  .yw .w i{font-style:normal;font-size:.62em;color:var(--soft);margin-left:.45em}
+  .yw .w.en{background:var(--mark);border-color:var(--ink);font-weight:700}
+  .yw .w.other{border-style:dashed;color:var(--soft)}
+  .yw .count{margin-top:.7em;font-size:clamp(16px,1.9vw,26px)}
+  .yw .count b{font-size:1.3em}
+
+  /* fake-English cards: what Germans mean is shown up front */
+  .card .de{font-size:clamp(11px,1.2vw,15px);color:var(--soft);margin-top:.25em;line-height:1.3}
+  .cards.fake .card{min-height:112px;padding:.85em .8em}
+  .cards.fake .card .q{font-size:clamp(17px,2.15vw,29px)}
+
+
+  /* Chinese text: Latin stays Helvetica, characters fall through to a Chinese face */
+  .zh{font-family:"Helvetica Neue",Helvetica,Arial,"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif}
+
+  svg.hist{width:100%;max-width:1180px;min-width:860px;height:auto;display:block;margin:1em 0 .7em}
+  svg.cen{width:100%;max-width:980px;height:auto;display:block;margin:.6em 0 .2em}
+  .legend{display:flex;gap:1.8em;flex-wrap:wrap;font-size:clamp(13px,1.35vw,18px);margin:.2em 0 .6em}
+  .legend span{display:inline-flex;align-items:center;gap:.45em}
+  .legend i{display:inline-block;width:1.4em;height:.85em;border:1.4px solid var(--ink)}
+
+  /* two scripts, three languages */
+  .tri{display:grid;grid-template-columns:auto 1fr;gap:.9em 1.6em;align-items:center;margin:1.1em 0 1em;max-width:980px}
+  .tri .lbl{font-size:clamp(11px,1.05vw,14px);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:right}
+  .tri .lbl b{display:block;font-size:2.6em;letter-spacing:0;color:var(--ink);line-height:1}
+  .tri .row{display:flex;flex-wrap:wrap;gap:.6em}
+  .tri .row span{border:2px solid var(--ink);background:#fff;border-radius:4px;padding:.35em 1em;
+    font-size:clamp(17px,2.1vw,28px);font-weight:700}
+  .tri .row span.en{background:var(--mark)}
+
+  /* 114 schools */
+  .mois{display:flex;width:100%;max-width:1000px;height:64px;border:1.5px solid var(--ink);margin:1em 0 .5em}
+  .mois div{display:flex;align-items:center;padding:0 .9em;font-weight:700;font-size:clamp(15px,1.8vw,24px)}
+  .mois .emi{background:var(--mark);border-right:1.5px solid var(--ink);flex:114}
+  .mois .cmi{background:#fff;flex:307;color:var(--soft);justify-content:flex-end}
+  .mois-key{display:flex;justify-content:space-between;max-width:1000px;font-size:clamp(13px,1.35vw,18px);color:var(--soft)}
+  .mois-key b{color:var(--ink)}
+
+
+  /* Hong Kong in one minute */
+  .basics{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3.5vw;align-items:center;margin-top:.6em}
+  @media screen and (max-width:820px){.basics{grid-template-columns:1fr}}
+  svg.map{width:clamp(260px,30vw,390px);height:auto;display:block}
+  .fact{display:grid;grid-template-columns:6.4em 1fr;gap:1em;padding:.5em 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .fact:first-child{border-top:2px solid var(--ink)}
+  .fact .k{font-size:clamp(10px,1vw,13px);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+  .fact .v{font-size:clamp(15px,1.75vw,23px);line-height:1.35}
+
+
+  /* a sentence with a word-by-word gloss under the Cantonese parts */
+  .gloss{display:flex;flex-wrap:wrap;gap:.55em .3em;align-items:flex-start;margin:1.1em 0 .5em;max-width:1120px}
+  .gloss .c{display:flex;flex-direction:column}
+  .gloss .t{font-size:clamp(22px,3vw,42px);line-height:1.3}
+  .gloss .c.en .t{background:var(--mark);border-radius:3px;padding:0 .1em}
+  .gloss .c.p{margin-left:-.25em}
+  .gloss .g{font-size:clamp(12px,1.35vw,17px);color:#6b645d;margin-top:.2em;letter-spacing:.02em;white-space:nowrap}
+  .tr{font-style:italic;color:var(--soft);font-size:clamp(14px,1.5vw,20px);max-width:none;margin:.3em 0 .9em}
+
+  .bar-nav .right{display:flex;align-items:center;gap:16px}
+  .fsbtn{
+    display:inline-flex;align-items:center;gap:6px;
+    font:inherit;font-size:12px;line-height:1;cursor:pointer;
+    color:var(--soft);background:#fff;border:1px solid var(--line);
+    border-radius:3px;padding:6px 9px;
+  }
+  .fsbtn:hover{color:var(--ink);border-color:var(--ink)}
+  .fsbtn svg{display:block}
+  @media print{
+    @page{size:13.333in 7.5in;margin:0}
+    html,body{background:var(--paper);height:auto}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:0}
+    .bar-nav,.prog,.hint{display:none !important}
+    .slide{
+      display:flex !important;
+      width:13.333in;height:7.5in;min-height:0;
+      padding:.25in .7in;overflow:hidden;
+      break-after:page;page-break-after:always;break-inside:avoid;
+    }
+    .slide:last-of-type{break-after:auto;page-break-after:auto}
+    .figslide{padding-left:.35in;padding-right:.35in}
+    .figwrap{overflow:visible}
+    .haspic .pic{mix-blend-mode:multiply}
+    *{animation:none !important}
+    .rv{opacity:1 !important}
+    .dz .en{background:var(--mark) !important}
+    .dz-tr,.dz-out{opacity:1 !important}
+    .tap{display:none !important}
+    .seg{cursor:auto}
+    .card{break-inside:avoid}
+    th,td{padding-top:.34em;padding-bottom:.34em}
+  }
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="inner">
+    <h1>English in<br>Hong Kong</h1>
+    <p class="sub">One city, three languages &mdash; and its own kind of English</p>
+    <p class="by">Global English &middot; English in Asia<br>
+       Seoungyoon &middot; Max &middot; Seojin &middot; Heawook</p>
+    <p class="hint">press &rarr; to start &middot; F = fullscreen</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">first, the basics</p>
+    <h2>Hong Kong in one minute</h2>
+    <div class="basics">
+      <svg viewBox="0 0 370 310" xmlns="http://www.w3.org/2000/svg" class="map" role="img" aria-label="Hong Kong lies on the south coast of China, south-west of Seoul">
+<path d="M 194.6 70 Q 289.6 177.3 58.6 264.7" fill="none" stroke="#8a827a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="234.6" y="195.3" font-size="13" fill="#8a827a">about 4 h by plane</text>
+<text x="40" y="150" font-size="13" letter-spacing="3" fill="#b9b2aa">CHINA</text>
+<circle cx="82.0" cy="40.7" r="5" fill="#23211e"/>
+<text x="93.0" y="45.7" text-anchor="start" font-size="15" font-weight="400" fill="#23211e">Beijing</text>
+<circle cx="136.2" cy="151.5" r="5" fill="#23211e"/>
+<text x="147.2" y="156.5" text-anchor="start" font-size="15" font-weight="400" fill="#23211e">Shanghai</text>
+<circle cx="194.6" cy="70.0" r="5" fill="#23211e"/>
+<text x="205.6" y="75.0" text-anchor="start" font-size="15" font-weight="400" fill="#23211e">Seoul</text>
+<circle cx="329.6" cy="94.2" r="5" fill="#23211e"/>
+<text x="318.6" y="99.2" text-anchor="end" font-size="15" font-weight="400" fill="#23211e">Tokyo</text>
+<circle cx="58.6" cy="264.7" r="11" fill="#ffe27a" stroke="#23211e" stroke-width="2"/>
+<text x="76.6" y="269.7" text-anchor="start" font-size="20" font-weight="700" fill="#23211e">Hong Kong</text>
+</svg>
+      <div>
+        <div class="fact"><span class="k">where</span><span class="v">a city on the south coast of China</span></div>
+        <div class="fact"><span class="k">who</span><span class="v">about 7.5 million people</span></div>
+        <div class="fact"><span class="k">what</span><span class="v">part of China since 1997 &mdash; but with its own laws, money and passport</span></div>
+        <div class="fact"><span class="k">language</span><span class="v"><b>Cantonese</b> &mdash; a Chinese language, but not Mandarin.
+          Both are written with Chinese characters, but spoken they sound so different that <span class="mark">people often can&rsquo;t understand each other.</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide figslide">
+  <div class="inner">
+    <p class="kicker">how English got there</p>
+    <h2>155 years of British rule</h2>
+    <div class="figwrap"><svg viewBox="0 0 1180 222" xmlns="http://www.w3.org/2000/svg" class="hist" role="img" aria-label="1842 British colony, 1898 lease, 1974 Chinese official, 1997 return to China">
+<rect x="1" y="4" width="260" height="212" rx="4" fill="#ffffff" stroke="#23211e" stroke-width="1.2"/>
+<text x="25" y="50" font-size="32" font-weight="700" fill="#23211e">1842</text>
+<line x1="25" y1="68" x2="237" y2="68" stroke="#ddd6cc" stroke-width="1"/>
+<text x="25" y="100" font-size="18" fill="#23211e">Hong Kong becomes</text>
+<text x="25" y="126" font-size="18" fill="#23211e">a British colony.</text>
+<text x="25" y="152" font-size="18" fill="#23211e">English is the only</text>
+<text x="25" y="178" font-size="18" fill="#23211e">official language.</text>
+<path d="M 269 110 L 295 110" stroke="#23211e" stroke-width="2"/>
+<path d="M 295 110 l -8 -6 M 295 110 l -8 6" stroke="#23211e" stroke-width="2" fill="none"/>
+<rect x="307" y="4" width="260" height="212" rx="4" fill="#ffffff" stroke="#23211e" stroke-width="1.2"/>
+<text x="331" y="50" font-size="32" font-weight="700" fill="#23211e">1898</text>
+<line x1="331" y1="68" x2="543" y2="68" stroke="#ddd6cc" stroke-width="1"/>
+<text x="331" y="100" font-size="18" fill="#23211e">Britain leases more</text>
+<text x="331" y="126" font-size="18" fill="#23211e">land around it —</text>
+<text x="331" y="152" font-size="18" fill="#23211e">for 99 years.</text>
+<path d="M 575 110 L 601 110" stroke="#23211e" stroke-width="2"/>
+<path d="M 601 110 l -8 -6 M 601 110 l -8 6" stroke="#23211e" stroke-width="2" fill="none"/>
+<rect x="613" y="4" width="260" height="212" rx="4" fill="#ffffff" stroke="#23211e" stroke-width="1.2"/>
+<text x="637" y="50" font-size="32" font-weight="700" fill="#23211e">1974</text>
+<line x1="637" y1="68" x2="849" y2="68" stroke="#ddd6cc" stroke-width="1"/>
+<text x="637" y="100" font-size="18" fill="#23211e">Chinese becomes an</text>
+<text x="637" y="126" font-size="18" fill="#23211e">official language too,</text>
+<text x="637" y="152" font-size="18" fill="#23211e">after 130+ years.</text>
+<path d="M 881 110 L 907 110" stroke="#23211e" stroke-width="2"/>
+<path d="M 907 110 l -8 -6 M 907 110 l -8 6" stroke="#23211e" stroke-width="2" fill="none"/>
+<rect x="919" y="4" width="260" height="212" rx="4" fill="#23211e" stroke="#23211e" stroke-width="2"/>
+<text x="943" y="50" font-size="32" font-weight="700" fill="#ffffff">1997</text>
+<line x1="943" y1="68" x2="1155" y2="68" stroke="#5a544e" stroke-width="1"/>
+<text x="943" y="100" font-size="18" fill="#ffffff">Hong Kong returns</text>
+<text x="943" y="126" font-size="18" fill="#ffffff">to China. English</text>
+<text x="943" y="152" font-size="18" fill="#ffffff">stays official.</text>
+</svg></div>
+    <p class="lead">For more than 130 years, <span class="mark">English was the only official language</span> &mdash;
+      in a city where almost everyone spoke Cantonese.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">how people really talk</p>
+    <h2>In Hong Kong, people mix English into Cantonese.</h2>
+    <div class="gloss"><span class="c zh"><span class="t zh" lang="zh-HK">我今日好</span><span class="g">I · today · very</span></span><span class="c en"><span class="t zh" lang="zh-HK">busy</span><span class="g">&nbsp;</span></span><span class="c p"><span class="t zh" lang="zh-HK">，</span><span class="g">&nbsp;</span></span><span class="c zh"><span class="t zh" lang="zh-HK">有兩個</span><span class="g">have · two</span></span><span class="c en"><span class="t zh" lang="zh-HK">meeting</span><span class="g">&nbsp;</span></span><span class="c p"><span class="t zh" lang="zh-HK">，</span><span class="g">&nbsp;</span></span><span class="c zh"><span class="t zh" lang="zh-HK">又要</span><span class="g">also · must</span></span><span class="c en"><span class="t zh" lang="zh-HK">check email</span><span class="g">&nbsp;</span></span><span class="c p"><span class="t zh" lang="zh-HK">，</span><span class="g">&nbsp;</span></span><span class="c en"><span class="t zh" lang="zh-HK">send</span><span class="g">&nbsp;</span></span><span class="c zh"><span class="t zh" lang="zh-HK">個</span><span class="g">a</span></span><span class="c en"><span class="t zh" lang="zh-HK">file</span><span class="g">&nbsp;</span></span><span class="c zh"><span class="t zh" lang="zh-HK">俾</span><span class="g">to</span></span><span class="c en"><span class="t zh" lang="zh-HK">boss</span><span class="g">&nbsp;</span></span><span class="c p"><span class="t zh" lang="zh-HK">。</span><span class="g">&nbsp;</span></span></div>
+    <p class="tr">&ldquo;I&rsquo;m really busy today. I have two meetings, I have to check my email and send a file to my boss.&rdquo;</p>
+    <p class="lead">The grammar is Cantonese &mdash; but the important words come straight from English.
+      Nobody translates them. <span class="mark">Linguists call this code-mixing</span> &mdash; Hong Kong&rsquo;s version of Denglisch.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">who speaks what &middot; census 2021</p>
+    <h2>Most people can speak English.<br>Almost nobody uses it every day.</h2>
+    <div class="legend">
+      <span><i style="background:#ffe27a"></i>can speak it</span>
+      <span><i style="background:#23211e"></i>use it as their everyday language</span>
+    </div>
+    <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" class="cen" role="img" aria-label="Hong Kong 2021: can speak Cantonese 93.7, English 58.7, Mandarin 54.2 percent; everyday language Cantonese 88.2, English 4.6, Mandarin 2.3 percent">
+<text x="152" y="50" text-anchor="end" font-size="20" font-weight="700" fill="#23211e">Cantonese</text>
+<rect x="170" y="14" width="655.9" height="28" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
+<text x="815.9" y="34" text-anchor="end" font-size="16" font-weight="700" fill="#23211e">93.7%</text>
+<rect x="170" y="48" width="617.4" height="28" fill="#23211e" stroke="#23211e" stroke-width="1.4"/>
+<text x="777.4" y="68" text-anchor="end" font-size="16" font-weight="700" fill="#ffffff">88.2%</text>
+<text x="152" y="146" text-anchor="end" font-size="20" font-weight="700" fill="#23211e">English</text>
+<rect x="170" y="110" width="410.9" height="28" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
+<text x="570.9" y="130" text-anchor="end" font-size="16" font-weight="700" fill="#23211e">58.7%</text>
+<rect x="170" y="144" width="32.2" height="28" fill="#23211e" stroke="#23211e" stroke-width="1.4"/>
+<text x="212.2" y="164" text-anchor="start" font-size="16" font-weight="700" fill="#23211e">4.6%</text>
+<text x="152" y="242" text-anchor="end" font-size="20" font-weight="700" fill="#23211e">Mandarin</text>
+<rect x="170" y="206" width="379.4" height="28" fill="#ffe27a" stroke="#23211e" stroke-width="1.4"/>
+<text x="539.4" y="226" text-anchor="end" font-size="16" font-weight="700" fill="#23211e">54.2%</text>
+<rect x="170" y="240" width="16.1" height="28" fill="#23211e" stroke="#23211e" stroke-width="1.4"/>
+<text x="196.1" y="260" text-anchor="start" font-size="16" font-weight="700" fill="#23211e">2.3%</text>
+</svg>
+    <p class="small">People aged 5 and over. Hong Kong Census and Statistics Department, 2021 Population Census.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">the official plan</p>
+    <h2>&ldquo;Biliterate and trilingual&rdquo;</h2>
+    <div class="tri">
+      <div class="lbl"><b>2</b>languages to write</div>
+      <div class="row"><span>Chinese</span><span class="en">English</span></div>
+      <div class="lbl"><b>3</b>languages to speak</div>
+      <div class="row"><span>Cantonese</span><span class="en">English</span><span>Mandarin</span></div>
+    </div>
+    <p class="lead">That has been Hong Kong&rsquo;s language goal since the 1990s.
+      You can hear it on the metro: <span class="mark">every announcement comes in all three.</span></p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">English at school</p>
+    <h2>1998: only 114 schools kept English.</h2>
+    <p class="lead">After the handover, Chinese became the normal teaching language in secondary schools. Only a few were allowed to stay with English.</p>
+    <div class="mois"><div class="emi">114</div><div class="cmi">about 300</div></div>
+    <div class="mois-key"><span><b>allowed to keep teaching in English</b></span><span><b>teaching in Chinese</b></span></div>
+    <p class="lead" style="margin-top:1em">A place at one of those 114 schools quickly became <span class="mark">a big prize for parents.</span></p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">quiz &middot; English inside Cantonese</p>
+    <h2>Cantonese borrowed English by sound.<br>Can you hear the English word?</h2>
+    <p class="tap">say it out loud &mdash; then click</p>
+    <div class="cards fake">
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">巴士</span></div><div class="de">said like &ldquo;baa-si&rdquo;</div><div class="a"><span class="in">the English word</span>bus</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">的士</span></div><div class="de">said like &ldquo;dik-si&rdquo;</div><div class="a"><span class="in">the English word</span>taxi</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">士多</span></div><div class="de">said like &ldquo;si-do&rdquo;</div><div class="a"><span class="in">the English word</span>store &mdash; a small shop</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">三文治</span></div><div class="de">said like &ldquo;saam-man-ji&rdquo;</div><div class="a"><span class="in">the English word</span>sandwich</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">朱古力</span></div><div class="de">said like &ldquo;jyu-gu-lik&rdquo;</div><div class="a"><span class="in">the English word</span>chocolate</div></div>
+      <div class="card"><div class="q"><span class="zh" lang="zh-HK">士多啤梨</span></div><div class="de">said like &ldquo;si-do-be-lei&rdquo;</div><div class="a"><span class="in">the English word</span>strawberry</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">the Hong Kong accent</p>
+    <h2>Where you can hear Cantonese in English</h2>
+    <table>
+      <tr><th>you write</th><th>it can sound like</th><th>because in Cantonese &hellip;</th></tr>
+      <tr><td>three</td><td class="fr">tree &middot; free</td><td>there is no &ldquo;th&rdquo; sound</td></tr>
+      <tr><td>this</td><td class="fr">dis</td><td>there is no &ldquo;th&rdquo; sound</td></tr>
+      <tr><td>light</td><td class="fr">night</td><td>many speakers mix n and l</td></tr>
+      <tr><td>milk</td><td class="fr">miuk</td><td>no word ends in an l</td></tr>
+      <tr><td>next</td><td class="fr">nex</td><td>no word ends in two consonants</td></tr>
+    </table>
+    <p class="lead">Not random mistakes &mdash; <span class="mark">regular patterns that come from Cantonese.</span></p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">Kongish</p>
+    <h2>English letters, Cantonese grammar</h2>
+    <div class="talk">
+      <div class="row"><span class="de">I buy <span class="en">jor</span> a new phone.</span><span class="gl">I bought a new phone. &mdash; <em>jor</em> = &ldquo;done&rdquo;</span></div>
+      <div class="row"><span class="de">Today I just <span class="en">hea</span> at home.</span><span class="gl">Today I&rsquo;m just lazing around at home.</span></div>
+      <div class="row"><span class="de">Add oil <span class="en">la</span>!</span><span class="gl">Keep going, you can do it!</span></div>
+    </div>
+    <p class="lead">In 2015, a group of English teachers started a Facebook page called <b>Kongish Daily</b>
+      and posted the news like this.</p>
+    <p class="lead"><span class="mark">Half joke, half identity</span> &mdash; and suddenly the mix had a name.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">quiz &middot; Hong Kong words in English</p>
+    <h2>The Oxford Dictionary took these from Hong Kong.<br>What do they mean?</h2>
+    <p class="tap">guess first &mdash; then click</p>
+    <div class="cards fake">
+      <div class="card"><div class="q">add oil</div><div class="a"><span class="in">in the Oxford English Dictionary since 2018</span>keep going &mdash; you can do it!</div></div>
+      <div class="card"><div class="q">wet market</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>a market for fresh meat, fish and vegetables</div></div>
+      <div class="card"><div class="q">dai pai dong</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>an open-air food stall</div></div>
+      <div class="card"><div class="q">sitting-out area</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>a small public space with benches</div></div>
+      <div class="card"><div class="q">kaifong</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>a neighbourhood association</div></div>
+      <div class="card"><div class="q">lucky money</div><div class="a"><span class="in">in the Oxford English Dictionary since 2016</span>money in a red envelope at Chinese New Year</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">our answer</p>
+    <h2>Bad English &mdash; or Hong Kong English?</h2>
+    <div class="two">
+      <div>
+        <h3>some say it&rsquo;s bad English &hellip;</h3>
+        <ul>
+          <li>it doesn&rsquo;t sound British or American</li>
+          <li>it mixes in Cantonese words and grammar</li>
+        </ul>
+      </div>
+      <div>
+        <h3>but it&rsquo;s a real variety &hellip;</h3>
+        <ul>
+          <li>its sounds follow regular patterns <span class="eg">&mdash; three &rarr; tree</span></li>
+          <li>it has its own words <span class="eg">&mdash; the Oxford Dictionary lists them</span></li>
+          <li>every English does this <span class="eg">&mdash; British, American, Singapore</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="lead">Hong Kong English isn&rsquo;t broken English. It&rsquo;s English with a Hong Kong accent &mdash;
+      and every English has an accent.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">your turn</p>
+    <h2>Hong Kong says <span class="mark">add oil</span>.<br>Korea says <span class="mark">화이팅</span>.</h2>
+    <p class="small" style="margin-top:-.2em">add oil = Cantonese <span class="zh" lang="zh-HK">加油</span>, literally &ldquo;add fuel&rdquo; &middot; 화이팅 = &ldquo;fighting!&rdquo;</p>
+    <p class="lead">Both mean: <b>you can do it!</b> Both are English words with a meaning you only learn locally.</p>
+    <div class="rule"></div>
+    <p class="lead"><b>So &mdash; is Korean English a mistake?<br>Or a variety of its own, like Hong Kong English?</b></p>
+    <p class="poll">hands up &rarr; <b>mistake</b> &middot; <b>variety</b></p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker">sources</p>
+    <h2>Where we got this from.</h2>
+    <ul class="refs">
+      <li><span class="what">Who speaks what</span> &mdash; Hong Kong Census and Statistics Department, 2021 Population Census (usual spoken language; ability to speak other languages)</li>
+      <li><span class="what">Official languages</span> &mdash; Official Languages Ordinance (1974); Basic Law, Article 9</li>
+      <li><span class="what">114 schools</span> &mdash; Medium of Instruction policy, Education Department (1997/98)</li>
+      <li><span class="what">The accent</span> &mdash; research on Hong Kong English pronunciation, e.g. Kirkpatrick, Deterding &amp; Wong (2008)</li>
+      <li><span class="what">Hong Kong words in English</span> &mdash; Oxford English Dictionary updates, March 2016 and October 2018 (&ldquo;add oil&rdquo;)</li>
+      <li><span class="what">Kongish</span> &mdash; Kongish Daily (Facebook, since 2015); Cantonese loanwords from English</li>
+    </ul>
+  </div>
+</section>
+
+<div class="bar-nav">
+  <span>English in Hong Kong</span>
+  <span class="right">
+    <span><b id="cur">1</b> / <span id="tot">14</span> &nbsp;&nbsp; &larr; &rarr;</span>
+    <button class="fsbtn" id="fs" title="fullscreen (F)">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8"/>
+      </svg>
+      <span id="fslabel">fullscreen</span>
+    </button>
+  </span>
+</div>
+
+<script>
+  var slides = document.querySelectorAll('.slide');
+  var i = 0;
+  document.getElementById('tot').textContent = slides.length;
+
+  function show(n){
+    var back = n < i;
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){ s.classList.toggle('on', k === i); });
+    // arriving from the left: reveals start hidden. coming back: already shown.
+    slides[i].querySelectorAll('.rv').forEach(function(e){
+      e.classList.toggle('shown', back);
+    });
+    slides[i].querySelectorAll('.dz').forEach(function(e){
+      e.classList.toggle('lit', back);
+    });
+    document.getElementById('cur').textContent = i + 1;
+    document.getElementById('prog').style.width = ((i + 1) / slides.length * 100) + '%';
+    window.scrollTo(0, 0);
+    location.hash = i + 1;
+  }
+
+  // uncover one label, in whatever order the class shouts them out
+  function toggleStep(step){
+    var el = slides[i].querySelector('.rv[data-step="' + step + '"]');
+    if (el) el.classList.toggle('shown');
+  }
+  function revealAll(){
+    slides[i].querySelectorAll('.rv').forEach(function(e){ e.classList.add('shown'); });
+    slides[i].querySelectorAll('.dz').forEach(function(e){ e.classList.add('lit'); });
+  }
+  function next(){ show(i + 1); }
+  function prev(){ show(i - 1); }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { next(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp')                    { prev(); e.preventDefault(); }
+    if (e.key >= '1' && e.key <= '9') { toggleStep(e.key); e.preventDefault(); }
+    if (e.key === 'a' || e.key === 'A') { revealAll(); e.preventDefault(); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End')  show(slides.length - 1);
+    if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    }
+  });
+
+  // click the right side = next, left side = back (but not on a quiz card)
+  document.addEventListener('click', function(e){
+    var dz = e.target.closest('.dz');
+    if (dz) { dz.classList.toggle('lit'); return; }
+    var seg = e.target.closest('.seg');
+    if (seg) { toggleStep(seg.dataset.step); return; }
+    if (e.target.closest('.card') || e.target.closest('.fsbtn')) return;
+    if (e.clientX > window.innerWidth * 0.28) next(); else prev();
+  });
+
+  document.getElementById('fs').addEventListener('click', function(e){
+    e.stopPropagation();
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  });
+  document.addEventListener('fullscreenchange', function(){
+    document.getElementById('fslabel').textContent =
+      document.fullscreenElement ? 'exit' : 'fullscreen';
+  });
+
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('open'); });
+  });
+
+  var start = parseInt(location.hash.replace('#',''), 10);
+  show(start > 0 ? start - 1 : 0);
+</script>
+</body>
+</html>
