@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0f">
+<meta name="robots" content="noindex">
+<title>Terror – Control Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<script src="terror-assets/config.js"></script>
+<style>
+  :root{
+    --bg:#0b0c0f; --card:#14161a; --ink:#ece5d6; --soft:#a39b8b; --faint:#5f594f; --line:rgba(236,229,214,.12);
+    --brass:#c9a45c; --brass-hi:#e3c27f; --red:#c8312f; --steel:#7f9bb0; --ok:#62c584;
+    --serif:"Playfair Display",Georgia,serif; --type:"Special Elite","Courier New",monospace;
+    --sans:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+    padding:max(16px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  header h1{font-family:var(--serif);font-weight:900;font-size:26px}
+  header span{font-family:var(--type);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+  .status{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft);padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}
+  .dot.ok{background:var(--ok)} .dot.bad{background:var(--red)} .dot.warn{background:#e0a43a}
+  .status b{color:var(--ink)}
+
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+  .big{width:100%;padding:20px;font-size:20px;font-weight:700;text-align:left;display:flex;justify-content:space-between;align-items:center;
+    background:linear-gradient(160deg,var(--brass-hi),var(--brass));color:#1a1408;box-shadow:0 12px 26px -14px #000}
+  .big small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:2px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ghost{padding:14px;font-size:15px;font-weight:600;background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .danger{padding:16px;font-size:16px;font-weight:700;background:transparent;color:#ff8a86;border:1.5px solid #7e1a1c;width:100%}
+
+  h2{font-family:var(--type);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:26px 0 10px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+  .q.live{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+  .q .k{font-family:var(--type);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+  .q .t{font-weight:600;font-size:16.5px;margin:4px 0 8px;line-height:1.3}
+  .q .c{font-size:13.5px;color:var(--soft);display:flex;gap:12px;flex-wrap:wrap}
+  .q .c b{color:var(--ink)}
+  .q button{margin-top:10px;width:100%;padding:12px;font-size:15px;font-weight:700;background:rgba(201,164,92,.14);color:var(--brass-hi);border:1px solid rgba(201,164,92,.4)}
+  .q.live button{background:rgba(98,197,132,.12);color:var(--ok);border-color:rgba(98,197,132,.5)}
+
+  .keybox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+  .keybox p{font-size:14px;color:var(--soft);line-height:1.5;margin-bottom:10px}
+  .keybox input{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:8px;border:1px solid #3a3d44;background:#0e0f12;color:#fff}
+  .keybox button{margin-top:10px;width:100%;padding:13px;font-weight:700;background:var(--brass);color:#1a1408}
+  .msg{font-size:14px;min-height:1.3em;margin-top:10px;color:var(--brass-hi)}
+  .foot{font-size:12px;color:var(--faint);text-align:center;margin-top:24px;line-height:1.6}
+  .foot a{color:var(--soft)}
+</style>
+</head>
+<body>
+<header><h1>Control Room</h1><span>Terror · Admin</span></header>
+
+<div class="keybox" id="keybox" hidden>
+  <p>Enter your admin password once. It stays saved on this phone only.</p>
+  <input id="key" type="password" autocomplete="current-password" placeholder="Admin password">
+  <button id="savekey">Save</button>
+  <div class="msg" id="keymsg"></div>
+</div>
+
+<div class="status"><span class="dot" id="dot"></span><span id="status">connecting…</span></div>
+
+<button class="big" id="next"><span><span id="next-t">▶ Next question</span><small id="next-s"></small></span><span>→</span></button>
+<div class="row">
+  <button class="ghost" id="close">■ Close voting</button>
+  <button class="ghost" id="forget">Change password</button>
+</div>
+
+<h2>Questions</h2>
+<div id="list"></div>
+
+<h2>After your test run</h2>
+<button class="danger" id="reset">🗑 Reset ALL votes</button>
+<div class="msg" id="resetmsg"></div>
+
+<p class="foot">The slides follow this page automatically.<br>
+  Phones vote at <a id="votelink" href="vote.html">vote.html</a></p>
+
+<script>
+(function(){
+  "use strict";
+  var CFG = window.TERROR_CONFIG || { polls:{} };
+  var POLLS = CFG.polls || {};
+  var ORDER = Object.keys(POLLS);
+  function lsGet(k){ try { return localStorage.getItem("terror." + k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { if (v == null) localStorage.removeItem("terror." + k); else localStorage.setItem("terror." + k, v); } catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("api")) lsSet("api", qs.get("api").replace(/\/+$/, ""));
+  var API = (lsGet("api") || CFG.apiBase || "").replace(/\/+$/, "");
+  var live = { ok: false, active: null, online: 0, polls: {} };
+  var busy = false;
+
+  function key(){ return lsGet("adminKey") || ""; }
+  function showKeybox(show){ $("keybox").hidden = !show; }
+
+  function admin(path, body){
+    return fetch(API + path, {
+      method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Key": key() },
+      body: JSON.stringify(body), cache: "no-store"
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if (!r.ok || j.ok === false) throw new Error(j.error || ("HTTP " + r.status));
+        return j;
+      });
+    });
+  }
+  function setActive(id){
+    if (busy) return; busy = true;
+    admin("/admin/active", { poll: id }).then(function(j){ live.active = j.active || null; })
+      .catch(function(e){ alertKey(e); })
+      .then(function(){ busy = false; render(); });
+  }
+  function alertKey(e){
+    if (e.message === "wrong admin key") { lsSet("adminKey", null); showKeybox(true); $("keymsg").textContent = "Wrong password — try again."; }
+    else { $("status").textContent = "Error: " + e.message; }
+  }
+
+  function nextId(){
+    if (!live.active) {
+      // nothing open: the first question nobody has voted on yet, else the first one
+      for (var k = 0; k < ORDER.length; k++) if (!(live.polls[ORDER[k]] && live.polls[ORDER[k]].total)) return ORDER[k];
+      return ORDER[0];
+    }
+    var i = ORDER.indexOf(live.active);
+    return i >= 0 && i < ORDER.length - 1 ? ORDER[i + 1] : null;
+  }
+
+  function render(){
+    var d = $("dot");
+    if (!API || API.indexOf("REPLACE-ME") >= 0) { d.className = "dot bad"; $("status").textContent = "No server address in config.js yet."; }
+    else if (!live.ok) { d.className = "dot bad"; $("status").textContent = "No connection — retrying…"; }
+    else if (!key()) { d.className = "dot warn"; $("status").innerHTML = "Connected · enter your password above"; }
+    else {
+      d.className = "dot ok";
+      var a = live.active && POLLS[live.active];
+      $("status").innerHTML = "<b>" + (live.online || 0) + "</b> " + (live.online === 1 ? "juror" : "jurors") + " online · " +
+        (a ? "open: <b>" + (a.kicker || live.active) + "</b>" : "no question open");
+    }
+    var n = nextId();
+    $("next-t").textContent = n ? "▶ " + (live.active ? "Next question" : "Send question") : "✓ Last question is open";
+    $("next-s").textContent = n ? (POLLS[n].kicker + " · " + POLLS[n].question) : "Close voting when everyone has voted";
+    $("next").disabled = !n;
+    $("next").style.opacity = n ? 1 : .5;
+
+    var html = ORDER.map(function(id){
+      var p = POLLS[id], r = live.polls[id] || { counts: {}, total: 0 }, open = live.ok && live.active === id;
+      var counts = p.options.map(function(o){ return o.label + ": <b>" + (r.counts[o.id] || 0) + "</b>"; }).join("");
+      return '<div class="q' + (open ? " live" : "") + '"><div class="k">' + p.kicker + '</div><div class="t">' + p.question + '</div>' +
+        '<div class="c">' + counts + '<span>total <b>' + r.total + '</b></span></div>' +
+        '<button data-id="' + id + '">' + (open ? "● Live on the phones · tap to close" : "▶ Send this question") + '</button></div>';
+    }).join("");
+    // only touch the list when something changed, so a tap never lands on a button that is being replaced
+    if (html === lastList) return;
+    lastList = html;
+    $("list").innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll("#list button"), function(b){
+      b.onclick = function(){ setActive(live.active === b.dataset.id ? null : b.dataset.id); };
+    });
+  }
+  var lastList = "";
+
+  function loop(){
+    if (!API || API.indexOf("REPLACE-ME") >= 0) { render(); return; }
+    fetch(API + "/state", { cache: "no-store" }).then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(j){ live = j; live.ok = true; })
+      .catch(function(){ live.ok = false; })
+      .then(function(){ if (!busy) render(); setTimeout(loop, 1500); });
+  }
+
+  $("savekey").onclick = function(){
+    var v = $("key").value.trim(); if (!v) return;
+    lsSet("adminKey", v); $("keymsg").textContent = "Checking…";
+    // harmless check: set the open question to what it already is
+    admin("/admin/active", { poll: live.active || null }).then(function(){
+      $("key").value = ""; $("keymsg").textContent = ""; showKeybox(false); render();
+    }).catch(function(e){ alertKey(e); });
+  };
+  $("forget").onclick = function(){ lsSet("adminKey", null); showKeybox(true); render(); };
+  $("next").onclick = function(){ var n = nextId(); if (n) setActive(n); };
+  $("close").onclick = function(){ setActive(null); };
+  $("reset").onclick = function(){
+    if (!confirm("Delete ALL votes of ALL questions?\n\nDo this after your test run, before the real presentation.")) return;
+    admin("/admin/reset", { poll: "all" }).then(function(){
+      $("resetmsg").textContent = "✓ All votes deleted. Everything is at 0 — ready for the presentation.";
+      live.active = null; render();
+    }).catch(function(e){ $("resetmsg").textContent = "Reset failed: " + e.message; alertKey(e); });
+  };
+
+  showKeybox(!key());
+  render();
+  loop();
+})();
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 // 2) The question texts can be changed here at any time; the worker only checks the ids.
 
 window.TERROR_CONFIG = {
-  apiBase: "https://terror-vote.REPLACE-ME.workers.dev",
+  apiBase: "https://terror-vote.jh9ysc8kmt.workers.dev",
 
   // where the QR code points. Empty = vote.html next to the slides.
   voteUrl: "",

@@ -19,6 +19,8 @@ phones, `→` reveals the results. `L` opens/closes voting, `M` = Plan B (type i
 votes counted by hand), `S` = settings (server + admin key, reset).
 
 - the deck: [terror.html](terror.html) · the phone page: [vote.html](vote.html)
+- remote control for my own phone (open questions, close voting, reset all votes
+  after the test run): [remote.html](remote.html)
 - questions and server address: [terror-assets/config.js](terror-assets/config.js)
 - the vote counter (Cloudflare Worker + D1) and how to set it up:
   [terror-vote-worker/ANLEITUNG.md](terror-vote-worker/ANLEITUNG.md)

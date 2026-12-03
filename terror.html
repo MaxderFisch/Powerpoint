@@ -799,7 +799,7 @@
         groups[g].forEach(function(e){
           setStepClass(e, true);
           // the "send" step: open this question on every phone (unless it is already open)
-          if (e.getAttribute("data-action") === "open" && live.active !== e.dataset.send && desired !== e.dataset.send) {
+          if (e.getAttribute("data-action") === "open" && live.active !== e.dataset.send && !isOpening(e.dataset.send)) {
             openPoll(e.dataset.send); toast("Question sent to the phones");
           }
         });
@@ -846,10 +846,10 @@
     });
   }
   function openPoll(id){
-    desired = id; syncError = ""; sync(); render();
+    want(id); syncError = ""; sync(); render();
   }
   function toggleOpen(id){
-    if (desired === id || live.active === id) { desired = null; toast("Voting closed"); sync(); render(); }
+    if (isOpening(id) || live.active === id) { want(null); toast("Voting closed"); sync(); render(); }
     else { openPoll(id); toast("Question sent to the phones"); }
   }
 
@@ -894,7 +894,7 @@
       if (manual(id))                         { cls = "off";  html = "✎ Counted by hand<small>press M to change</small>"; }
       else if (!apiConfigured() || !adminKey()) { cls = "off";  html = "▶ Send question to phones<small>first press S: server + admin key</small>"; }
       else if (open)                          { cls = "live"; html = "● Live on the phones<small>click to close voting</small>"; }
-      else if (desired === id)                { cls = "wait"; html = "… sending to phones" + (live.ok ? "" : "<small>no connection — press M for Plan B</small>"); }
+      else if (isOpening(id))                 { cls = "wait"; html = "… sending to phones" + (live.ok ? "" : "<small>no connection — press M for Plan B</small>"); }
       else                                    { cls = "";     html = "▶ Send question to phones<small>click or press →</small>"; }
       b.className = "sendbtn reveal" + (b.classList.contains("shown") ? " shown" : "") + (cls ? " " + cls : "");
       b.innerHTML = html;
@@ -916,21 +916,29 @@
   }
 
   // ---------- talking to the worker ----------
+  // The slides send a change once (and retry until it arrives). They never fight back afterwards,
+  // so the phone remote (remote.html) can open or close questions too.
   var desired;            // undefined = don't touch the server yet; null = no question open; "id" = open
+  var wantSeq = 0, doneSeq = 0;
   var syncing = false, syncError = "";
+  function want(v){ desired = v; if (v !== undefined) wantSeq++; }
+  function pending(){ return wantSeq !== doneSeq; }
+  function isOpening(id){ return pending() && desired === id; }
   function onSlide(){
     var s = slides[i];
     // normally a question only goes to the phones with the button (or →). autoOpenOnSlide: true = as soon as the slide shows
-    if (s.dataset.poll && CFG.autoOpenOnSlide) desired = s.dataset.poll;
-    else if (s.hasAttribute("data-lobby")) desired = null;
+    if (s.dataset.poll && CFG.autoOpenOnSlide) want(s.dataset.poll);
+    else if (s.hasAttribute("data-lobby")) want(null);
     sync();
   }
   function sync(){
-    if (desired === undefined || syncing || !apiConfigured() || !adminKey()) return;
-    if (live.ok && live.active === desired) return;
+    if (!pending() || desired === undefined || syncing || !apiConfigured() || !adminKey()) return;
+    var seq = wantSeq;
+    if (live.ok && live.active === desired) { doneSeq = seq; return; }
     syncing = true;
     adminPost("/admin/active", { poll: desired }).then(function(r){
       syncError = "";
+      doneSeq = Math.max(doneSeq, seq);
       live.active = r.active || null;
     }).catch(function(e){
       syncError = e.message === "wrong admin key" ? "admin key is wrong · press S" : "could not open the vote · retrying";
@@ -983,7 +991,8 @@
     saveSettings();
     adminPost("/admin/reset", { poll: "all" }).then(function(){
       Object.keys(POLLS).forEach(function(id){ store.set("manual." + id, null); });
-      desired = slides[i].dataset.poll || (slides[i].hasAttribute("data-lobby") ? null : undefined);
+      // the reset also closed every question on the server; nothing to send now
+      desired = null; doneSeq = wantSeq;
       $("#s-msg").textContent = "All votes deleted."; sync(); render();
     }).catch(function(e){ $("#s-msg").textContent = "Reset failed: " + e.message; });
   };
