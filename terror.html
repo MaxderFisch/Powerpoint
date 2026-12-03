@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Special+Elite&display=swap" rel="stylesheet">
-<script src="terror-assets/config.js"></script>
+<script src="terror-assets/config.js?v=3"></script>
 <script src="terror-assets/qrcode.js"></script>
 <style>
   :root{
@@ -791,6 +791,7 @@
     history.replaceState(null, "", "#" + (i + 1));
     onSlide();
     render();
+    reportSlide();
   }
   function next(){
     var groups = stepsOf(slides[i]);
@@ -804,6 +805,7 @@
           }
         });
         render();
+        reportSlide();
         return;
       }
     }
@@ -965,6 +967,53 @@
       .then(function(){ clearTimeout(to); render(); sync(); setTimeout(loop, 1500); });
   }
 
+  // ---------- phone remote (remote.html): Next / Back from the phone ----------
+  // The slides ask the server every 0.4 s for new button presses (about half a second delay in total).
+  var lastNav = null;
+  function navLoop(){
+    if (!apiConfigured()) { setTimeout(navLoop, 2000); return; }
+    var wait = 400;
+    fetch(apiBase() + "/nav?after=" + (lastNav == null ? -1 : lastNav), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        if (lastNav == null) { lastNav = j.last; return; }   // just opened: ignore presses from before
+        (j.cmds || []).forEach(function(c){
+          if (c.seq <= lastNav) return;
+          lastNav = c.seq;
+          if (dlgS.open || dlgM.open) return;
+          if (c.cmd === "next") next(); else if (c.cmd === "prev") prev();
+        });
+        if (j.last > lastNav) lastNav = j.last;
+      })
+      .catch(function(){ wait = 2000; })
+      .then(function(){ setTimeout(navLoop, wait); });
+  }
+
+  // tell the remote where we are and what the next tap will do
+  function titleOf(s){
+    var el = s.querySelector("h1, h2") || s.querySelector(".kicker");
+    return el ? el.textContent.replace(/\s+/g, " ").trim().slice(0, 90) : "";
+  }
+  function nextHint(){
+    var groups = stepsOf(slides[i]), left = 0, first = null;
+    groups.forEach(function(g){ if (g.some(function(e){ return !e.classList.contains("shown"); })) { left++; if (!first) first = g; } });
+    if (first) {
+      if (first.some(function(e){ return e.getAttribute("data-action") === "open"; })) return "sends the question to the phones";
+      if (first.some(function(e){ return e.classList.contains("vote-results"); })) return "shows the results";
+      return "shows the next part (" + left + " left on this slide)";
+    }
+    return i < slides.length - 1 ? "next slide: " + titleOf(slides[i + 1]) : "this is the last slide";
+  }
+  var reportTimer;
+  function reportSlide(){
+    clearTimeout(reportTimer);
+    reportTimer = setTimeout(function(){
+      if (!apiConfigured() || !adminKey() || i < 0) return;
+      adminPost("/admin/slide", { i: i + 1, n: slides.length, title: titleOf(slides[i]), hint: nextHint() }).catch(function(){});
+    }, 150);
+  }
+  setInterval(reportSlide, 10000);   // heartbeat: the remote sees that the slides are connected
+
   // ---------- settings (S) ----------
   var dlgS = $("#settings");
   function openSettings(){
@@ -1057,6 +1106,7 @@
   var start = parseInt(location.hash.replace("#", ""), 10);
   show(start > 0 ? start - 1 : 0, start > 0 ? "all" : null);
   loop();
+  navLoop();
 })();
 </script>
 </body>

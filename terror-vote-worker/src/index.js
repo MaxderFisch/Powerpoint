@@ -8,6 +8,11 @@
 //   POST /admin/active              { poll } or { poll: null }      (X-Admin-Key header)
 //   POST /admin/reset               { poll: "<id>" } or { poll: "all" } (X-Admin-Key header)
 //
+// Phone remote for the slides:
+//   POST /admin/nav                 { cmd: "next" | "prev" }         (X-Admin-Key header)
+//   GET  /nav?after=<seq>           slides: commands newer than seq (polled every ~0.4 s)
+//   POST /admin/slide               slides report where they are → shown on the remote via /state
+//
 // The question texts live in terror-assets/config.js on GitHub Pages, so wording can
 // change without redeploying this worker. Only the ids and options are checked here.
 
@@ -35,6 +40,8 @@ function ensureSchema(db) {
         ),
         db.prepare("CREATE TABLE IF NOT EXISTS state (k TEXT PRIMARY KEY, v TEXT)"),
         db.prepare("CREATE TABLE IF NOT EXISTS seen (voter TEXT PRIMARY KEY, ts INTEGER NOT NULL)"),
+        // AUTOINCREMENT: numbers are never reused, even after a reset
+        db.prepare("CREATE TABLE IF NOT EXISTS nav (seq INTEGER PRIMARY KEY AUTOINCREMENT, cmd TEXT NOT NULL, ts INTEGER NOT NULL)"),
       ])
       .catch((e) => {
         schemaReady = null;
@@ -178,9 +185,22 @@ export default {
         return json({ poll, ...(await pollCounts(db, poll)) }, 200, cors);
       }
 
+      if (path === "/nav" && request.method === "GET") {
+        const after = parseInt(url.searchParams.get("after") || "-1", 10);
+        const [lastRes, cmdRes] = await db.batch([
+          db.prepare("SELECT COALESCE(MAX(seq), 0) AS last FROM nav"),
+          db.prepare("SELECT seq, cmd FROM nav WHERE seq > ?1 AND ts > ?2 ORDER BY seq LIMIT 20").bind(
+            Number.isFinite(after) ? after : -1,
+            Date.now() - 30_000 // never replay old presses
+          ),
+        ]);
+        return json({ last: lastRes.results[0].last, cmds: cmdRes.results }, 200, cors);
+      }
+
       if (path === "/state" && request.method === "GET") {
         const stmts = [
           db.prepare("SELECT v FROM state WHERE k = 'active'"),
+          db.prepare("SELECT v FROM state WHERE k = 'slide'"),
           db.prepare("SELECT poll, option, COUNT(*) AS n FROM votes GROUP BY poll, option"),
           db.prepare("SELECT COUNT(*) AS n FROM seen WHERE ts > ?1").bind(Date.now() - ONLINE_WINDOW_MS),
           ...COMPARE.map(([a, b]) =>
@@ -191,8 +211,14 @@ export default {
               .bind(a, b)
           ),
         ];
-        const [activeRes, countRes, onlineRes, ...compareRes] = await db.batch(stmts);
+        const [activeRes, slideRes, countRes, onlineRes, ...compareRes] = await db.batch(stmts);
         const activeRow = activeRes.results[0];
+        let slide = null;
+        try {
+          slide = slideRes.results[0] ? JSON.parse(slideRes.results[0].v) : null;
+        } catch {
+          slide = null;
+        }
         const active = activeRow && POLLS[activeRow.v] ? activeRow.v : null;
         const polls = {};
         for (const id of Object.keys(POLLS)) {
@@ -208,7 +234,7 @@ export default {
           changed[`${a}>${b}`] = moves;
         });
         return json(
-          { active, online: onlineRes.results[0] ? onlineRes.results[0].n : 0, polls, changed, now: Date.now() },
+          { active, online: onlineRes.results[0] ? onlineRes.results[0].n : 0, polls, changed, slide, now: Date.now() },
           200,
           cors
         );
@@ -230,6 +256,31 @@ export default {
             .bind(poll)
             .run();
           return json({ ok: true, active: poll || null }, 200, cors);
+        }
+
+        if (path === "/admin/nav") {
+          if (body.cmd !== "next" && body.cmd !== "prev") return json({ ok: false, error: "unknown command" }, 400, cors);
+          const now = Date.now();
+          await db.batch([
+            db.prepare("INSERT INTO nav (cmd, ts) VALUES (?1, ?2)").bind(body.cmd, now),
+            db.prepare("DELETE FROM nav WHERE ts < ?1").bind(now - 120_000),
+          ]);
+          return json({ ok: true }, 200, cors);
+        }
+
+        if (path === "/admin/slide") {
+          const s = {
+            i: Number(body.i) || 0,
+            n: Number(body.n) || 0,
+            title: String(body.title || "").slice(0, 140),
+            hint: String(body.hint || "").slice(0, 140),
+            ts: Date.now(),
+          };
+          await db
+            .prepare("INSERT INTO state (k, v) VALUES ('slide', ?1) ON CONFLICT(k) DO UPDATE SET v = excluded.v")
+            .bind(JSON.stringify(s))
+            .run();
+          return json({ ok: true }, 200, cors);
         }
 
         if (path === "/admin/reset") {
