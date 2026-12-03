@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Special+Elite&display=swap" rel="stylesheet">
-<script src="terror-assets/config.js?v=4"></script>
+<script src="terror-assets/config.js?v=5"></script>
 <script src="terror-assets/qrcode.js"></script>
 <style>
   :root{
@@ -627,12 +627,16 @@
   <p class="frag" style="margin-top:30px;font-size:25px">Many law experts criticized the vote: the law says killing <b>innocent people</b> is <b>never allowed</b>.</p>
 </section>
 
-<!-- ═════════════ 20 · discussion ═════════════ -->
-<section class="slide">
-  <p class="kicker">Let's talk</p>
-  <h2>What do you think?</h2>
-  <div class="panel" style="margin-top:70px;padding:56px 64px;max-width:1300px">
-    <p style="font-family:var(--serif);font-weight:700;font-size:64px;line-height:1.2">Can the state <span class="brass">force its citizens</span> to risk their lives <span class="brass">at the front</span> to protect others?</p>
+<!-- ═════════════ 20 · last question (vote 4) ═════════════ -->
+<section class="slide" data-poll="front">
+  <div class="vote">
+    <div>
+      <p class="kicker" data-text="front.kicker"></p>
+      <h2 style="font-size:62px;line-height:1.15">Can the state <span class="brass">force its citizens</span> to risk their lives <span class="brass">at the front</span> to protect others?</h2>
+      <p class="ctx" data-text="front.context"></p>
+      <div class="vote-results reveal" data-step="2" data-results="front" data-big style="margin-top:48px"></div>
+    </div>
+    <div class="side" data-side="?"></div>
   </div>
 </section>
 

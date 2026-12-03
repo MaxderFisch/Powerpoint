@@ -23,6 +23,7 @@ const POLLS = {
   shoot1: ["yes", "no"],
   shoot2: ["yes", "no"],
   verdict: ["guilty", "notguilty"],
+  front: ["yes", "no"],
 };
 
 // "who changed their mind" between these two polls (same phone, both votes)

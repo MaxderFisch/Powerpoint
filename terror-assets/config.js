@@ -78,5 +78,14 @@ window.TERROR_CONFIG = {
         { id: "notguilty", label: "Not guilty" },
       ],
     },
+    front: {
+      kicker: "Last question",
+      question: "Can the state force its citizens to risk their lives at the front to protect others?",
+      context: "Soldiers must protect other people — even if they might die.",
+      options: [
+        { id: "yes", label: "Yes, it can" },
+        { id: "no", label: "No, it can't" },
+      ],
+    },
   },
 };
