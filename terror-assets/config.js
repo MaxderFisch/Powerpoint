@@ -24,30 +24,30 @@ window.TERROR_CONFIG = {
       kicker: "Warm-up 1 · The trolley",
       question: "Do you pull the lever?",
       context:
-        "A runaway trolley is heading for 5 people. If you pull the lever, it switches to a side track and kills 1 person instead.",
-      options: [
-        { id: "yes", label: "Pull the lever" },
-        { id: "no", label: "Do nothing" },
-      ],
-    },
-    arms: {
-      kicker: "Warm-up 2 · The trolley, again",
-      question: "Do you pull the lever?",
-      context:
-        "Now the trolley is heading for 100 people. Nobody will die, but every one of them loses an arm. If you pull the lever, it kills 1 person instead.",
+        "A train is going to kill 5 people. If you pull the lever, the train changes tracks and kills 1 person instead.",
       options: [
         { id: "yes", label: "Pull the lever" },
         { id: "no", label: "Do nothing" },
       ],
     },
     bridge: {
-      kicker: "Warm-up 3 · The bridge",
+      kicker: "Warm-up 2 · The bridge",
       question: "Do you push him?",
       context:
-        "The trolley is heading for 5 people. You stand on a bridge next to a very heavy man. If you push him down, his body stops the trolley. He dies, the 5 live.",
+        "The train is going to kill 5 people. You are on a bridge next to a big man. If you push him down, he stops the train. He dies. The 5 people live.",
       options: [
         { id: "yes", label: "Push him" },
         { id: "no", label: "Don't push" },
+      ],
+    },
+    arms: {
+      kicker: "Warm-up 3 · The hardest one",
+      question: "Do you pull the lever?",
+      context:
+        "The train is going to 1,000 people. Nobody dies — but all 1,000 lose both arms. If you pull the lever, the train kills 1 person instead.",
+      options: [
+        { id: "yes", label: "Pull the lever" },
+        { id: "no", label: "Do nothing" },
       ],
     },
     shoot1: {
@@ -63,7 +63,7 @@ window.TERROR_CONFIG = {
       kicker: "Jury question 2",
       question: "Would you still shoot the plane down?",
       context:
-        "The stadium was never evacuated. And maybe the passengers were breaking into the cockpit.",
+        "Maybe there is time to get everyone out of the stadium. Maybe the passengers are breaking into the cockpit. Nobody knows for sure.",
       options: [
         { id: "yes", label: "Yes, shoot" },
         { id: "no", label: "No, don't shoot" },
@@ -72,7 +72,7 @@ window.TERROR_CONFIG = {
     verdict: {
       kicker: "The verdict",
       question: "Is Lars Koch guilty of murder?",
-      context: "He killed 164 people. He saved 70,000. You are the court.",
+      context: "He killed 164 people. He saved 70,000. You decide.",
       options: [
         { id: "guilty", label: "Guilty" },
         { id: "notguilty", label: "Not guilty" },

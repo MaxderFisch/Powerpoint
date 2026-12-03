@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Special+Elite&display=swap" rel="stylesheet">
-<script src="terror-assets/config.js?v=3"></script>
+<script src="terror-assets/config.js?v=4"></script>
 <script src="terror-assets/qrcode.js"></script>
 <style>
   :root{
@@ -196,6 +196,12 @@
   ul.clean li{font-size:25px;line-height:1.4;padding:10px 0 10px 34px;position:relative}
   ul.clean li::before{content:"";position:absolute;left:0;top:24px;width:16px;height:2px;background:var(--brass)}
 
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .tile{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:4px;padding:28px 30px 26px}
+  .tile .v{display:block;font-family:var(--serif);font-weight:900;font-size:58px;line-height:1;color:var(--brass-hi);margin-bottom:14px}
+  .tile .v.red{color:var(--red)}
+  .tile p{font-size:25px;line-height:1.4}
+
   /* hud (outside the stage) */
   .hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;
     padding:9px 16px;font-size:12px;color:#8d867a;font-family:var(--sans);opacity:.35;transition:opacity .25s;z-index:100}
@@ -302,36 +308,7 @@
   </div>
 </section>
 
-<!-- ═════════════ 3 · 100 arms ═════════════ -->
-<section class="slide" data-poll="arms">
-  <div class="vote">
-    <div>
-      <p class="kicker" data-text="arms.kicker"></p>
-      <h2 data-text="arms.question"></h2>
-      <p class="ctx" data-text="arms.context"></p>
-      <svg class="illus" viewBox="0 0 900 200" aria-hidden="true">
-        <path class="ties" d="M20 120H880"/><path class="rail" d="M20 120H880"/>
-        <path class="ties" d="M290 120C410 120 450 180 560 180H880"/><path class="rail" d="M290 120C410 120 450 180 560 180H880"/>
-        <path class="speed" d="M14 88h28M4 100h38M18 76h22"/>
-        <use href="#tram" x="48" y="58" width="110" height="62"/>
-        <path class="lever" d="M292 168l16-30"/><circle cx="308" cy="137" r="6" fill="var(--red)"/><rect x="278" y="166" width="28" height="8" rx="2" fill="var(--faint)"/>
-        <g class="who" opacity=".9">
-          <use href="#person" x="640" y="90" width="16" height="30"/><use href="#person" x="660" y="90" width="16" height="30"/><use href="#person" x="680" y="90" width="16" height="30"/><use href="#person" x="700" y="90" width="16" height="30"/><use href="#person" x="720" y="90" width="16" height="30"/><use href="#person" x="740" y="90" width="16" height="30"/><use href="#person" x="760" y="90" width="16" height="30"/><use href="#person" x="780" y="90" width="16" height="30"/><use href="#person" x="800" y="90" width="16" height="30"/><use href="#person" x="820" y="90" width="16" height="30"/><use href="#person" x="840" y="90" width="16" height="30"/>
-        </g>
-        <g class="who" opacity=".45">
-          <use href="#person" x="650" y="58" width="16" height="30"/><use href="#person" x="670" y="58" width="16" height="30"/><use href="#person" x="690" y="58" width="16" height="30"/><use href="#person" x="710" y="58" width="16" height="30"/><use href="#person" x="730" y="58" width="16" height="30"/><use href="#person" x="750" y="58" width="16" height="30"/><use href="#person" x="770" y="58" width="16" height="30"/><use href="#person" x="790" y="58" width="16" height="30"/><use href="#person" x="810" y="58" width="16" height="30"/><use href="#person" x="830" y="58" width="16" height="30"/>
-        </g>
-        <g class="who one"><use href="#person" x="800" y="134" width="24" height="46"/></g>
-        <text class="lbl" x="560" y="40">100 people · each loses an arm</text><text class="lbl hi" x="660" y="160">1 person · dies</text>
-        <text class="lbl" x="250" y="196">lever</text>
-      </svg>
-      <div class="vote-results reveal" data-step="2" data-results="arms"></div>
-    </div>
-    <div class="side" data-side="02"></div>
-  </div>
-</section>
-
-<!-- ═════════════ 4 · footbridge (optional: write  hidden  into the section tag to skip it) ═════════════ -->
+<!-- ═════════════ 3 · footbridge (warm-up 2; write  hidden  into the section tag to skip it) ═════════════ -->
 <section class="slide" data-poll="bridge">
   <div class="vote">
     <div>
@@ -353,21 +330,50 @@
       </svg>
       <div class="vote-results reveal" data-step="2" data-results="bridge"></div>
     </div>
+    <div class="side" data-side="02"></div>
+  </div>
+</section>
+
+<!-- ═════════════ 4 · 1,000 people lose both arms (warm-up 3) ═════════════ -->
+<section class="slide" data-poll="arms">
+  <div class="vote">
+    <div>
+      <p class="kicker" data-text="arms.kicker"></p>
+      <h2 data-text="arms.question"></h2>
+      <p class="ctx" data-text="arms.context"></p>
+      <svg class="illus" viewBox="0 0 900 200" aria-hidden="true">
+        <path class="ties" d="M20 120H880"/><path class="rail" d="M20 120H880"/>
+        <path class="ties" d="M290 120C410 120 450 180 560 180H880"/><path class="rail" d="M290 120C410 120 450 180 560 180H880"/>
+        <path class="speed" d="M14 88h28M4 100h38M18 76h22"/>
+        <use href="#tram" x="48" y="58" width="110" height="62"/>
+        <path class="lever" d="M292 168l16-30"/><circle cx="308" cy="137" r="6" fill="var(--red)"/><rect x="278" y="166" width="28" height="8" rx="2" fill="var(--faint)"/>
+        <g class="who" opacity=".9">
+          <use href="#person" x="640" y="90" width="16" height="30"/><use href="#person" x="660" y="90" width="16" height="30"/><use href="#person" x="680" y="90" width="16" height="30"/><use href="#person" x="700" y="90" width="16" height="30"/><use href="#person" x="720" y="90" width="16" height="30"/><use href="#person" x="740" y="90" width="16" height="30"/><use href="#person" x="760" y="90" width="16" height="30"/><use href="#person" x="780" y="90" width="16" height="30"/><use href="#person" x="800" y="90" width="16" height="30"/><use href="#person" x="820" y="90" width="16" height="30"/><use href="#person" x="840" y="90" width="16" height="30"/>
+        </g>
+        <g class="who" opacity=".45">
+          <use href="#person" x="650" y="58" width="16" height="30"/><use href="#person" x="670" y="58" width="16" height="30"/><use href="#person" x="690" y="58" width="16" height="30"/><use href="#person" x="710" y="58" width="16" height="30"/><use href="#person" x="730" y="58" width="16" height="30"/><use href="#person" x="750" y="58" width="16" height="30"/><use href="#person" x="770" y="58" width="16" height="30"/><use href="#person" x="790" y="58" width="16" height="30"/><use href="#person" x="810" y="58" width="16" height="30"/><use href="#person" x="830" y="58" width="16" height="30"/>
+        </g>
+        <g class="who one"><use href="#person" x="800" y="134" width="24" height="46"/></g>
+        <text class="lbl" x="560" y="40">1,000 people · all lose both arms</text><text class="lbl hi" x="660" y="160">1 person · dies</text>
+        <text class="lbl" x="250" y="196">lever</text>
+      </svg>
+      <div class="vote-results reveal" data-step="2" data-results="arms"></div>
+    </div>
     <div class="side" data-side="03"></div>
   </div>
 </section>
 
 <!-- ═════════════ 5 · warm-up recap ═════════════ -->
 <section class="slide">
-  <p class="kicker">Warm-up · what you decided</p>
-  <h2>Same numbers. <span class="brass">Different answers.</span></h2>
+  <p class="kicker">Warm-up · your answers</p>
+  <h2>Same idea. <span class="brass">Different answers.</span></h2>
   <div class="facts" style="margin-top:40px;max-width:1200px">
-    <div class="fact"><span class="big" data-pct="trolley:yes">–</span><p>pulled the lever &nbsp;<span class="soft">· 1 dies instead of 5</span></p></div>
-    <div class="fact"><span class="big" data-pct="arms:yes">–</span><p>pulled the lever &nbsp;<span class="soft">· 1 dies so that 100 keep their arm</span></p></div>
-    <div class="fact" data-needs="bridge"><span class="big" data-pct="bridge:yes">–</span><p>pushed the man &nbsp;<span class="soft">· 1 dies instead of 5, again</span></p></div>
+    <div class="fact"><span class="big" data-pct="trolley:yes">–</span><p>pulled the lever &nbsp;<span class="soft">· 1 dies, 5 live</span></p></div>
+    <div class="fact" data-needs="bridge"><span class="big" data-pct="bridge:yes">–</span><p>pushed the man &nbsp;<span class="soft">· 1 dies, 5 live</span></p></div>
+    <div class="fact"><span class="big" data-pct="arms:yes">–</span><p>pulled the lever &nbsp;<span class="soft">· 1 dies, 1,000 keep their arms</span></p></div>
   </div>
-  <p class="frag" style="margin-top:44px;font-size:32px">Is it the <b>numbers</b> that matter, or <b>what you do to a person</b>?</p>
-  <p class="frag" style="margin-top:18px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:44px;color:var(--brass-hi)">Now imagine it is not a trolley. It is a plane.</p>
+  <p class="frag" style="margin-top:44px;font-size:32px">Is it about the <b>numbers</b>? Or about <b>what you do</b> to a person?</p>
+  <p class="frag" style="margin-top:18px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:46px;color:var(--brass-hi)">Now imagine: it is not a train. It is a plane.</p>
 </section>
 
 <!-- ═════════════ 6 · title ═════════════ -->
@@ -377,32 +383,24 @@
     <g style="color:var(--soft)"><use href="#i-plane" x="-14" y="-14" width="28" height="28" transform="rotate(90)"/>
       <animateMotion dur="16s" repeatCount="indefinite" rotate="auto" path="M-40 130C300 120 700 60 1640 20"/></g>
   </svg>
-  <p class="kicker">A film about law, morality — and you</p>
+  <p class="kicker">A film about law, right and wrong — and you</p>
   <h1 style="font-size:230px;letter-spacing:.02em">TERROR</h1>
   <p style="font-family:var(--serif);font-style:italic;font-weight:600;font-size:76px;color:var(--brass-hi);margin-top:6px">Your Verdict</p>
-  <p style="margin-top:44px;font-size:27px;color:var(--soft)">Germany 2016 &nbsp;·&nbsp; Directed by Lars Kraume &nbsp;·&nbsp; Based on the play by Ferdinand von Schirach</p>
+  <p style="margin-top:44px;font-size:27px;color:var(--soft)">Germany 2016 &nbsp;·&nbsp; Director: Lars Kraume &nbsp;·&nbsp; Based on a play by Ferdinand von Schirach</p>
   <p class="mono" style="margin-top:56px;font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)">Law in Popular Media &nbsp;·&nbsp; Max Aulinger</p>
 </section>
 
-<!-- ═════════════ 7 · the play ═════════════ -->
+<!-- ═════════════ 7 · the film in 6 facts ═════════════ -->
 <section class="slide">
-  <p class="kicker">The story behind the film</p>
-  <h2>First a play. <span class="brass">Then a national experiment.</span></h2>
-  <div class="grid2" style="margin-top:44px;grid-template-columns:520px 1fr;align-items:start">
-    <div class="panel">
-      <h3>Ferdinand von Schirach</h3>
-      <p class="who">born 1964 · Munich</p>
-      <ul class="clean">
-        <li>German <b>criminal defence lawyer</b></li>
-        <li>Bestselling author of true-crime stories</li>
-        <li><i>Terror</i> is his first play</li>
-      </ul>
-    </div>
-    <div class="facts">
-      <div class="fact frag"><span class="big">2015</span><p>Stage premiere in <b>Berlin</b> and Frankfurt</p></div>
-      <div class="fact frag"><span class="big">30+</span><p>countries, <b>100+ theaters</b> · Berlin, London, Tokyo, New York …</p></div>
-      <div class="fact frag"><span class="big">You</span><p>In every theater, the <b>audience is the jury</b> and decides the verdict.<br><span class="small">Fun fact: real German courts have no juries at all.</span></p></div>
-    </div>
+  <p class="kicker">The film</p>
+  <h2>Terror – Ihr Urteil <span class="soft" style="font-style:italic;font-weight:600">(“Your Verdict”)</span></h2>
+  <div class="tiles" style="margin-top:46px">
+    <div class="tile frag"><span class="v">2016</span><p>made in <b>Germany</b></p></div>
+    <div class="tile frag"><span class="v">TV</span><p>a TV film, about <b>1.5 hours</b></p></div>
+    <div class="tile frag"><span class="v">Play</span><p>based on a <b>theater play</b> by Ferdinand von Schirach, a German <b>lawyer</b> and writer</p></div>
+    <div class="tile frag"><span class="v">⚖</span><p>a <b>court film</b>: almost everything happens in a courtroom</p></div>
+    <div class="tile frag"><span class="v">Koch</span><p>Florian David Fitz plays the pilot <b>Lars Koch</b></p></div>
+    <div class="tile frag"><span class="v">You</span><p>the <b>audience</b> is the judge: guilty or not guilty?</p></div>
   </div>
 </section>
 
@@ -412,62 +410,49 @@
   <div class="grid2" style="grid-template-columns:1fr 520px;align-items:center;margin-top:10px">
     <div>
       <h1 style="font-size:150px">17 Oct<br><span class="brass">2016</span></h1>
-      <p style="margin-top:30px;font-size:29px;max-width:820px">Broadcast at the same time in <b>Germany</b> (ARD), <b>Austria</b> (ORF) and <b>Switzerland</b> (SRF).</p>
+      <p style="margin-top:30px;font-size:29px;max-width:820px">On TV in <b>Germany</b>, <b>Austria</b> and <b>Switzerland</b> — all at the same time.</p>
     </div>
     <div class="facts">
-      <div class="fact frag" style="grid-template-columns:150px 1fr"><span class="big" style="font-size:48px">6.9 M</span><p>viewers in Germany</p></div>
-      <div class="fact frag" style="grid-template-columns:150px 1fr"><span class="big" style="font-size:48px">☎</span><p>Everyone could <b>vote</b> by phone or online</p></div>
+      <div class="fact frag" style="grid-template-columns:150px 1fr"><span class="big" style="font-size:48px">6.9 M</span><p>people watched in Germany</p></div>
+      <div class="fact frag" style="grid-template-columns:150px 1fr"><span class="big" style="font-size:48px">☎</span><p>everyone could <b>vote</b> by phone or online</p></div>
       <div class="fact frag" style="grid-template-columns:150px 1fr"><span class="big" style="font-size:48px">2</span><p><b>endings</b> were filmed. Only one was shown.</p></div>
-      <div class="fact frag" style="grid-template-columns:150px 1fr"><span class="big" style="font-size:48px">★</span><p>Florian David Fitz as the pilot <b>Lars Koch</b></p></div>
     </div>
   </div>
 </section>
 
-<!-- ═════════════ 9 · evidence board ═════════════ -->
+<!-- ═════════════ 9 · evidence board (no spoilers) ═════════════ -->
 <section class="slide">
-  <p class="kicker">Case file · The State vs. Lars Koch</p>
-  <h2>The Evidence Board</h2>
+  <p class="kicker">The story</p>
+  <h2>What happens?</h2>
   <div class="board">
     <svg class="strings" viewBox="0 0 1440 656" preserveAspectRatio="none">
-      <path data-step="2" d="M190 66Q370 140 550 136"/>
-      <path data-step="3" d="M550 136Q730 120 910 56"/>
-      <path data-step="4" d="M910 56Q1090 150 1260 126"/>
-      <path data-step="5" d="M1260 126Q800 420 350 396"/>
-      <path data-step="6" d="M350 396Q570 450 790 416"/>
-      <path data-step="7" d="M790 416Q1000 470 1205 446"/>
+      <path data-step="2" d="M190 76Q370 150 550 156"/>
+      <path data-step="3" d="M550 156Q730 130 910 66"/>
+      <path data-step="4" d="M910 66Q1090 160 1260 146"/>
+      <path data-step="5" d="M1260 146Q1000 440 720 416"/>
       <g fill="#d33" stroke="#5a0f0f" stroke-width="1.5">
-        <circle class="pin" data-step="1" cx="190" cy="66" r="9"/><circle class="pin" data-step="2" cx="550" cy="136" r="9"/>
-        <circle class="pin" data-step="3" cx="910" cy="56" r="9"/><circle class="pin" data-step="4" cx="1260" cy="126" r="9"/>
-        <circle class="pin" data-step="5" cx="350" cy="396" r="9"/><circle class="pin" data-step="6" cx="790" cy="416" r="9"/>
-        <circle class="pin" data-step="7" cx="1205" cy="446" r="9"/>
+        <circle class="pin" data-step="1" cx="190" cy="76" r="9"/><circle class="pin" data-step="2" cx="550" cy="156" r="9"/>
+        <circle class="pin" data-step="3" cx="910" cy="66" r="9"/><circle class="pin" data-step="4" cx="1260" cy="146" r="9"/>
+        <circle class="pin" data-step="5" cx="720" cy="416" r="9"/>
       </g>
     </svg>
-    <div class="card frag" data-step="1" style="left:40px;top:50px;--r:-3deg">
-      <div class="tag"><span>Exhibit A</span><svg class="ico"><use href="#i-plane"/></svg></div>
-      <h3>Flight LH 2047</h3><p>Lufthansa, Berlin → Munich<br><b>164 people</b> on board</p>
+    <div class="card frag" data-step="1" style="left:40px;top:60px;--r:-3deg">
+      <div class="tag"><span>1 · The plane</span><svg class="ico"><use href="#i-plane"/></svg></div>
+      <h3>Berlin → Munich</h3><p>A normal flight.<br><b>164 people</b> on board.</p>
     </div>
-    <div class="card frag" data-step="2" style="left:400px;top:120px;--r:2.5deg">
-      <div class="tag"><span>Exhibit B</span><svg class="ico"><use href="#i-alert"/></svg></div>
+    <div class="card frag" data-step="2" style="left:400px;top:140px;--r:2.5deg">
+      <div class="tag"><span>2 · The terrorist</span><svg class="ico"><use href="#i-alert"/></svg></div>
       <h3>Hijacked</h3><p>A terrorist takes control of the plane.</p>
     </div>
-    <div class="card frag" data-step="3" style="left:760px;top:40px;--r:-1.5deg">
-      <div class="tag"><span>Exhibit C</span><svg class="ico"><use href="#i-stadium"/></svg></div>
-      <h3>Allianz Arena, Munich</h3><p>Germany vs. England<br><b>70,000 people</b> inside.<br>The plane turns towards the stadium.</p>
+    <div class="card frag" data-step="3" style="left:760px;top:50px;--r:-1.5deg">
+      <div class="tag"><span>3 · The target</span><svg class="ico"><use href="#i-stadium"/></svg></div>
+      <h3>A football stadium</h3><p>Germany vs. England.<br><b>70,000 people</b> inside.<br>The plane flies there.</p>
     </div>
-    <div class="card frag" data-step="4" style="left:1110px;top:110px;--r:3deg">
-      <div class="tag"><span>Exhibit D</span><svg class="ico"><use href="#i-target"/></svg></div>
-      <h3>Major Lars Koch</h3><p>Fighter pilot. <b>Nobody orders him to shoot.</b><br>He shoots anyway.</p>
+    <div class="card frag" data-step="4" style="left:1110px;top:130px;--r:3deg">
+      <div class="tag"><span>4 · The pilot</span><svg class="ico"><use href="#i-target"/></svg></div>
+      <h3>Lars Koch</h3><p>Fighter jet pilot. He flies next to the plane.<br><b>Nobody orders him to shoot.</b></p>
     </div>
-    <div class="card frag" data-step="5" style="left:200px;top:380px;--r:-2deg">
-      <div class="tag"><span>Exhibit E</span><svg class="ico"><use href="#i-cross"/></svg></div>
-      <h3>164 dead</h3><p>Everyone on the plane dies.<br><b>The stadium is saved.</b></p>
-    </div>
-    <div class="card frag" data-step="6" style="left:640px;top:400px;--r:1.5deg">
-      <div class="tag"><span>Exhibit F</span><svg class="ico"><use href="#i-gavel"/></svg></div>
-      <h3>Charged with murder</h3><p>164 counts.<br>Koch is now on trial.</p>
-      <span class="stamp">Murder</span>
-    </div>
-    <div class="note frag" data-step="7" style="left:1080px;top:430px;--r:3.5deg">You are the pilot.<br><br>Would you shoot?</div>
+    <div class="note frag" data-step="5" style="left:590px;top:400px;width:270px;--r:-2.5deg">You are the pilot.<br>You have a few minutes.<br><br>Would you shoot?</div>
   </div>
 </section>
 
@@ -484,24 +469,24 @@
   </div>
 </section>
 
-<!-- ═════════════ 11 · new evidence ═════════════ -->
+<!-- ═════════════ 11 · new information ═════════════ -->
 <section class="slide">
-  <p class="kicker">Case file · new evidence</p>
-  <h2>But wait. <span class="red">The trial shows more.</span></h2>
+  <p class="kicker">Wait — there is more</p>
+  <h2>Two new pieces of <span class="red">information.</span></h2>
   <div class="board" style="top:210px">
-    <div class="card frag" style="left:90px;top:70px;width:520px;--r:-2deg;padding:36px 34px 30px">
-      <div class="tag"><span>Exhibit G</span><svg class="ico"><use href="#i-clock"/></svg></div>
-      <h3 style="font-size:40px">The stadium was never evacuated.</h3>
-      <p style="font-size:22px">Nobody ordered the 70,000 people to leave — maybe there was <b>enough time</b> to get them out.</p>
-      <span class="stamp">New evidence</span>
+    <div class="card frag" style="left:90px;top:60px;width:540px;--r:-2deg;padding:36px 34px 30px">
+      <div class="tag"><span>New · The stadium</span><svg class="ico"><use href="#i-clock"/></svg></div>
+      <h3 style="font-size:42px">Maybe there is time.</h3>
+      <p style="font-size:23px">Maybe they can get <b>all 70,000 people out</b> of the stadium before the plane arrives.</p>
+      <span class="stamp">New</span>
     </div>
-    <div class="card frag" style="left:720px;top:110px;width:540px;--r:2deg;padding:36px 34px 30px">
-      <div class="tag"><span>Exhibit H</span><svg class="ico"><use href="#i-msg"/></svg></div>
-      <h3 style="font-size:40px">A last text message.</h3>
-      <p style="font-size:22px">A passenger wrote that they were <b>trying to break into the cockpit</b>. Maybe the passengers were about to stop the terrorist.</p>
-      <span class="stamp">New evidence</span>
+    <div class="card frag" style="left:740px;top:100px;width:560px;--r:2deg;padding:36px 34px 30px">
+      <div class="tag"><span>New · The plane</span><svg class="ico"><use href="#i-msg"/></svg></div>
+      <h3 style="font-size:42px">The passengers fight back.</h3>
+      <p style="font-size:23px">A passenger sends a text message: they are <b>trying to get into the cockpit</b> to stop the terrorist.</p>
+      <span class="stamp">New</span>
     </div>
-    <p class="frag" style="position:absolute;left:0;right:0;bottom:56px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:600;font-size:52px;color:var(--ink);text-shadow:0 4px 20px #000">Would they really have died anyway?</p>
+    <p class="frag" style="position:absolute;left:0;right:0;bottom:50px;text-align:center;font-family:var(--serif);font-style:italic;font-weight:600;font-size:50px;color:var(--ink);text-shadow:0 4px 20px #000">Nobody knows for sure. Would you still shoot?</p>
   </div>
 </section>
 
@@ -520,122 +505,129 @@
 
 <!-- ═════════════ 13 · before / after ═════════════ -->
 <section class="slide">
-  <p class="kicker">Before vs. after the new evidence</p>
+  <p class="kicker">Before vs. after</p>
   <h2>Did you change your mind?</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:54px">
     <div>
-      <p class="mono soft" style="font-size:19px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">Jury question 1 · the facts</p>
+      <p class="mono soft" style="font-size:19px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">Before · only the facts</p>
       <div class="vote-results shown" data-results="shoot1" data-compact></div>
     </div>
     <div>
-      <p class="mono soft" style="font-size:19px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">Jury question 2 · the new evidence</p>
+      <p class="mono soft" style="font-size:19px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">After · the new information</p>
       <div class="vote-results shown" data-results="shoot2" data-compact></div>
     </div>
   </div>
   <div class="frag" data-changed style="margin-top:60px;display:flex;gap:70px;align-items:baseline">
     <p style="font-size:30px"><span class="big" style="font-family:var(--serif);font-weight:900;font-size:84px;color:var(--steel)" data-move="yes>no">–</span>&nbsp; changed from <b>shoot</b> to <b>don't shoot</b></p>
-    <p style="font-size:30px"><span class="big" style="font-family:var(--serif);font-weight:900;font-size:84px;color:var(--brass-hi)" data-move="no>yes">–</span>&nbsp; the other way round</p>
+    <p style="font-size:30px"><span class="big" style="font-family:var(--serif);font-weight:900;font-size:84px;color:var(--brass-hi)" data-move="no>yes">–</span>&nbsp; the other way</p>
   </div>
 </section>
 
-<!-- ═════════════ 14 · the law ═════════════ -->
+<!-- ═════════════ 14 · what happened in the film ═════════════ -->
 <section class="slide">
-  <p class="kicker">The law</p>
-  <h2>Parliament said <span class="brass">YES.</span> The Court said <span class="red">NO.</span></h2>
+  <p class="kicker">What happens in the film</p>
+  <h2>Lars Koch <span class="red">shoots.</span></h2>
+  <div class="tiles" style="margin-top:50px;grid-template-columns:repeat(3,1fr)">
+    <div class="tile frag"><span class="v red">164</span><p>people on the plane <b>die</b></p></div>
+    <div class="tile frag"><span class="v">70,000</span><p>people in the stadium <b>live</b></p></div>
+    <div class="tile frag"><span class="v">⚖</span><p>Koch goes to <b>court</b>.<br>The charge: <b>murder</b>, 164 times.</p></div>
+  </div>
+  <p class="frag" style="margin-top:46px;font-size:32px">Is he a <b>hero</b> — or a <b>murderer</b>?</p>
+</section>
+
+<!-- ═════════════ 15 · the law ═════════════ -->
+<section class="slide">
+  <p class="kicker">The law in Germany</p>
+  <h2>Parliament said <span class="brass">YES.</span> The court said <span class="red">NO.</span></h2>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:50px">
     <div class="panel frag">
-      <p class="mono soft" style="font-size:18px;letter-spacing:.14em">2003 · FRANKFURT</p>
-      <p style="font-size:24px;margin-top:12px">A man in a stolen motor glider circles over the bank towers and threatens to crash. Germany asks: <b>what could we even do?</b></p>
-    </div>
-    <div class="panel frag">
       <p class="mono soft" style="font-size:18px;letter-spacing:.14em">2005 · PARLIAMENT</p>
-      <p style="font-size:24px;margin-top:12px">The <b>Aviation Security Act</b> (§ 14 (3)) allows the army to <b>shoot down a hijacked plane</b> that is used as a weapon.</p>
+      <p style="font-size:27px;margin-top:12px">A new law: the army <b>may shoot down</b> a hijacked plane.</p>
     </div>
     <div class="panel frag" style="position:relative;border-color:rgba(200,49,47,.5)">
-      <p class="mono soft" style="font-size:18px;letter-spacing:.14em">15 FEB 2006 · CONSTITUTIONAL COURT</p>
-      <p style="font-size:24px;margin-top:12px">The rule is <b>void</b>. It is against the Basic Law.</p>
-      <span class="stamp" style="position:absolute;right:26px;bottom:22px;font-size:34px">Void</span>
+      <p class="mono soft" style="font-size:18px;letter-spacing:.14em">2006 · HIGHEST COURT</p>
+      <p style="font-size:27px;margin-top:12px">“<b>No.</b> This law is against our constitution.”</p>
+      <span class="stamp" style="position:absolute;right:26px;bottom:22px;font-size:32px">Void</span>
+    </div>
+    <div class="panel frag">
+      <p class="mono soft" style="font-size:18px;letter-spacing:.14em">WHY? · HUMAN DIGNITY</p>
+      <p style="font-size:27px;margin-top:12px">The passengers are <b>innocent</b>. The state may <b>not kill them</b> to save other people.</p>
     </div>
   </div>
-  <div class="frag" style="display:grid;grid-template-columns:560px 1fr;gap:56px;margin-top:44px;align-items:start">
-    <div>
-      <p class="mono soft" style="font-size:18px;letter-spacing:.14em">ARTICLE 1 · BASIC LAW</p>
-      <p class="quote" style="margin-top:10px">“Human dignity shall be inviolable.”</p>
-    </div>
-    <ul class="clean">
-      <li>Killing <b>innocent passengers</b> to save others treats them as <b>mere objects</b>.</li>
-      <li>Nobody “agrees” to be shot down just by <b>getting on a plane</b>.</li>
-      <li>A plane with <b>only terrorists</b> on board would be a different case.</li>
-    </ul>
-  </div>
+  <p class="frag quote" style="margin-top:50px">“A life is not a number.” <span class="small" style="font-style:normal;font-family:var(--sans)">&nbsp;You cannot say 70,000 lives are worth more than 164.</span></p>
 </section>
 
-<!-- ═════════════ 15 · ethics ═════════════ -->
+<!-- ═════════════ 16 · ethics ═════════════ -->
 <section class="slide">
-  <p class="kicker">The ethics · back to the trolley</p>
-  <h2>Count the lives — <span class="brass">or protect every single one?</span></h2>
+  <p class="kicker">Two ways to think</p>
+  <h2>Count the lives — <span class="brass">or protect every life?</span></h2>
   <div class="grid2" style="margin-top:46px">
     <div class="panel frag">
-      <h3>Utilitarianism</h3>
-      <p class="who">Bentham · Mill</p>
-      <p style="font-size:26px">The right choice saves the <b>most lives</b>.</p>
+      <h3>Count the lives</h3>
+      <p class="who">“Utilitarianism”</p>
+      <p style="font-size:27px">Save as <b>many people</b> as possible.</p>
       <p style="font-family:var(--serif);font-weight:900;font-size:66px;margin-top:20px;color:var(--brass-hi)">164 &lt; 70,000</p>
-      <p style="font-size:26px;margin-top:8px">→ <b>Shoot.</b></p>
+      <p style="font-size:27px;margin-top:8px">→ <b>Shoot.</b></p>
     </div>
     <div class="panel frag">
-      <h3>Deontology</h3>
-      <p class="who">Immanuel Kant</p>
-      <p style="font-size:26px">A person is <b>never just a means</b> to an end.</p>
-      <p style="font-family:var(--serif);font-weight:900;font-size:66px;margin-top:20px;color:var(--steel)">1 ≠ a number</p>
-      <p style="font-size:26px;margin-top:8px">→ Lives cannot be weighed. <b>Don't shoot.</b></p>
+      <h3>Every life is equal</h3>
+      <p class="who">“Human dignity” · Kant</p>
+      <p style="font-size:27px">You may <b>never kill an innocent person</b> to save others.</p>
+      <p style="font-family:var(--serif);font-weight:900;font-size:66px;margin-top:20px;color:var(--steel)">1 = 1</p>
+      <p style="font-size:27px;margin-top:8px">→ <b>Don't shoot.</b></p>
     </div>
   </div>
   <p class="frag" style="margin-top:40px;font-size:28px">In our warm-up, <b data-pct="trolley:yes">–</b> of you pulled the lever<span data-needs="bridge"> — but only <b data-pct="bridge:yes">–</b> pushed the man</span>.</p>
-  <p class="frag small" style="margin-top:14px">Fun fact: Germany had its own trolley problem first — Hans Welzel’s “switchman case” (Weichensteller-Fall), 1951. Philippa Foot’s famous trolley came in 1967.</p>
 </section>
 
-<!-- ═════════════ 16 · verdict vote ═════════════ -->
+<!-- ═════════════ 17 · verdict vote ═════════════ -->
 <section class="slide" data-poll="verdict">
   <div class="vote">
     <div>
       <p class="kicker" data-text="verdict.kicker"></p>
       <h2 style="font-size:88px" data-text="verdict.question"></h2>
       <p class="ctx" data-text="verdict.context"></p>
-      <p style="margin-top:26px;font-size:24px;border-left:3px solid var(--red);padding-left:20px;max-width:880px">Remember: something can be <b>morally understandable</b> — and still be <b>illegal</b>.</p>
+      <p style="margin-top:26px;font-size:25px;border-left:3px solid var(--red);padding-left:20px;max-width:880px">Something can <b>feel right</b> — and still be <b>against the law</b>.</p>
       <div class="vote-results reveal" data-step="2" data-results="verdict" data-big style="margin-top:42px"></div>
     </div>
     <div class="side" data-side="⚖"></div>
   </div>
 </section>
 
-<!-- ═════════════ 17 · how it ended ═════════════ -->
+<!-- ═════════════ 18 · how it ended ═════════════ -->
 <section class="slide">
-  <p class="kicker">How it really ended</p>
-  <h2>Our class <span class="soft">vs.</span> the rest of the world</h2>
-  <p class="mono soft" style="font-size:18px;letter-spacing:.16em;text-transform:uppercase;margin-top:36px">Not guilty</p>
-  <div class="bars" style="margin-top:16px;max-width:1300px">
-    <div class="bar" data-tone="notguilty" style="grid-template-columns:420px minmax(0,1fr) 150px"><div class="bl" style="color:var(--brass-hi)">Our class<span class="bc"><span data-total="verdict">0</span> votes</span></div><div class="bt"><div class="bf" data-pctbar="verdict:notguilty"></div></div><div class="bp" data-pct="verdict:notguilty">–</div></div>
-    <div class="bar frag" data-tone="b" style="grid-template-columns:420px minmax(0,1fr) 150px"><div class="bl">TV vote · Germany 2016<span class="bc">609,000 votes · ARD</span></div><div class="bt"><div class="bf" style="width:86.9%"></div></div><div class="bp">86.9%</div></div>
-    <div class="bar frag" data-tone="b" style="grid-template-columns:420px minmax(0,1fr) 150px"><div class="bl">TV vote · Switzerland<span class="bc">SRF</span></div><div class="bt"><div class="bf" style="width:84%"></div></div><div class="bp">84%</div></div>
-    <div class="bar frag" data-tone="b" style="grid-template-columns:420px minmax(0,1fr) 150px"><div class="bl">Theater · London, one night<span class="bc">196 not guilty · 104 guilty</span></div><div class="bt"><div class="bf" style="width:65.3%"></div></div><div class="bp">65%</div></div>
+  <p class="kicker">How the film ended</p>
+  <h2>Germany said: <span class="brass">not guilty.</span></h2>
+  <div class="bars" style="margin-top:34px;max-width:1300px">
+    <div class="bar" data-tone="notguilty" style="grid-template-columns:420px minmax(0,1fr) 150px"><div class="bl" style="color:var(--brass-hi)">Our class<span class="bc"><span data-total="verdict">0</span> votes · not guilty</span></div><div class="bt"><div class="bf" data-pctbar="verdict:notguilty"></div></div><div class="bp" data-pct="verdict:notguilty">–</div></div>
+    <div class="bar" data-tone="b" style="grid-template-columns:420px minmax(0,1fr) 150px"><div class="bl">TV vote · Germany<span class="bc">609,000 votes · not guilty</span></div><div class="bt"><div class="bf" style="width:86.9%"></div></div><div class="bp">87%</div></div>
   </div>
-  <p class="frag" style="margin-top:38px;font-size:26px">On TV, Lars Koch was <b>acquitted</b>. In theaters, most audiences decide the same — but not all: in <b>Japan</b>, audiences have found him <b>guilty</b>.</p>
-  <p class="frag" style="margin-top:22px"><span class="quote" style="font-size:34px">“Heroes are always guilty.”</span> <span class="small">— Ferdinand von Schirach, the author</span></p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:40px">
+    <div class="panel frag" style="border-color:rgba(232,223,202,.45)">
+      <p class="mono soft" style="font-size:17px;letter-spacing:.14em">THE ENDING ON TV</p>
+      <p style="font-size:26px;margin-top:10px"><b>Not guilty.</b> The judges said: it was an <b>extreme emergency</b> with no good choice. Koch is free.</p>
+    </div>
+    <div class="panel frag">
+      <p class="mono soft" style="font-size:17px;letter-spacing:.14em">THE OTHER ENDING</p>
+      <p style="font-size:26px;margin-top:10px"><b>Guilty of murder</b> → <b>life in prison.</b></p>
+    </div>
+  </div>
+  <p class="frag" style="margin-top:30px;font-size:25px">Many law experts criticized the vote: the law says killing <b>innocent people</b> is <b>never allowed</b>.</p>
 </section>
 
-<!-- ═════════════ 18 · discussion ═════════════ -->
+<!-- ═════════════ 19 · discussion ═════════════ -->
 <section class="slide">
-  <p class="kicker">Questions for discussion</p>
-  <h2>Now it's your turn.</h2>
+  <p class="kicker">Let's talk</p>
+  <h2>What do you think?</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:48px">
-    <div class="panel frag"><p class="mono brass" style="font-size:18px;letter-spacing:.16em">Q1</p><p style="font-size:29px;margin-top:8px">Should the law follow the <b>majority's gut feeling</b> — or the <b>constitution</b>?</p></div>
-    <div class="panel frag"><p class="mono brass" style="font-size:18px;letter-spacing:.16em">Q2</p><p style="font-size:29px;margin-top:8px">Would you vote the same if your family was <b>on the plane</b>? Or <b>in the stadium</b>?</p></div>
-    <div class="panel frag"><p class="mono brass" style="font-size:18px;letter-spacing:.16em">Q3</p><p style="font-size:29px;margin-top:8px">Can an act be <b>morally right</b> but still <b>illegal</b>?</p></div>
-    <div class="panel frag"><p class="mono brass" style="font-size:18px;letter-spacing:.16em">Q4</p><p style="font-size:29px;margin-top:8px">Korea's Constitution (<b>Art. 10</b>) also protects human dignity. Would a <b>Korean court</b> decide the same way?</p></div>
+    <div class="panel frag"><p class="mono brass" style="font-size:18px;letter-spacing:.16em">Q1</p><p style="font-size:30px;margin-top:8px">Should the law follow <b>what most people feel</b>?</p></div>
+    <div class="panel frag"><p class="mono brass" style="font-size:18px;letter-spacing:.16em">Q2</p><p style="font-size:30px;margin-top:8px">What if your family was <b>on the plane</b>? Or <b>in the stadium</b>?</p></div>
+    <div class="panel frag"><p class="mono brass" style="font-size:18px;letter-spacing:.16em">Q3</p><p style="font-size:30px;margin-top:8px">Can something be <b>morally right</b> but <b>illegal</b>?</p></div>
+    <div class="panel frag"><p class="mono brass" style="font-size:18px;letter-spacing:.16em">Q4</p><p style="font-size:30px;margin-top:8px">Korea's Constitution (<b>Article 10</b>) also protects human dignity. Would a <b>Korean court</b> say the same?</p></div>
   </div>
 </section>
 
-<!-- ═════════════ 19 · thank you ═════════════ -->
+<!-- ═════════════ 20 · thank you ═════════════ -->
 <section class="slide">
   <div style="display:grid;grid-template-columns:1fr 640px;gap:80px;height:100%;align-items:center">
     <div>
@@ -645,12 +637,11 @@
     </div>
     <div class="small" style="font-size:16.5px;line-height:1.65">
       <p class="mono" style="font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:12px">Sources</p>
-      <p style="font-size:16.5px">Terror – Ihr Urteil (2016), dir. Lars Kraume, ARD Degeto · F. v. Schirach, <i>Terror</i> (play, 2015)</p>
-      <p style="font-size:16.5px">BVerfG, judgment of 15 Feb 2006, 1 BvR 357/05 (Aviation Security Act)</p>
+      <p style="font-size:16.5px">Terror – Ihr Urteil (2016), dir. Lars Kraume, ARD · F. v. Schirach, <i>Terror</i> (play, 2015)</p>
+      <p style="font-size:16.5px">German Constitutional Court, 15 Feb 2006, 1 BvR 357/05 (Aviation Security Act)</p>
       <p style="font-size:16.5px">Basic Law of Germany, Art. 1 · Constitution of the Republic of Korea, Art. 10</p>
-      <p style="font-size:16.5px">TV results: Abendzeitung München, 17 Oct 2016 · core.ac.uk (Switzerland) · Tagesspiegel (Japan)</p>
-      <p style="font-size:16.5px">London: Everything Theatre, review of <i>Terror</i>, Lyric Hammersmith, June 2017</p>
-      <p style="font-size:16.5px">P. Foot, “The Problem of Abortion and the Doctrine of the Double Effect” (1967) · H. Welzel, ZStW 63 (1951)</p>
+      <p style="font-size:16.5px">TV vote: Abendzeitung München, 17 Oct 2016 (609,000 votes, 86.9 % not guilty)</p>
+      <p style="font-size:16.5px">Trolley problem: Philippa Foot (1967) · Judith Jarvis Thomson (1985, the bridge)</p>
     </div>
   </div>
 </section>
