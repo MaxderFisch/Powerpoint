@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0f">
+<title>Terror – Vote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap" rel="stylesheet">
+<script src="terror-assets/config.js"></script>
+<style>
+  :root{
+    --bg:#0b0c0f; --ink:#ece5d6; --soft:#a39b8b; --faint:#5f594f; --line:rgba(236,229,214,.13);
+    --brass:#c9a45c; --brass-hi:#e3c27f; --red:#c8312f; --red-deep:#7e1a1c; --paper:#e8dfca; --steel:#7f9bb0; --ok:#62c584;
+    --serif:"Playfair Display",Georgia,serif; --type:"Special Elite","Courier New",monospace;
+    --sans:Inter,-apple-system,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{
+    background:radial-gradient(ellipse 120% 60% at 50% -10%, rgba(201,164,92,.16), transparent 60%), var(--bg);
+    color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+    padding:max(18px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+  }
+  header{display:flex;justify-content:space-between;align-items:center;font-family:var(--type);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  header b{color:var(--brass);font-weight:400}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0 10px;max-width:520px;width:100%;margin:0 auto}
+
+  .screen{display:none;animation:in .45s cubic-bezier(.2,.7,.2,1)}
+  .screen.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .kicker{font-family:var(--type);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:12px}
+  h1{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.1}
+  .ctx{font-size:16.5px;line-height:1.5;color:var(--soft);margin-top:12px}
+  .big{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.05}
+  .muted{color:var(--soft);font-size:16px;line-height:1.5;margin-top:12px}
+
+  .opts{display:grid;gap:14px;margin-top:28px}
+  .opt{
+    font:inherit;font-size:21px;font-weight:700;letter-spacing:.01em;text-align:left;
+    padding:24px 22px;border-radius:10px;border:0;cursor:pointer;color:#16120b;
+    display:flex;justify-content:space-between;align-items:center;
+    box-shadow:0 10px 24px -12px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .12s ease, opacity .2s;
+  }
+  .opt::after{content:"→";font-weight:400;opacity:.6}
+  .opt:active{transform:scale(.98)}
+  .opt[disabled]{opacity:.45}
+  .opt.t-a{background:linear-gradient(160deg,var(--brass-hi),var(--brass))}
+  .opt.t-b{background:linear-gradient(160deg,#a5bccd,var(--steel))}
+  .opt.t-guilty{background:linear-gradient(160deg,#e45754,var(--red));color:#fff}
+  .opt.t-notguilty{background:linear-gradient(160deg,#f5efe1,var(--paper))}
+
+  .seal{width:84px;height:84px;border-radius:50%;border:2px solid var(--brass);display:grid;place-items:center;margin-bottom:24px;color:var(--brass);font-size:38px}
+  .seal.ok{border-color:var(--ok);color:var(--ok)}
+  .pulse{animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .choice{display:inline-block;margin-top:16px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;font-weight:600}
+
+  footer{font-size:12px;color:var(--faint);text-align:center;display:flex;justify-content:center;gap:8px;align-items:center}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+  .dot.ok{background:var(--ok)} .dot.bad{background:var(--red)}
+  .err{color:#ff8a86;font-size:15px;margin-top:14px;min-height:1.3em}
+</style>
+</head>
+<body>
+<header><span>Terror · <b>Your Verdict</b></span><span id="juror">Juror</span></header>
+
+<main>
+  <section class="screen on" id="s-wait">
+    <div class="seal pulse">⚖</div>
+    <p class="kicker">You are in the courtroom</p>
+    <p class="big">Look at the screen.</p>
+    <p class="muted">Keep this page open. Every question will appear here by itself — no need to scan again.</p>
+  </section>
+
+  <section class="screen" id="s-q">
+    <p class="kicker" id="q-kicker"></p>
+    <h1 id="q-text"></h1>
+    <p class="ctx" id="q-ctx"></p>
+    <div class="opts" id="q-opts"></div>
+    <p class="err" id="q-err"></p>
+  </section>
+
+  <section class="screen" id="s-done">
+    <div class="seal ok">✓</div>
+    <p class="kicker">Vote counted</p>
+    <p class="big">Thank you, juror.</p>
+    <span class="choice" id="d-choice"></span>
+    <p class="muted">Now look at the screen. Your vote is anonymous.</p>
+  </section>
+
+  <section class="screen" id="s-off">
+    <div class="seal pulse">…</div>
+    <p class="kicker">No connection</p>
+    <p class="big">Trying again…</p>
+    <p class="muted">Check your Wi-Fi or mobile data. This page reconnects by itself.</p>
+  </section>
+</main>
+
+<footer><span class="dot" id="dot"></span><span id="status">connecting</span></footer>
+
+<script>
+(function(){
+  "use strict";
+  var CFG = window.TERROR_CONFIG || { polls:{} };
+  var POLLS = CFG.polls || {};
+  function lsGet(k){ try { return localStorage.getItem("terror." + k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem("terror." + k, v); } catch(e){} }
+
+  var qs = new URLSearchParams(location.search);
+  var API = (qs.get("api") || CFG.apiBase || "").replace(/\/+$/, "");
+
+  // one random id per phone (works on http too, unlike crypto.randomUUID)
+  var voter = lsGet("voter");
+  if (!voter || !/^[A-Za-z0-9_-]{8,64}$/.test(voter)) {
+    var b = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(b);
+    voter = Array.prototype.map.call(b, function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+    lsSet("voter", voter);
+  }
+  document.getElementById("juror").textContent = "Juror #" + voter.slice(0, 4).toUpperCase();
+
+  var current = null;      // poll id shown right now
+  var sending = false;
+  var tick = 0, fails = 0;
+
+  function screen(id){
+    ["s-wait","s-q","s-done","s-off"].forEach(function(s){ document.getElementById(s).classList.toggle("on", s === id); });
+  }
+  function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){} }
+  function status(ok, txt){
+    var d = document.getElementById("dot"); d.className = "dot " + (ok ? "ok" : "bad");
+    document.getElementById("status").textContent = txt;
+  }
+  function labelOf(poll, opt){
+    var p = POLLS[poll]; if (!p) return opt;
+    for (var k = 0; k < p.options.length; k++) if (p.options[k].id === opt) return p.options[k].label;
+    return opt;
+  }
+
+  function showQuestion(id){
+    var p = POLLS[id] || { question: "Make your choice", options: [{ id: "yes", label: "Yes" }, { id: "no", label: "No" }] };
+    document.getElementById("q-kicker").textContent = p.kicker || "Question";
+    document.getElementById("q-text").textContent = p.question;
+    document.getElementById("q-ctx").textContent = p.context || "";
+    document.getElementById("q-err").textContent = "";
+    var box = document.getElementById("q-opts"); box.innerHTML = "";
+    p.options.forEach(function(o, k){
+      var btn = document.createElement("button");
+      btn.className = "opt t-" + (id === "verdict" ? o.id : (k === 0 ? "a" : "b"));
+      btn.textContent = o.label;
+      btn.onclick = function(){ vote(id, o.id); };
+      box.appendChild(btn);
+    });
+    screen("s-q");
+  }
+  function showDone(id, opt){
+    document.getElementById("d-choice").textContent = "Your vote: " + labelOf(id, opt);
+    screen("s-done");
+  }
+
+  // the server knows whether this phone already voted; it is the only truth
+  // (so after a reset following the test run, test phones can vote again)
+  var votedAt = 0;
+  function apply(active, voted){
+    if (!active) { current = null; screen("s-wait"); return; }
+    var doneShown = document.getElementById("s-done").classList.contains("on");
+    if (active !== current) {
+      current = active;
+      if (voted) showDone(active, voted); else { showQuestion(active); buzz(40); }
+      return;
+    }
+    if (sending) return;
+    if (voted && !doneShown) showDone(active, voted);
+    // votes were reset while this question stayed open (ignore answers that were already on their way)
+    if (!voted && doneShown && Date.now() - votedAt > 6000) showQuestion(active);
+  }
+
+  function check(){
+    if (!API || API.indexOf("REPLACE-ME") >= 0) { status(false, "no server set in config.js"); screen("s-off"); return; }
+    var hb = (tick++ % 5 === 0) ? "&hb=1" : "";
+    var ctl = new AbortController(); var to = setTimeout(function(){ ctl.abort(); }, 5000);
+    fetch(API + "/active?v=" + encodeURIComponent(voter) + hb, { cache: "no-store", signal: ctl.signal })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){
+        fails = 0; status(true, "connected");
+        if (document.getElementById("s-off").classList.contains("on")) { current = undefined; }
+        apply(j.active, j.voted);
+      })
+      .catch(function(){
+        fails++;
+        status(false, "reconnecting…");
+        if (fails >= 3 && !document.getElementById("s-done").classList.contains("on")) screen("s-off");
+      })
+      .then(function(){ clearTimeout(to); });
+  }
+
+  function vote(poll, option){
+    if (sending) return;
+    sending = true;
+    var btns = document.querySelectorAll(".opt"); btns.forEach(function(b){ b.disabled = true; });
+    document.getElementById("q-err").textContent = "";
+    // text/plain = no extra CORS round trip on slow school Wi-Fi
+    fetch(API + "/vote", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ poll: poll, option: option, voterId: voter }) })
+      .then(function(r){ return r.json().then(function(j){ return { status: r.status, j: j }; }); })
+      .then(function(res){
+        if (res.j.ok) {
+          votedAt = Date.now();
+          buzz([30, 60, 30]);
+          showDone(poll, res.j.option || option);
+        } else if (res.status === 409) {
+          document.getElementById("q-err").textContent = "This question is closed. Look at the screen.";
+          btns.forEach(function(b){ b.disabled = false; });
+          check();
+        } else {
+          throw new Error("bad");
+        }
+      })
+      .catch(function(){
+        document.getElementById("q-err").textContent = "Could not send your vote. Please tap again.";
+        btns.forEach(function(b){ b.disabled = false; });
+      })
+      .then(function(){ sending = false; });
+  }
+
+  check();
+  setInterval(check, 2500);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) check(); });
+})();
+</script>
+</body>
+</html>

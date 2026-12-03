@@ -3,3 +3,9 @@
 # working files, not part of the presentation
 PROMPTS.md
 pitch.html
+
+# voting worker: local secrets and build stuff (never push these)
+node_modules/
+.wrangler/
+.dev.vars
+.claude/

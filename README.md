@@ -1,7 +1,35 @@
 # Global English — presentations
 
-Five presentations live in here. All of them run in any browser: `→` next,
+Six presentations live in here. All of them run in any browser: `→` next,
 `←` back, `F` fullscreen, or the button in the bottom right corner.
+
+---
+
+## Terror – Your Verdict (Law in Popular Media)
+
+https://maxderfisch.github.io/Powerpoint/terror.html
+
+The film *Terror – Ihr Urteil* (Germany 2016, Lars Kraume, after the play by
+Ferdinand von Schirach): can a pilot shoot down a hijacked plane with 164 people
+to save 70,000 in a stadium? The class is the jury and votes live on their phones.
+
+19 slides. Everyone scans the QR code once on slide 1, then every question
+appears on their phone by itself. On a vote slide: `→` sends the question to the
+phones, `→` reveals the results. `L` opens/closes voting, `M` = Plan B (type in
+votes counted by hand), `S` = settings (server + admin key, reset).
+
+- the deck: [terror.html](terror.html) · the phone page: [vote.html](vote.html)
+- questions and server address: [terror-assets/config.js](terror-assets/config.js)
+- the vote counter (Cloudflare Worker + D1) and how to set it up:
+  [terror-vote-worker/ANLEITUNG.md](terror-vote-worker/ANLEITUNG.md)
+
+### Sources
+
+- BVerfG, judgment of 15 February 2006, 1 BvR 357/05 (Aviation Security Act § 14 (3) void).
+- TV vote: Abendzeitung München, 17 Oct 2016 (609,000 votes, 86.9 % not guilty);
+  Switzerland about 84 %.
+- London: Everything Theatre review, Lyric Hammersmith, June 2017 (196 not guilty, 104 guilty).
+- Trolley problem: Philippa Foot (1967); Hans Welzel's switchman case (1951).
 
 ---
 

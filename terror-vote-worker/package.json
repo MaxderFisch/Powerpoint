@@ -1,0 +1,12 @@
+{
+  "name": "terror-vote",
+  "private": true,
+  "description": "Live jury voting for the Terror presentation (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev --ip 0.0.0.0 --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

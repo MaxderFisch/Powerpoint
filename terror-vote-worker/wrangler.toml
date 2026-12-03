@@ -1,0 +1,14 @@
+name = "terror-vote"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Which websites may talk to this worker. For the real thing: the GitHub Pages site.
+# Locally, .dev.vars overrides this with "*".
+[vars]
+ALLOWED_ORIGINS = "https://maxderfisch.github.io"
+
+# After `npx wrangler d1 create terror-vote`, paste the database_id it prints here.
+[[d1_databases]]
+binding = "DB"
+database_name = "terror-vote"
+database_id = "00000000-0000-0000-0000-000000000000"
