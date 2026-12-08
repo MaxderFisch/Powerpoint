@@ -102,7 +102,7 @@ bash kfl-make-pdf.sh
 ## 4. Wenn die Zeit knapp wird
 
 - Folie 6: nur die zwei Zahlen vorlesen, nichts erklären.
-- Folie 8: nur Zug + Kind und Schwangere erwähnen.
+- Folie 8: nur KTX + Kind und Schwangere erwähnen.
 
 ---
 

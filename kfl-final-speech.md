@@ -35,7 +35,7 @@ Now the second film. Seok-woo, the father, is a fund manager with no time for hi
 
 ## Slide 8 – Train to Busan: film techniques
 
-The train is a closed space, like a small society. And it is the KTX, a symbol of Korean progress, but the horror happens inside it. Out of fear, healthy passengers lock others out. Seok-woo, the father, starts selfish and becomes a hero. At the end, only Su-an and a pregnant woman survive. They stand for the future.
+The film uses the KTX, a symbol of Korean progress, but the horror happens inside it. Out of fear, healthy passengers lock others out. Seok-woo, the father, changes: he starts selfish and becomes a hero. At the end, only Su-an and a pregnant woman survive. They stand for the future.
 
 ## Slide 9 – Is it really so different?
 
