@@ -19,7 +19,7 @@ Then everything goes wrong. The old housekeeper's husband has lived secretly in 
 
 ## Slide 4 – Film techniques
 
-How does Bong show class? Mostly with space. The rich live above, the poor below. Even at home, the Kims must climb up to the toilet to find free Wi-Fi. In the rain, the water runs down the stairs, to the poor. Lines in the frame, like door frames, work as a border between the classes. And the genre changes from comedy to thriller to horror. First we laugh, then we see the cost.
+How does Bong show class? Mostly with space. The rich live above, the poor below. Even at home, the Kims must climb up to the toilet to find free Wi-Fi. The Parks have a big glass wall, the Kims only a small window. And the genre changes from comedy to thriller to horror. First we laugh, then we see the cost.
 
 ## Slide 5 – Symbols
 
