@@ -35,11 +35,11 @@ bash kfl-make-pdf.sh
 
 ---
 
-## Folie 6 kurz erklärt (die Grafiken)
+## Folie 6 kurz erklärt (die zwei Zahlen)
 
-- **Links:** Die Menschheit in drei Gruppen. Oberer Balken = Anteil an den Menschen, unterer Balken = Anteil am Vermögen. Die ärmere Hälfte (50 % der Menschen) besitzt nur 2 %, die reichsten 10 % besitzen 75 %.
-- **Rechts:** Wie viele Jahre man sein **komplettes** Einkommen sparen müsste, um eine Wohnung zu kaufen. Seoul normal: 12 Jahre. Die ärmsten 20 % für eine teure Wohnung: über 112 Jahre. Ki-woo im Film für die Villa: 564 Jahre.
-- **Dein Satz dazu:** Der Film übertreibt, aber die Richtung stimmt.
+- **Links:** Weniger als 60.000 Menschen besitzen dreimal so viel wie die ärmere Hälfte der Menschheit (rund 4 Milliarden Menschen). Quelle: World Inequality Report 2026.
+- **Rechts:** Von den Leuten, die später zu den reichsten 20 % gehören, sind nur 7,5 % in den ärmsten 20 % aufgewachsen. Wäre die Herkunft egal, wären es 20 %. Quelle: Raj Chetty u. a. 2014, USA. In der Studie steht es andersrum formuliert: *Ein Kind aus den ärmsten 20 % hat eine Chance von 7,5 %, in die reichsten 20 % zu kommen.* Das ist rechnerisch dasselbe, weil beide Gruppen gleich groß sind (je 20 %). Falls jemand fragt: *“It is the same number, just from the other side.”*
+- **Dein Satz dazu:** Der Film übertreibt (564 Jahre), aber die Richtung stimmt.
 
 ---
 
@@ -101,7 +101,7 @@ bash kfl-make-pdf.sh
 
 ## 4. Wenn die Zeit knapp wird
 
-- Folie 6 (Grafiken): nur einen Satz sagen: „The richest ten percent own 75 percent, the poorest half two percent.“
+- Folie 6: nur die zwei Zahlen vorlesen, nichts erklären.
 - Folie 8: nur Zug + Kind und Schwangere erwähnen.
 
 ---

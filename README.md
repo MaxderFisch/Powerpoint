@@ -24,7 +24,7 @@ film techniques, symbols, what each film criticizes, and a short comparison.
 ### Sources
 
 - World Inequality Report 2026, World Inequality Lab (December 2025).
-- Seoul housing: Financial News (fnnews), August 2026; Herald Corp, June 2026.
+- Rising up: Raj Chetty et al. (2014), Opportunity Insights; Chetty, US Senate testimony, April 2014.
 - 564 years: Bong Joon-ho and Choi Woo-shik, Bedford + Bowery, October 2019.
 - Karl Marx, *Capital*, Vol. 1, Preface (1867); Peter Decker / GegenStandpunkt, *Work and Wealth*.
 

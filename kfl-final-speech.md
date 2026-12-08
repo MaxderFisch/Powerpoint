@@ -27,7 +27,7 @@ So what does *Parasite* criticize? I use a Marxist reading, in the style of the 
 
 ## Slide 6 – Inequality today
 
-And this is not only a film. On the left: the richest ten percent own about 75 percent of the world's wealth. The poorest half owns only two percent. On the right: in Seoul, a normal household needs about 12 years of its full income for a flat. The poorest 20 percent need over 112 years. And Ki-woo needs 564.
+And this is not only a film. Fewer than 60,000 people own three times more than the poorest half of humanity. And it is very hard to climb up. In the USA, of the people who end up in the richest 20 percent, only 7.5 percent grew up in the poorest 20 percent. If your background did not matter, it would be 20 percent.
 
 ## Slide 7 – Train to Busan: the story
 
