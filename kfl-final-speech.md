@@ -19,7 +19,7 @@ Then everything goes wrong. The old housekeeper's husband has lived secretly in 
 
 ## Slide 4 – Film techniques and symbols
 
-How does Bong show class? Mostly with space. The rich live above, the poor below. Even at home, the Kims must climb up to the toilet to find free Wi-Fi. The Parks have a big glass wall, the Kims only a small window. And the genre changes from comedy to thriller to horror. First we laugh, then we see the cost. The film also uses symbols. The smell shows that you cannot hide your class. When Mr Park holds his nose, Ki-taek, the father, kills him. Why a child? Da-song, the little son, is the first to notice that the Kims all smell the same. A child says what adults hide. And the rain: for the Kims it is a flood, for the Parks just clean air the next day.
+How does Bong show class? Mostly with space. The rich live above, the poor below. Even at home, the Kims must climb up to the toilet to find free Wi-Fi. The Parks have a big glass wall, the Kims only a small window. And the genre changes from comedy to thriller to horror. First we laugh, then we see the cost. The film also uses symbols. The smell shows that you cannot hide your class. When Mr Park holds his nose, Ki-taek, the father, kills him. At the sunny birthday party, there is suddenly a lot of blood on the green lawn. The hidden fight between the classes breaks out. And the rain: for the Kims it is a flood, for the Parks just clean air the next day.
 
 ## Slide 5 – Train to Busan: the story
 
