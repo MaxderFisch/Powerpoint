@@ -1,7 +1,7 @@
 # KFL Final – Spickzettel (nur für dich)
 
 Präsentation: [kfl-final.html](kfl-final.html) · Rede: [kfl-final-speech.md](kfl-final-speech.md)
-Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 13 Folien, jede Taste = nächste Folie.
+Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 12 Folien, jede Taste = nächste Folie.
 
 ---
 
@@ -11,19 +11,19 @@ Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 13 Folien, jed
 
 | Dateiname | Was zu sehen ist | Folie |
 |---|---|---|
-| `p01-basement-window` | Kellerfenster mit Socken (erste Einstellung) | 1 und 6 |
+| `p01-basement-window` | Kellerfenster mit Socken (erste Einstellung) | 1 und 5 |
 | `t01-title` | Die Gruppe rennt, Seok-woo trägt Su-an | 1 |
 | `p02-pizza-boxes` | Familie Kim faltet Pizzakartons | 2 |
 | `p03-villa` | Die Villa mit Glasfront und Rasen | 2 |
 | `p04-bunker-man` | Der Mann aus dem Bunker, blutig im Haus | 3 |
 | `p05-semi-basement` | Das Kellerfenster der Kims von der Straße aus | 3 |
 | `p06-toilet-wifi` | Ki-woo und Ki-jung suchen WLAN oben bei der Toilette | 4 |
-| `p07-under-table` | Ki-taek unter dem Tisch (Szene mit dem Geruch) | 5 |
-| `t02-outbreak` | Zombies im Waggon | 8 |
-| `t03-father` | Seok-woo hält Su-an auf den Gleisen | 9 |
-| `t04-seok-woo` | Seok-woo im Waggon, die anderen Passagiere hinter ihm | 10 |
+| `p07-under-table` | Ki-taek unter dem Tisch (Szene mit dem Geruch) | gerade nicht benutzt |
+| `t02-outbreak` | Zombies im Waggon | 7 |
+| `t03-father` | Seok-woo hält Su-an auf den Gleisen | 8 |
+| `t04-seok-woo` | Seok-woo im Waggon, die anderen Passagiere hinter ihm | 9 |
 
-Folie 6 zeigt dasselbe Fenster wie Folie 1. Das ist Absicht: Der Film endet mit demselben Bild, mit dem er anfängt. Du kannst sagen: *"The film ends where it begins."*
+Folie 5 zeigt dasselbe Fenster wie Folie 1. Das ist Absicht: Der Film endet mit demselben Bild, mit dem er anfängt. Du kannst sagen: *"The film ends where it begins."*
 
 Falls jemand fragt: Das Villa-Bild sieht aus wie ein 3D-Modell des Hauses, nicht wie ein Filmbild. In den Quellen steht deshalb "film stills and images from the internet".
 
@@ -35,7 +35,7 @@ bash kfl-make-pdf.sh
 
 ---
 
-## Folie 7 kurz erklärt (die Grafiken)
+## Folie 6 kurz erklärt (die Grafiken)
 
 - **Links:** Die Menschheit in drei Gruppen. Oberer Balken = Anteil an den Menschen, unterer Balken = Anteil am Vermögen. Die ärmere Hälfte (50 % der Menschen) besitzt nur 2 %, die reichsten 10 % besitzen 75 %.
 - **Rechts:** Wie viele Jahre man sein **komplettes** Einkommen sparen müsste, um eine Wohnung zu kaufen. Seoul normal: 12 Jahre. Die ärmsten 20 % für eine teure Wohnung: über 112 Jahre. Ki-woo im Film für die Villa: 564 Jahre.
@@ -101,8 +101,8 @@ bash kfl-make-pdf.sh
 
 ## 4. Wenn die Zeit knapp wird
 
-- Folie 7 (Grafiken): nur einen Satz sagen: „The richest ten percent own 75 percent, the poorest half two percent.“
-- Folie 9: nur Zug + Kind und Schwangere erwähnen.
+- Folie 6 (Grafiken): nur einen Satz sagen: „The richest ten percent own 75 percent, the poorest half two percent.“
+- Folie 8: nur Zug + Kind und Schwangere erwähnen.
 
 ---
 
