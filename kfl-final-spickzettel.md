@@ -1,7 +1,7 @@
 # KFL Final – Spickzettel (nur für dich)
 
 Präsentation: [kfl-final.html](kfl-final.html) · Rede: [kfl-final-speech.md](kfl-final-speech.md)
-Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 13 Folien, jede Taste = nächste Folie.
+Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 14 Folien, jede Taste = nächste Folie.
 
 ---
 
@@ -107,7 +107,8 @@ Satz 14 nennt Korea 1997. Damals geriet Korea in der Asienkrise in Geldnot und m
 
 ## 4. Wenn die Zeit knapp wird
 
-- Folie 12 (Why is it like this?): nicht alles vorlesen. Nur Satz 3, 7, 12 und 15 sagen, dann „Thank you!“.
+- Folie 12 (Why is it like this?): nicht alles vorlesen. Nur Satz 3, 7, 12 und 15 sagen.
+- Folie 13 (Contradictions): nur 2–3 Sätze sagen (z. B. 1, 3, 9), dann „Thank you!“.
 
 - Folie 6: nur die zwei Zahlen vorlesen, nichts erklären.
 - Folie 8: nur KTX + Kind und Schwangere erwähnen.

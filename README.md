@@ -13,7 +13,7 @@ Final presentation, 5–6 minutes, 8 December 2026. *Parasite* (Bong Joon-ho, 20
 as the main film, *Train to Busan* (Yeon Sang-ho, 2016) for comparison: the story,
 film techniques, symbols, what each film criticizes, and a short comparison.
 
-13 slides. `→` next, `←` back, `F` fullscreen. The pictures are in `img/kfl/`
+14 slides. `→` next, `←` back, `F` fullscreen. The pictures are in `img/kfl/`
 (file names in the cheat sheet).
 
 - the deck: [kfl-final.html](kfl-final.html)
