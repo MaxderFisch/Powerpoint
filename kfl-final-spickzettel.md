@@ -1,7 +1,7 @@
 # KFL Final – Spickzettel (nur für dich)
 
 Präsentation: [kfl-final.html](kfl-final.html) · Rede: [kfl-final-speech.md](kfl-final-speech.md)
-Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 12 Folien, jede Taste = nächste Folie.
+Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 13 Folien, jede Taste = nächste Folie.
 
 ---
 
@@ -40,6 +40,12 @@ bash kfl-make-pdf.sh
 - **Links:** Weniger als 60.000 Menschen besitzen dreimal so viel wie die ärmere Hälfte der Menschheit (rund 4 Milliarden Menschen). Quelle: World Inequality Report 2026.
 - **Rechts:** Wer arm geboren ist (ärmste 20 %), schafft es nur zu **4 %** ganz nach oben (reichste 20 %). Wer reich geboren ist, bleibt zu **40 %** oben. Also zehnmal so viel. Quelle: Pew Charitable Trusts, *Pursuing the American Dream*, 2012, USA. Wörtlich: *“Only 4 percent of those raised in the bottom quintile make it all the way to the top”* und *“Forty percent raised in the top quintile remain at the top”*.
 - **Dein Satz dazu:** Der Film übertreibt (564 Jahre), aber die Richtung stimmt.
+
+---
+
+## Folie 12: das Beispiel IMF-Krise 1997
+
+Satz 14 nennt Korea 1997. Damals geriet Korea in der Asienkrise in Geldnot und musste beim IWF (Internationaler Währungsfonds) Kredit aufnehmen. Viele Firmen gingen pleite, sehr viele Menschen verloren ihre Arbeit. Auf Englisch kurz: *"In 1997 Korea needed money from the IMF. Many companies closed and many people lost their jobs."*
 
 ---
 
@@ -100,6 +106,8 @@ bash kfl-make-pdf.sh
 ---
 
 ## 4. Wenn die Zeit knapp wird
+
+- Folie 12 (Why is it like this?): nicht alles vorlesen. Nur Satz 3, 7, 12 und 15 sagen, dann „Thank you!“.
 
 - Folie 6: nur die zwei Zahlen vorlesen, nichts erklären.
 - Folie 8: nur KTX + Kind und Schwangere erwähnen.
