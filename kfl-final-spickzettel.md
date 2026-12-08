@@ -38,7 +38,7 @@ bash kfl-make-pdf.sh
 ## Folie 6 kurz erklärt (die zwei Zahlen)
 
 - **Links:** Weniger als 60.000 Menschen besitzen dreimal so viel wie die ärmere Hälfte der Menschheit (rund 4 Milliarden Menschen). Quelle: World Inequality Report 2026.
-- **Rechts:** Von den Leuten, die später zu den reichsten 20 % gehören, sind nur 7,5 % in den ärmsten 20 % aufgewachsen. Wäre die Herkunft egal, wären es 20 %. Quelle: Raj Chetty u. a. 2014, USA. In der Studie steht es andersrum formuliert: *Ein Kind aus den ärmsten 20 % hat eine Chance von 7,5 %, in die reichsten 20 % zu kommen.* Das ist rechnerisch dasselbe, weil beide Gruppen gleich groß sind (je 20 %). Falls jemand fragt: *“It is the same number, just from the other side.”*
+- **Rechts:** Wer arm geboren ist (ärmste 20 %), schafft es nur zu **4 %** ganz nach oben (reichste 20 %). Wer reich geboren ist, bleibt zu **40 %** oben. Also zehnmal so viel. Quelle: Pew Charitable Trusts, *Pursuing the American Dream*, 2012, USA. Wörtlich: *“Only 4 percent of those raised in the bottom quintile make it all the way to the top”* und *“Forty percent raised in the top quintile remain at the top”*.
 - **Dein Satz dazu:** Der Film übertreibt (564 Jahre), aber die Richtung stimmt.
 
 ---

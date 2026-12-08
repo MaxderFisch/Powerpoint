@@ -24,7 +24,7 @@ film techniques, symbols, what each film criticizes, and a short comparison.
 ### Sources
 
 - World Inequality Report 2026, World Inequality Lab (December 2025).
-- Rising up: Raj Chetty et al. (2014), Opportunity Insights; Chetty, US Senate testimony, April 2014.
+- Rising up: Pew Charitable Trusts, *Pursuing the American Dream* (July 2012).
 - 564 years: Bong Joon-ho and Choi Woo-shik, Bedford + Bowery, October 2019.
 - Karl Marx, *Capital*, Vol. 1, Preface (1867); Peter Decker / GegenStandpunkt, *Work and Wealth*.
 

@@ -27,7 +27,7 @@ So what does *Parasite* criticize? I use a Marxist reading, in the style of the 
 
 ## Slide 6 – Inequality today
 
-And this is not only a film. Fewer than 60,000 people own three times more than the poorest half of humanity. And it is very hard to climb up. In the USA, of the people who end up in the richest 20 percent, only 7.5 percent grew up in the poorest 20 percent. If your background did not matter, it would be 20 percent.
+And this is not only a film. Fewer than 60,000 people own three times more than the poorest half of humanity. That is about four billion people. And it is very hard to climb up. In the USA, only 4 percent of children from the poorest families make it to the top. But 40 percent of children from the richest families stay at the top.
 
 ## Slide 7 – Train to Busan: the story
 
