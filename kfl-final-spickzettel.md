@@ -1,7 +1,7 @@
 # KFL Final – Spickzettel (nur für dich)
 
 Präsentation: [kfl-final.html](kfl-final.html) · Rede: [kfl-final-speech.md](kfl-final-speech.md)
-Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 13 Folien, jede Taste = nächste Folie.
+Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 12 Folien, jede Taste = nächste Folie.
 
 ---
 
@@ -11,7 +11,7 @@ Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 13 Folien, jed
 
 | Dateiname | Was zu sehen ist | Folie |
 |---|---|---|
-| `p01-basement-window` | Kellerfenster mit Socken (erste Einstellung) | 1 und 5 |
+| `p01-basement-window` | Kellerfenster mit Socken (erste Einstellung) | 1 und 7 |
 | `t01-title` | Die Gruppe rennt, Seok-woo trägt Su-an | 1 |
 | `p02-pizza-boxes` | Familie Kim faltet Pizzakartons | 2 |
 | `p03-villa` | Die Villa mit Glasfront und Rasen | 2 |
@@ -19,11 +19,11 @@ Steuerung: `→` / Leertaste weiter, `←` zurück, `F` Vollbild. 13 Folien, jed
 | `p05-semi-basement` | Das Kellerfenster der Kims von der Straße aus | 3 |
 | `p06-toilet-wifi` | Ki-woo und Ki-jung suchen WLAN oben bei der Toilette | 4 |
 | `p07-under-table` | Ki-taek unter dem Tisch (Szene mit dem Geruch) | gerade nicht benutzt |
-| `t02-outbreak` | Zombies im Waggon | 7 |
-| `t03-father` | Seok-woo hält Su-an auf den Gleisen | 8 |
-| `t04-seok-woo` | Seok-woo im Waggon, die anderen Passagiere hinter ihm | 9 |
+| `t02-outbreak` | Zombies im Waggon | 5 |
+| `t03-father` | Seok-woo hält Su-an auf den Gleisen | 6 |
+| `t04-seok-woo` | Seok-woo im Waggon, die anderen Passagiere hinter ihm | 8 |
 
-Folie 5 zeigt dasselbe Fenster wie Folie 1. Das ist Absicht: Der Film endet mit demselben Bild, mit dem er anfängt. Du kannst sagen: *"The film ends where it begins."*
+Folie 7 zeigt dasselbe Fenster wie Folie 1. Das ist Absicht: Der Film endet mit demselben Bild, mit dem er anfängt. Du kannst sagen: *"The film ends where it begins."*
 
 Falls jemand fragt: Das Villa-Bild sieht aus wie ein 3D-Modell des Hauses, nicht wie ein Filmbild. In den Quellen steht deshalb "film stills and images from the internet".
 
@@ -35,17 +35,11 @@ bash kfl-make-pdf.sh
 
 ---
 
-## Folie 6 kurz erklärt (die zwei Zahlen)
+## Folie 10 kurz erklärt (die zwei Zahlen)
 
 - **Links:** Weniger als 60.000 Menschen besitzen dreimal so viel wie die ärmere Hälfte der Menschheit (rund 4 Milliarden Menschen). Quelle: World Inequality Report 2026.
 - **Rechts:** Wer arm geboren ist (ärmste 20 %), schafft es nur zu **4 %** ganz nach oben (reichste 20 %). Wer reich geboren ist, bleibt zu **40 %** oben. Also zehnmal so viel. Quelle: Pew Charitable Trusts, *Pursuing the American Dream*, 2012, USA. Wörtlich: *“Only 4 percent of those raised in the bottom quintile make it all the way to the top”* und *“Forty percent raised in the top quintile remain at the top”*.
 - **Dein Satz dazu:** Der Film übertreibt (564 Jahre), aber die Richtung stimmt.
-
----
-
-## Folie 11: das Beispiel IMF-Krise 1997
-
-Satz 14 nennt Korea 1997. Damals geriet Korea in der Asienkrise in Geldnot und musste beim IWF (Internationaler Währungsfonds) Kredit aufnehmen. Viele Firmen gingen pleite, sehr viele Menschen verloren ihre Arbeit. Auf Englisch kurz: *"In 1997 Korea needed money from the IMF. Many companies closed and many people lost their jobs."*
 
 ---
 
@@ -107,11 +101,10 @@ Satz 14 nennt Korea 1997. Damals geriet Korea in der Asienkrise in Geldnot und m
 
 ## 4. Wenn die Zeit knapp wird
 
-- Folie 11 (Why is it like this?): nicht alles vorlesen. Nur Satz 3, 7, 12 und 15 sagen.
-- Folie 12 (Contradictions): nur 2–3 Sätze sagen (z. B. 1, 3, 9), dann „Thank you!“.
+- Folie 11 (Contradictions): nur 2–3 Sätze sagen (z. B. 1, 3, 9), dann „Thank you!“.
 
-- Folie 6: nur die zwei Zahlen vorlesen, nichts erklären.
-- Folie 8: nur KTX + Kind und Schwangere erwähnen.
+- Folie 10: nur die zwei Zahlen vorlesen, nichts erklären.
+- Folie 6: nur KTX + Kind und Schwangere erwähnen.
 
 ---
 
