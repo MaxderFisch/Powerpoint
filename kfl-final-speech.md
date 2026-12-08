@@ -45,14 +45,10 @@ So, is *Train to Busan* really so different? In *Parasite*, the rich are nice, b
 
 To compare: *Parasite* happens in a house, *Train to Busan* in a train. In *Parasite*, the system is to blame. In *Train to Busan*, it looks like single people, at first sight. In *Parasite*, only the poor suffer. In *Train to Busan*, everyone. And in *Parasite*, hope is only a dream. In *Train to Busan*, hope survives with the child.
 
-## Slide 11 – My conclusion
-
-My conclusion: *Parasite* shows the system. *Train to Busan* shows the people the system creates.
-
-## Slide 12 – Why is it like this?
+## Slide 11 – Why is it like this?
 
 Finally: why is it like this? People need food, a home, health care. The world produces enough food for everyone, but hundreds of millions go hungry. So the problem is not that there is too little. The problem is who gets it. You only get things if you can pay, and most people only get money through a wage. A company only gives work if it pays off. And because companies compete, even a nice boss must keep wages low. States compete too. A state that cannot compete loses jobs and money, and its people pay for it, like Korea in the 1997 IMF crisis. So better people alone do not solve it. The root is one rule: we produce only what makes profit. Instead, we should produce what people need.
 
-## Slide 13 – Contradictions
+## Slide 12 – Contradictions
 
 And we see the same rule everywhere. There is enough food for everyone, and still millions go hungry. We are more productive than ever, but we don't work less. Medicine exists, but people die because they can't pay. Thank you!
