@@ -1,7 +1,32 @@
 # Global English — presentations
 
-Six presentations live in here. All of them run in any browser: `→` next,
+Seven presentations live in here. All of them run in any browser: `→` next,
 `←` back, `F` fullscreen, or the button in the bottom right corner.
+
+---
+
+## Parasite vs. Train to Busan (Korean Film and Literature, Final)
+
+https://maxderfisch.github.io/Powerpoint/kfl-final.html
+
+Final presentation, 5–6 minutes, 8 December 2026. *Parasite* (Bong Joon-ho, 2019)
+as the main film, *Train to Busan* (Yeon Sang-ho, 2016) for comparison: the story,
+film techniques, symbols, what each film criticizes, and a short comparison.
+
+13 slides. `→` next, `←` back, `F` fullscreen. The pictures are in `img/kfl/`
+(file names in the cheat sheet).
+
+- the deck: [kfl-final.html](kfl-final.html)
+- what to say: [kfl-final-speech.md](kfl-final-speech.md) · as PDF: [KFL Final - Max Aulinger - Speech.pdf](KFL%20Final%20-%20Max%20Aulinger%20-%20Speech.pdf)
+- slides as PDF: [KFL Final - Max Aulinger - Slides.pdf](KFL%20Final%20-%20Max%20Aulinger%20-%20Slides.pdf) · rebuild both PDFs: `bash kfl-make-pdf.sh`
+- cheat sheet (images, glossary, questions): [kfl-final-spickzettel.md](kfl-final-spickzettel.md)
+
+### Sources
+
+- World Inequality Report 2026, World Inequality Lab (December 2025).
+- Seoul housing: Financial News (fnnews), August 2026; Herald Corp, June 2026.
+- 564 years: Bong Joon-ho and Choi Woo-shik, Bedford + Bowery, October 2019.
+- Karl Marx, *Capital*, Vol. 1, Preface (1867); Peter Decker / GegenStandpunkt, *Work and Wealth*.
 
 ---
 

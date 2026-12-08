@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parasite vs. Train to Busan</title>
+<style>
+  :root{
+    --paper:#faf8f4; --ink:#23211e; --soft:#7b736b; --line:#e2dcd2; --card:#ffffff;
+    --mark:#ffe27a;
+    --parasite:#cf4436; --parasite-bg:#fbe7e3;   /* Parasite */
+    --busan:#3f78b3;    --busan-bg:#e3edf7;      /* Train to Busan */
+    --num:#e39a2b;      --num-bg:#fdf2de;        /* numbers, the richest */
+    --sans:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{background:#efebe4;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+
+  /* a fixed 1600×900 stage, scaled to the classroom screen */
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;overflow:hidden;background:var(--paper);
+    transform:translate(-50%,-50%) scale(var(--s,1));box-shadow:0 10px 40px rgba(0,0,0,.08)}
+  .slide{position:absolute;inset:0;padding:76px 120px 90px;opacity:0;visibility:hidden;
+    transition:opacity .4s ease, visibility 0s linear .4s}
+  .slide.on{opacity:1;visibility:visible;transition:opacity .4s ease}
+
+  /* type */
+  .kicker{font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+  .tag{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 12px 5px;border-radius:5px;margin-bottom:16px}
+  .tag.p{background:var(--parasite-bg);color:var(--parasite)}
+  .tag.t{background:var(--busan-bg);color:var(--busan)}
+  h1{font-size:96px;line-height:1.02;letter-spacing:-.02em;font-weight:700}
+  h2{font-size:54px;line-height:1.1;letter-spacing:-.015em;font-weight:700;margin-bottom:30px}
+  h3{font-size:26px;line-height:1.2;font-weight:700}
+  p{font-size:26px;line-height:1.42}
+  .soft{color:var(--soft)}
+  .small{font-size:18px;line-height:1.45;color:var(--soft)}
+  .mark{background:var(--mark);padding:0 .14em}
+  .kr{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-weight:700}
+
+  ul.list{list-style:none}
+  ul.list li{font-size:26px;line-height:1.38;padding:10px 0 10px 30px;position:relative}
+  ul.list li::before{content:"";position:absolute;left:2px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--soft)}
+  ul.list.p li::before{background:var(--parasite)} ul.list.t li::before{background:var(--busan)}
+
+  /* film stills: my own screenshots go into img/kfl/ */
+  figure.shot{display:flex;flex-direction:column;gap:8px;min-height:0}
+  .shot .frame{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:8px;background:#ece7df}
+  .shot .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .shot.ok .frame img{display:block}
+  .shot .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    padding:18px 24px;text-align:center;border:2px dashed #d3ccc0;border-radius:8px}
+  .shot.ok .ph{display:none}
+  .ph .need{font-size:17px;line-height:1.35;color:var(--soft);max-width:460px}
+  .ph .file{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#a69e92}
+  .shot figcaption{font-size:17px;color:var(--soft);line-height:1.3}
+
+  .cols{display:grid;gap:56px;height:100%}
+
+  /* 1 · title */
+  .s-title{display:flex;flex-direction:column;padding-top:70px}
+  .s-title .pics{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:430px}
+  .s-title h1{margin-top:44px}
+  .s-title h1 .vs{color:var(--soft);font-weight:400}
+  .s-title h1 .p{color:var(--parasite)} .s-title h1 .t{color:var(--busan)}
+  .s-title .sub{margin-top:16px;font-size:28px;color:var(--soft)}
+
+  /* story: pictures on top, four short steps below */
+  .pics2{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:360px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:30px}
+  .step{border-top:4px solid var(--parasite);padding-top:14px}
+  .step .n{font-size:16px;font-weight:700;color:var(--parasite);letter-spacing:.08em;margin-bottom:6px}
+  .step p{font-size:23px;line-height:1.35}
+
+  /* film techniques (table) */
+  table.tech{border-collapse:collapse;width:100%}
+  .tech th{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:400;text-align:left;
+    padding:0 20px 10px 0;border-bottom:2px solid var(--ink)}
+  .tech td{font-size:22px;line-height:1.3;padding:13px 20px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .tech td:first-child{font-weight:700;white-space:nowrap}
+  .tech td.ex{color:var(--soft)}
+
+  /* symbols (cards) */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+  .card h3{font-size:24px;margin-bottom:6px}
+  .card p{font-size:19px;line-height:1.38;color:var(--soft)}
+  .card p b{color:var(--ink)}
+  .card.p{border-top:4px solid var(--parasite)} .card.t{border-top:4px solid var(--busan)}
+
+  /* critique */
+  .points{display:grid;gap:18px}
+  .point{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:baseline}
+  .point .n{font-size:40px;font-weight:700;color:var(--parasite)}
+  .point p{font-size:25px;line-height:1.36}
+  .big564{font-size:24px;line-height:1.35;margin-top:26px;background:var(--num-bg);border-radius:10px;padding:20px 24px}
+  .big564 b{font-size:44px;color:var(--num);display:block;line-height:1}
+
+  /* charts */
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:6px}
+  .chart h3{font-size:27px;margin-bottom:4px}
+  .chart .note{font-size:18px;color:var(--soft);margin-bottom:22px}
+  .sbar{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin-bottom:14px}
+  .sbar .lab{font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+  .sbar .bar{display:flex;height:62px;border-radius:6px;overflow:hidden}
+  .seg{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden}
+  .seg.a{background:#d9d3c8;color:var(--ink)} .seg.b{background:#b3ab9e;color:#fff} .seg.c{background:var(--num);color:#fff}
+  .legend{display:flex;gap:22px;font-size:17px;color:var(--soft);margin:6px 0 0 124px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+  .callout{margin-top:26px;font-size:21px;line-height:1.4;border-left:4px solid var(--num);padding-left:16px}
+  .hbar{margin-bottom:22px}
+  .hbar .who{font-size:19px;margin-bottom:6px} .hbar .who span{color:var(--soft)}
+  .hbar .track{display:flex;align-items:center;gap:12px}
+  .hbar .fill{height:42px;border-radius:5px;background:#b3ab9e;width:0;transition:width 1s ease .3s}
+  .hbar .fill.hot{background:var(--num)}
+  .hbar .val{font-size:30px;font-weight:700;white-space:nowrap} .hbar .val small{font-size:17px;font-weight:400;color:var(--soft)}
+  .slide.on .fill.f1{width:calc(600px * 12.4 / 564)} .slide.on .fill.f2{width:calc(600px * 112 / 564)} .slide.on .fill.f3{width:600px}
+  .src{position:absolute;left:120px;bottom:44px;font-size:14px;color:#a69e92}
+
+  /* is Train to Busan really different? */
+  .vs2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+  .vs2 .box{border-radius:10px;padding:16px 20px;font-size:23px;line-height:1.32}
+  .vs2 .box.p{background:var(--parasite-bg)} .vs2 .box.t{background:var(--busan-bg)}
+  .vs2 .box small{display:block;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+  .vs2 .box.p small{color:var(--parasite)} .vs2 .box.t small{color:var(--busan)}
+  .why{font-size:34px;font-weight:700;margin-bottom:8px}
+  .answer{font-size:30px;line-height:1.3;font-weight:700;margin-top:22px}
+
+  /* comparison */
+  table.cmp{border-collapse:collapse;width:100%;margin-top:4px}
+  .cmp th{text-align:left;font-size:32px;padding:0 20px 14px 0;border-bottom:2px solid var(--ink)}
+  .cmp th.p{color:var(--parasite)} .cmp th.t{color:var(--busan)}
+  .cmp td{font-size:28px;line-height:1.3;padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+  .cmp td:first-child{font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);width:300px}
+
+  /* conclusion */
+  .s-end{display:flex;flex-direction:column;justify-content:center}
+  .s-end .line{font-size:50px;line-height:1.25;font-weight:700;max-width:1300px}
+  .s-end .line .p{color:var(--parasite)} .s-end .line .t{color:var(--busan)}
+  .s-end .thanks{font-size:64px;font-weight:700;margin-top:90px}
+
+  /* sources */
+  .srcs{columns:2;column-gap:56px}
+  .srcs p{font-size:17px;line-height:1.45;color:var(--soft);break-inside:avoid;margin-bottom:13px}
+  .srcs p b{color:var(--ink);display:block}
+
+  /* page number (added by script) */
+  .foot{position:absolute;right:120px;bottom:36px;font-size:15px;color:#a69e92}
+  .hud{position:fixed;right:0;top:0;display:flex;gap:12px;align-items:center;padding:8px 14px;font-size:12px;color:#8a837a;
+    opacity:.35;transition:opacity .25s;z-index:100}
+  .hud:hover{opacity:1}
+  .hud button{font:inherit;color:inherit;background:#fff;border:1px solid #d8d1c6;border-radius:4px;padding:4px 8px;cursor:pointer}
+
+  @media (prefers-reduced-motion:reduce){ .slide,.fill{transition:none !important} }
+  @media print{
+    @page{size:1600px 900px;margin:0}
+    html,body{overflow:visible;height:auto;background:var(--paper)}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #stage{position:static;transform:none;width:auto;height:auto;box-shadow:none}
+    .hud{display:none !important}
+    .slide{position:relative;width:1600px;height:900px;opacity:1;visibility:visible;break-after:page;overflow:hidden;transition:none}
+    .fill{transition:none !important}
+    .fill.f1{width:calc(600px * 12.4 / 564) !important} .fill.f2{width:calc(600px * 112 / 564) !important} .fill.f3{width:600px !important}
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+<!-- 1 · title -->
+<section class="slide s-title">
+  <div class="pics">
+    <figure class="shot" data-shot="p01-basement-window" data-pos="30% 50%" data-need="Parasite: the opening shot. The Kims' semi-basement window."><div class="frame"></div></figure>
+    <figure class="shot" data-shot="t01-title" data-pos="50% 30%" data-need="Train to Busan: Seok-woo carries Su-an, the group runs."><div class="frame"></div></figure>
+  </div>
+  <h1><span class="p">Parasite</span> <span class="vs">vs.</span> <span class="t">Train to Busan</span></h1>
+  <p class="sub">Korean Film and Literature · Final presentation · Max Aulinger · 8 December 2026</p>
+</section>
+
+<!-- 2 · Parasite: the story, part 1 -->
+<section class="slide">
+  <span class="tag p">Parasite</span>
+  <h2>The story – part 1</h2>
+  <div class="pics2">
+    <figure class="shot" data-shot="p02-pizza-boxes" data-need="The Kim family folding pizza boxes in their semi-basement flat."><div class="frame"></div><figcaption>The Kims at home</figcaption></figure>
+    <figure class="shot" data-shot="p03-villa" data-need="The Park villa with the big glass wall and the green garden."><div class="frame"></div><figcaption>The Parks' villa</figcaption></figure>
+  </div>
+  <div class="steps">
+    <div class="step"><p class="n">1</p><p>The parents have no work. The family folds pizza boxes.</p></div>
+    <div class="step"><p class="n">2</p><p>The children have talent – but no chance.</p></div>
+    <div class="step"><p class="n">3</p><p>Ki-woo (the son) gets a job as a tutor for a rich family.</p></div>
+    <div class="step"><p class="n">4</p><p>One by one, the whole family sneaks in – <b>like parasites.</b></p></div>
+  </div>
+</section>
+
+<!-- 3 · Parasite: the story, part 2 -->
+<section class="slide">
+  <span class="tag p">Parasite</span>
+  <h2>The story – part 2</h2>
+  <div class="pics2">
+    <figure class="shot" data-shot="p04-bunker-man" data-pos="50% 20%" data-need="The man from the bunker."><div class="frame"></div><figcaption>The man from the bunker</figcaption></figure>
+    <figure class="shot" data-shot="p05-semi-basement" data-need="The Kims' semi-basement window, seen from the street."><div class="frame"></div><figcaption>The Kims' home: below the street</figcaption></figure>
+  </div>
+  <div class="steps">
+    <div class="step"><p class="n">5</p><p>A man lives secretly in the bunker. <b>Poor fights poor.</b></p></div>
+    <div class="step"><p class="n">6</p><p>Heavy rain floods the Kims' home.</p></div>
+    <div class="step"><p class="n">7</p><p>At a party, Ki-taek (the father) kills Mr Park.</p></div>
+    <div class="step"><p class="n">8</p><p>Ki-woo (the son) dreams of buying the house – <b>only a dream.</b></p></div>
+  </div>
+</section>
+
+<!-- 4 · Parasite: film techniques -->
+<section class="slide">
+  <span class="tag p">Parasite</span>
+  <h2>Film techniques</h2>
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) 460px;height:auto">
+    <table class="tech">
+      <tr><th>Technique</th><th>Example</th><th>Why?</th></tr>
+      <tr><td>Up and down</td><td class="ex">villa on the hill, semi-basement, bunker</td><td>Rich live above, poor below.</td></tr>
+      <tr><td>Stairs and water</td><td class="ex">in the rain, water runs down the stairs</td><td>Problems always flow down to the poor.</td></tr>
+      <tr><td>Windows</td><td class="ex">big glass wall vs. small basement window</td><td>Different views of the world.</td></tr>
+      <tr><td>Lines in the frame</td><td class="ex">door frames, table edges</td><td>A border between the classes.</td></tr>
+      <tr><td>Genre change</td><td class="ex">comedy → thriller → horror</td><td>First we laugh, then we see the cost.</td></tr>
+    </table>
+    <figure class="shot" style="height:500px" data-shot="p06-toilet-wifi" data-pos="70% 50%" data-need="Ki-woo and Ki-jung search for free Wi-Fi up by the toilet."><div class="frame"></div><figcaption>Free Wi-Fi only up by the toilet</figcaption></figure>
+  </div>
+</section>
+
+<!-- 5 · Parasite: symbols -->
+<section class="slide">
+  <span class="tag p">Parasite</span>
+  <h2>Symbols</h2>
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) 380px;height:auto;gap:40px">
+    <div class="cards">
+      <div class="card p"><h3>The smell</h3><p>Class you cannot hide. Mr Park holds his nose – and <b>this</b> makes Ki-taek kill him.</p></div>
+      <div class="card p"><h3>The child</h3><p>Da-song (the little son) notices first: the Kims <b>smell the same</b>. A child says what adults hide.</p></div>
+      <div class="card p"><h3>The stone</h3><p>A gift that means hope for money. Later it becomes a <b>weapon</b> against Ki-woo.</p></div>
+      <div class="card p"><h3>The bunker</h3><p>There is always someone <b>even lower</b>. The poor fight each other.</p></div>
+      <div class="card p"><h3>The rain</h3><p>A flood for the Kims, <b>“clean air”</b> for the Parks. Same weather, different lives.</p></div>
+      <div class="card p"><h3>The ending</h3><p>Ki-woo plans to buy the house. We see it – but it is <b>only a dream</b>.</p></div>
+    </div>
+    <figure class="shot" style="height:560px" data-shot="p07-under-table" data-pos="78% 50%" data-need="Ki-taek hides under the table while Mr Park talks about his smell."><div class="frame"></div><figcaption>Under the table, Ki-taek hears Mr Park talk about his smell</figcaption></figure>
+  </div>
+</section>
+
+<!-- 6 · Parasite: the critique -->
+<section class="slide">
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) 520px">
+    <div>
+      <span class="tag p">Parasite</span>
+      <h2>What does Parasite criticize?</h2>
+      <div class="points">
+        <div class="point"><span class="n">1</span><p>The Parks are not evil. <span class="mark">The problem is the relation:</span> one family owns, the other must serve.</p></div>
+        <div class="point"><span class="n">2</span><p>The workers compete: one family's job is another family's lost job.</p></div>
+        <div class="point"><span class="n">3</span><p>The dream of rising: Ki-woo wants to <b>buy</b> the house, not change the system.</p></div>
+      </div>
+      <div class="big564"><b>564 years</b>of average salary – that is how long Ki-woo would need to buy the villa (Bong Joon-ho).</div>
+    </div>
+    <figure class="shot" style="height:330px;align-self:center" data-shot="p01-basement-window" data-pos="25% 50%" data-need="The last shot: the same semi-basement window as the first shot."><div class="frame"></div><figcaption>The last shot: the same window as the first</figcaption></figure>
+  </div>
+  <p class="src">A Marxist reading, in the style of Peter Decker</p>
+</section>
+
+<!-- 7 · inequality today -->
+<section class="slide">
+  <h2>Inequality today</h2>
+  <div class="charts">
+    <div class="chart">
+      <h3>Who owns the world's wealth?</h3>
+      <p class="note">World Inequality Report 2026</p>
+      <div class="sbar"><span class="lab">People</span><div class="bar"><span class="seg a" style="width:50%">50 %</span><span class="seg b" style="width:40%">40 %</span><span class="seg c" style="width:10%">10 %</span></div></div>
+      <div class="sbar"><span class="lab">Wealth</span><div class="bar"><span class="seg a" style="width:2%"></span><span class="seg b" style="width:23%">23 %</span><span class="seg c" style="width:75%">75 %</span></div></div>
+      <div class="legend"><span><i style="background:#d9d3c8"></i>poorest half (owns 2 %)</span><span><i style="background:#b3ab9e"></i>middle</span><span><i style="background:var(--num)"></i>richest 10 %</span></div>
+      <p class="callout">Under 60,000 people own <b>3× more</b> than the poorest half of humanity.</p>
+    </div>
+    <div class="chart">
+      <h3>Years of full income to buy a home</h3>
+      <p class="note">Saving 100 % of the income, spending nothing</p>
+      <div class="hbar"><p class="who">Average household in Seoul <span>· normal flat</span></p><div class="track"><div class="fill f1"></div><span class="val">12 <small>years</small></span></div></div>
+      <div class="hbar"><p class="who">Poorest 20 % in Seoul <span>· top-price flat</span></p><div class="track"><div class="fill f2"></div><span class="val">112+ <small>years</small></span></div></div>
+      <div class="hbar"><p class="who">Ki-woo (the son) <span>· the Park villa, in the film</span></p><div class="track"><div class="fill f3 hot"></div><span class="val">564</span></div></div>
+    </div>
+  </div>
+  <p class="src">World Inequality Report 2026 · Financial News, Aug 2026 · Herald Corp, Jun 2026 · Bong Joon-ho (Bedford + Bowery, 2019)</p>
+</section>
+
+<!-- 8 · Train to Busan: the story -->
+<section class="slide">
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) 640px">
+    <div>
+      <span class="tag t">Train to Busan</span>
+      <h2>The story</h2>
+      <ul class="list t">
+        <li>Seok-woo (the father): a fund manager with no time for his daughter.</li>
+        <li>On the KTX to Busan, a zombie virus breaks out.</li>
+        <li>The virus comes from a bio company.</li>
+        <li>Some help others – some only save themselves.</li>
+      </ul>
+    </div>
+    <figure class="shot" data-shot="t02-outbreak" data-pos="45% 50%" data-need="Zombies in the train carriage."><div class="frame"></div><figcaption>The outbreak on the train</figcaption></figure>
+  </div>
+</section>
+
+<!-- 9 · Train to Busan: film techniques -->
+<section class="slide">
+  <span class="tag t">Train to Busan</span>
+  <h2>Film techniques</h2>
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) 400px;height:auto;gap:40px">
+    <div class="cards">
+      <div class="card t"><h3>The train</h3><p>A closed space, like a <b>small society</b>. Nobody can get out.</p></div>
+      <div class="card t"><h3>The KTX</h3><p>A symbol of Korean <b>progress</b> – and the horror happens inside it.</p></div>
+      <div class="card t"><h3>The closed door</h3><p>Out of fear, healthy people <b>lock others out</b>.</p></div>
+      <div class="card t"><h3>The father</h3><p>Seok-woo starts selfish and becomes a <b>hero</b>.</p></div>
+      <div class="card t"><h3>Child and mother</h3><p>Only Su-an and a pregnant woman survive: <b>the future</b>.</p></div>
+      <div class="card t"><h3>The song</h3><p>At the end, Su-an sings. The soldiers hear: <b>she is human</b>.</p></div>
+    </div>
+    <figure class="shot" style="height:560px" data-shot="t03-father" data-pos="69% 50%" data-need="Seok-woo holds his daughter Su-an on the tracks."><div class="frame"></div><figcaption>Seok-woo protects his daughter</figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 · is Train to Busan really different? -->
+<section class="slide">
+  <div class="cols" style="grid-template-columns:minmax(0,1fr) 500px">
+    <div>
+      <span class="tag t">Train to Busan</span>
+      <h2>Is it really so different?</h2>
+      <div class="vs2">
+        <div class="box p"><small>Parasite</small>The rich are nice – but the classes stay. <b>The system.</b></div>
+        <div class="box t"><small>Train to Busan</small>Selfish people. <b>Only the person?</b></div>
+      </div>
+      <p class="why">But why are they selfish?</p>
+      <ul class="list t">
+        <li>Seok-woo is a fund manager: make money, no matter the cost.</li>
+        <li>Yon-suk is a manager: other people are costs.</li>
+      </ul>
+      <p class="answer"><span class="mark">Our society rewards selfishness.</span><br>So the film criticizes a system, too.</p>
+    </div>
+    <figure class="shot" data-shot="t04-seok-woo" data-pos="36% 50%" data-need="Seok-woo in the carriage, the other passengers behind him."><div class="frame"></div><figcaption>Seok-woo and the other passengers</figcaption></figure>
+  </div>
+</section>
+
+<!-- 11 · comparison -->
+<section class="slide">
+  <h2>Comparison</h2>
+  <table class="cmp">
+    <tr><th></th><th class="p">Parasite</th><th class="t">Train to Busan</th></tr>
+    <tr><td>Place</td><td>a house</td><td>a train</td></tr>
+    <tr><td>Who is to blame?</td><td>the system</td><td>people – at first sight</td></tr>
+    <tr><td>Who suffers?</td><td>the poor</td><td>everyone</td></tr>
+    <tr><td>The ending</td><td>hope is a dream</td><td>hope survives</td></tr>
+  </table>
+</section>
+
+<!-- 12 · conclusion -->
+<section class="slide s-end">
+  <p class="kicker">My conclusion</p>
+  <p class="line"><span class="p">Parasite</span> shows the system.<br><span class="t">Train to Busan</span> shows the people the system creates.</p>
+  <p class="thanks">Thank you!</p>
+</section>
+
+<!-- 13 · sources -->
+<section class="slide">
+  <h2>Sources</h2>
+  <div class="srcs">
+    <p><b>Films</b><i>Parasite</i> (기생충), dir. Bong Joon-ho, 2019 · <i>Train to Busan</i> (부산행), dir. Yeon Sang-ho, 2016. Pictures: film stills and images from the internet, used for analysis.</p>
+    <p><b>564 years</b>Bong Joon-ho and actor Choi Woo-shik on the end credits song, first called “564 Years”. Bedford + Bowery, October 2019.</p>
+    <p><b>Who owns the world?</b>World Inequality Report 2026, World Inequality Lab (December 2025).</p>
+    <p><b>Seoul housing</b>Financial News (fnnews), August 2026: 12 years 5 months of full household income for a medium-price flat. Herald Corp, June 2026: the poorest 20 % need over 112 years for a top-price flat.</p>
+    <p><b>Theory</b>Karl Marx, <i>Capital</i>, Vol. 1, Preface (1867). The critique of competition follows the thinking of Peter Decker / GegenStandpunkt (<i>Work and Wealth</i>). This is my own application to the films.</p>
+  </div>
+</section>
+
+</div><!-- /stage -->
+
+<div class="hud">
+  <span><b id="cur">1</b> / <span id="tot">1</span> &nbsp; ← →</span>
+  <button id="fsbtn" title="fullscreen (F)">F · fullscreen</button>
+</div>
+
+<script>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var stage = $("#stage"), slides = $$(".slide"), i = 0;
+
+  function fit(){ stage.style.setProperty("--s", Math.min(innerWidth / 1600, innerHeight / 900)); }
+  addEventListener("resize", fit); fit();
+
+  // film stills: img/kfl/<name>.jpg (also .png .jpeg .webp); a placeholder until the file exists
+  var EXT = ["jpg", "png", "jpeg", "webp"];
+  $$(".shot").forEach(function(fig){
+    var name = fig.dataset.shot, frame = $(".frame", fig), k = 0, img = new Image();
+    var ph = document.createElement("div"); ph.className = "ph";
+    ph.innerHTML = '<span class="need"></span><span class="file">img/kfl/' + name + '.jpg</span>';
+    $(".need", ph).textContent = fig.dataset.need || "";
+    img.alt = fig.dataset.need || name;
+    if (fig.dataset.pos) img.style.objectPosition = fig.dataset.pos;
+    frame.appendChild(img); frame.appendChild(ph);
+    img.onload = function(){ fig.classList.add("ok"); };
+    img.onerror = function(){ if (k < EXT.length) img.src = "img/kfl/" + name + "." + EXT[k++]; };
+    img.onerror();
+  });
+
+  // page numbers (also in the PDF)
+  slides.forEach(function(s, k){
+    if (k === 0) return;
+    var f = document.createElement("div"); f.className = "foot"; f.textContent = (k + 1) + " / " + slides.length;
+    s.appendChild(f);
+  });
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){ s.classList.toggle("on", k === i); });
+    $("#cur").textContent = i + 1; $("#tot").textContent = slides.length;
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+  function toggleFS(){ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){}); }
+
+  document.addEventListener("keydown", function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === "ArrowRight" || k === " " || k === "PageDown" || k === "Enter" || k === "ArrowDown") { show(i + 1); e.preventDefault(); }
+    else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace" || k === "ArrowUp") { show(i - 1); e.preventDefault(); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+    else if (k === "f" || k === "F") toggleFS();
+  });
+  stage.addEventListener("click", function(e){
+    if (e.target.closest("button, a")) return;
+    if (e.clientX > innerWidth * 0.28) show(i + 1); else show(i - 1);
+  });
+  $("#fsbtn").onclick = function(){ this.blur(); toggleFS(); };
+
+  var start = parseInt(location.hash.replace("#", ""), 10);
+  show(start > 0 ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>
