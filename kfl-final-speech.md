@@ -23,7 +23,7 @@ How does Bong show class? Mostly with space. The rich live above, the poor below
 
 ## Slide 5 – Symbols
 
-The film also uses symbols. The smell shows that you cannot hide your class. When Mr Park holds his nose, Ki-taek, the father, kills him. Why a child? Da-song, the little son, is the first to notice that the Kims all smell the same. A child says what adults hide. The stone means hope for money, but later it becomes a weapon. And the bunker shows: there is always someone even lower.
+The film also uses symbols. The smell shows that you cannot hide your class. When Mr Park holds his nose, Ki-taek, the father, kills him. Why a child? Da-song, the little son, is the first to notice that the Kims all smell the same. A child says what adults hide. And the rain: for the Kims it is a flood, for the Parks just clean air the next day.
 
 ## Slide 6 – What does Parasite criticize?
 
